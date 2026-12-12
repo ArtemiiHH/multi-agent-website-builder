@@ -1,0 +1,22 @@
+{
+  "name": "multi-agent-website-builder",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ArtemiiHH/multi-agent-website-builder.git"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/ArtemiiHH/multi-agent-website-builder/issues"
+  },
+  "homepage": "https://github.com/ArtemiiHH/multi-agent-website-builder#readme",
+  "dependencies": {
+    "playwright": "^1.66.0"
+  }
+}
