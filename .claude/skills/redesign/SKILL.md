@@ -15,6 +15,32 @@ Expected form: `<url1> [<url2> <url3> <url4> ...] [--refs <ref> ...]`
 
 **Core rule:** designs are built in HTML/CSS first (Phase 3), then imported into Figma and finished there (Phase 5). Never design directly in Figma first.
 
+## Resume and stage ownership
+
+Start a new batch with a distinct ID. On continuation, reuse its ID from `prospects/_batches/`. Run `node scripts/checkpoint.mjs list BATCH` for the inventory. The batch manifest is a directory of atomic JSON records, one per stage. Each stage has one writer. Before starting it run `check`, and after verifying success run `done` with the same inputs and values plus all output paths or remote IDs. A current record skips the work. On failure keep the last successful record. For older batches without records, inspect existing artifacts and Figma links and adopt verified work before creating anything. A new batch or explicit refresh fetches the live sources again.
+
+Example (from repository root, with the batch and prospect substituted):
+```sh
+node scripts/checkpoint.mjs check BATCH SLUG.compare --in prospects/SLUG/shots/before.png --in prospects/SLUG/renders/design.png --in scripts/compare.mjs
+node scripts/checkpoint.mjs done BATCH SLUG.compare --in prospects/SLUG/shots/before.png --in prospects/SLUG/renders/design.png --in scripts/compare.mjs --out prospects/SLUG/renders/compare-fold.png --out prospects/SLUG/renders/compare.png
+```
+
+Record these boundaries independently. Use repeated `--in` for local inputs, `--value` for URLs, selected references, user instructions and settings, and `--out` for each output file or directory.
+
+| Stage | Inputs | Outputs |
+|---|---|---|
+| Before / extract (separate stages) | URL, capture or extractor script | before.png / extraction JSON |
+| Reference | reference URL and analyst instructions | brief and screenshot |
+| Research | extraction, before image, researcher instructions | content, audit, assets, supplementary pages and research handoff |
+| Design | research outputs, chosen reference brief, designer instructions, CLAUDE.md and user direction | direction, HTML, render and design handoff |
+| Compare / inline (separate stages) | comparison inputs above / HTML, assets and inline script | comparisons / figma.html |
+| Figma file / company page | batch identity / file key and company | fileKey / pageId |
+| Before upload / HTML import | destination page ID and corresponding local artifact | beforeId / designId |
+| Figma finish | remote IDs, render and design handoff | verified frame ID |
+| Report | handoffs, direction, comparisons and verified IDs | company summary then batch index |
+
+For each remote operation persist its ID immediately, e.g. `--remote fileKey=KEY`. On resume inspect stored IDs in Figma. If a request may already have succeeded, reconcile the named file, page or frame before retrying. Reuse an existing destination when an input changes. Do not fork another file on retry.
+
 ## Phase 0: Set up (for every prospect)
 1. Make a slug from each domain (e.g. `acme-com`). Create `prospects/<slug>/` with `shots/`, `assets/`, `design/` and `renders/`.
 2. Take each "before" screenshot. Run them in parallel; they are independent:
@@ -26,35 +52,20 @@ Start these **in one message so they run at the same time**:
 - One `prospect-researcher` per prospect. Each writes `prospects/<slug>/content.json`, `audit.md` and `assets/`.
 - One `reference-analyst` per given ref URL that is **not** already in `references/`. Each writes `references/<domain>.md`. Tell analysts not to edit `INDEX.md`; you add their lines yourself so parallel writes don't clash.
 
-Wait for all of them. Read every `content.json` and `audit.md`.
+Read only the short research handoffs for reference selection. Leave detailed evidence with the designer.
 
 ## Phase 2: One direction per prospect
 1. **Pick a reference for each prospect.**
    - Use the user's pairing if they gave one.
    - Otherwise pick the best fit from `references/INDEX.md` (or the `--refs` pool) by matching each brief's "Best for" line to the prospect's industry, audience and brand mood.
    - Prefer different references across the batch, so the four designs don't look alike, unless one reference clearly fits better.
-   - Read the chosen brief.
-2. **Write `prospects/<slug>/direction.md`** for each prospect. It has one direction:
-   - **Name:** e.g. "Clinical blueprint".
-   - **Reference brief:** which one it uses, and why it fits this company.
-   - **Content sources:** `content.json`, plus any real copy from unlinked pages the researcher found (`pages/`).
-   - **Layout plan:** the order of sections and how each is laid out.
-   - **Type:** pairing (Google Fonts that Figma has, see CLAUDE.md) and scale.
-   - **Palette:** the prospect's brand colours applied with the reference's colour *strategy*.
-   - **Audit fixes:** which audit problems it fixes.
-   - **Hard rules for this prospect:** what not to claim, what's placeholder-only, contact details not to show.
+   - Give the selected brief path and any user constraints to the designer.
 
-## Phase 3: Design (parallel, one designer per prospect)
-Start one `landing-designer` per prospect, **all in one message**. Give each one:
-- its slug and the path to its `direction.md`;
-- the paths to `content.json`, `audit.md`, `assets/`, `pages/` (if any) and its reference brief.
-
-Each writes `prospects/<slug>/design/index.html` and renders `prospects/<slug>/renders/design.png`.
+## Phase 3: Direction and design
+Start one landing-designer per pending prospect in parallel. Give it the batch ID, slug, selected reference and handoff paths. The designer owns direction.md, HTML, render, full-page review and the design checkpoint. It reads its own research files directly.
 
 ## Phase 4: Review
-1. Look at each `renders/design.png` yourself. Slice tall renders into viewport-sized pieces so you actually see every section. Check against the quality bar below.
-   - If a design fails, send it back to its designer once with specific fixes. Continue the same agent if possible.
-   - Check that the fonts exist in Figma before importing (see CLAUDE.md).
+1. Read the design handoff. After generating comparisons, review the above-the-fold images together for differentiation, CTA clarity and obvious defects. Inspect deeper sections only when a handoff or visible defect warrants it. Send specific fixes to the same designer and refresh affected outputs and checkpoints.
 2. Make two comparisons per prospect:
    - **Above the fold, for emails:**
      `node scripts/compare.mjs prospects/<slug>/shots/before.png prospects/<slug>/renders/design.png prospects/<slug>/renders/compare-fold.png 690`
