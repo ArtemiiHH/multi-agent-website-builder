@@ -1,0 +1,221 @@
+{
+  "company": "DeepMark",
+  "tagline": "Verified calls for the AI voice era",
+  "one_liner": "DeepMark embeds an imperceptible, machine-readable identity directly into AI-generated media",
+  "meta": {
+    "title": "DeepMark | Verified Calls for the AI Voice Era",
+    "og_title": "DeepMark | Mark What You Generate. Prove What You Ship.",
+    "description": "AI-driven watermarking that embeds imperceptible identity into generated media for compliance, authentication, and trust."
+  },
+  "audience": "Generative AI providers, voice-AI / voice-agent platforms, contact centers, banks and insurers, healthcare organizations, telecom platforms and production/media companies that must mark AI media (EU AI Act Article 50) or prove a call came from an authorized AI agent. Developer-heavy buyer (SDK, REST API, on-prem/VPC).",
+  "primary_cta": {"label": "Request a Demo", "href": "#request-demo (button opens a modal form: Name & Surname, Work email, Company name, Industry, 'Tell us about your use case', button 'Send Request')"},
+  "secondary_cta": null,
+  "other_ctas": [
+    {"label": "View our Docs", "href": "/docs/vigil/overview"},
+    {"label": "Learn more About Us", "href": "/company"},
+    {"label": "Learn more EU AI Act 50", "href": "/blog/the-final-eu-ai-transparency-code-raises-the-bar-for-generative-audio"},
+    {"label": "Read More of our Blog", "href": "/blog"}
+  ],
+  "nav": [
+    {"label": "Home", "href": "/"},
+    {"label": "Company", "href": "/company"},
+    {"label": "Blog", "href": "/blog"},
+    {"label": "Docs", "href": "/docs/vigil/overview"},
+    {"label": "Contact", "href": "/contact"},
+    {"label": "Request a Demo", "href": "#request-demo", "style": "outlined button with cyan chevron tile"}
+  ],
+  "sections": [
+    {
+      "type": "hero",
+      "heading": "Verified calls for the AI voice era",
+      "body": "DeepMark embeds an imperceptible, machine-readable identity directly into AI-generated media",
+      "items": [
+        "Badge above headline: 'Backed by Y Combinator'",
+        "CTA: Request a Demo",
+        "Visual: phone mockup 'Unknown Caller +1 (212) 545-3782' with a cyan pill 'Verified by DeepMark' and 'Authenticity 100.00%' row, flanked by cyan audio waveforms (assets/hero-visual-desktop.svg)",
+        "Logo strip labelled 'Cited by': Meta, Microsoft, Adobe, 'And more' (logos link to the research papers that cite DeepMark's work, not customers)"
+      ]
+    },
+    {
+      "type": "features",
+      "heading": "Mark AI-generated audio, image, and video",
+      "body": "With an imperceptible, machine-readable signal, then detect it on demand with clear results. Built to support EU AI Act Article 50 transparency obligations and the Code of Practice's multi-layer approach.",
+      "items": ["Eyebrow: Content marking & detection", "Pillar 1 of 2"]
+    },
+    {
+      "type": "features",
+      "heading": "Embed a verifiable, authorized-agent identity",
+      "body": "Into live AI speech, so any receiver can confirm a call came from an authorized agent, surviving VoIP, codecs, and the phone network.",
+      "items": ["Eyebrow: Voice agent authentication", "Pillar 2 of 2", "Visual: 'Verifying...' state over waveform"]
+    },
+    {
+      "type": "how-it-works",
+      "heading": "Embed once and verify anywhere",
+      "body": "The same four-step flow powers both pillars. Whether you're marking generated media for compliance or authenticating a live AI voice.",
+      "items": [
+        {"title": "1 Register", "body": "Enroll an identity, an authorized voice agent, a model, a provider, or a content provenance record, and get a credential to embed."},
+        {"title": "2 Embed at generation", "body": "DeepMark weaves an imperceptible, machine-readable signal into the audio, image, or video as it's produced. The output looks and sounds the same."},
+        {"title": "3 Detect / Verify later", "body": "In a call, in your API, in the enterprise's infrastructure, or in the network, the signal is detected and its payload resolved, with clear pass/fail results, from as little as a few seconds of audio."},
+        {"title": "4 Resolve & prove", "body": "The payload resolves to what matters: \"this is AI-generated and marked\", or \"this voice is an authorized agent\", with signed evidence to back it."}
+      ]
+    },
+    {
+      "type": "other",
+      "heading": "Where verifiable media matters most.",
+      "body": "The same embed-and-verify flow, applied where trust, or the law, makes it non-negotiable.",
+      "items": [
+        {"title": "Banking & financial services", "body": "Fraud alerts, account servicing, collections, the calls scammers impersonate most. Verified calls give customers a reason to stay on the line.", "image": "assets/use-case1.webp"},
+        {"title": "Contact centers & customer support", "body": "Verified agents on every inbound and outbound call, embedded once at the platform level and checked on the enterprise side.", "image": "assets/use-case2.webp"},
+        {"title": "Healthcare & insurance", "body": "Authorization proven in the audio, plus a forensic identity payload for after-the-fact audit.", "image": "assets/use-case3.webp"},
+        {"title": "Compliance & content provenance", "body": "Imperceptible marking at generation, watermarks that link to certificates and provenance records, and detection that produces clear results.", "image": "assets/compliance.webp"}
+      ]
+    },
+    {
+      "type": "features",
+      "heading": "Real-time watermarking has tradeoffs. We balance them all.",
+      "body": "Latency, audio quality, robustness, capacity, and detection accuracy usually pull against each other. Holding them at once is the research moat.",
+      "items": [
+        {"title": "No loss of quality", "body": "The voice sounds the same; the image and video look the same. The signal is imperceptible by design and embedded without degrading what your users experience."},
+        {"title": "Detection you can rely on", "body": "Detection built for real conditions: clear pass/fail results from short samples, even after compression, codecs, transcoding, and noisy phone channels."},
+        {"title": "High capacity. Up to 128 bits", "body": "Enough payload to carry an agent or session identity, a model or provider ID, or a durable pointer to a signed certificate."},
+        {"title": "Robust through the real world", "body": "Built and tested to survive the full path of a real call. VoIP, transcoding, codecs, compression, cellular networks, re-recording."},
+        {"title": "Real-time latency", "body": "No added latency in streaming mode. Fast enough for live calls. Around 30,000 seconds of audio per second of GPU time on an L40S. Designed to scale for GenAI workflows."},
+        {"title": "Deploys in your infrastructure", "body": "SDK, REST API, customer-cloud, or on-prem / VPC. For sensitive media, DeepMark runs inside your environment so content never leaves it."}
+      ]
+    },
+    {
+      "type": "other",
+      "heading": "Developer-first SDKs and a REST API.",
+      "body": "Build marking, detection, and verification directly into your product through clean, unified SDKs and HTTPS endpoints. One consistent interface to every DeepMark model. Get to production with reference docs, code samples, and built-in integrity checks, from embedding to verification.",
+      "items": ["Eyebrow: For developers", "CTA: View our Docs -> /docs/vigil/overview", "Visual: assets/for-developers.svg"]
+    },
+    {
+      "type": "other",
+      "heading": "On a mission to make synthetic media verifiable by design",
+      "body": "Our team spent years studying digital watermarking, producing state-of-the-art algorithms that even Microsoft, Meta, Sony, and Adobe couldn't ignore. They cite our work as pioneering.",
+      "items": ["Eyebrow: Company", "CTA: Learn more About Us -> /company", "Photo: assets/company.webp (founder on stage)"]
+    },
+    {
+      "type": "other",
+      "heading": "Your content never leaves your network.",
+      "body": "DeepMark ships as an SDK that runs on-prem or in your own cloud. Content is marked and verified inside your perimeter, so nothing is sent to us, nothing is retained, and nothing touches the rest of your system. Same models, same speed, on hardware you already run.",
+      "items": ["Eyebrow: Security"]
+    },
+    {
+      "type": "other",
+      "heading": "Built for Article 50 marking your customers can verify.",
+      "body": "The EU AI Act's Article 50 requires synthetic audio, image, and video content to be marked in a machine-readable format and detectable as AI-generated. DeepMark gives you the marking, the detection to prove it, and the evidence to back it up.",
+      "items": ["Eyebrow: EU compliant", "CTA: Learn more EU AI Act 50", "Image: assets/eu-ai-act-01.webp"]
+    },
+    {
+      "type": "social-proof",
+      "heading": "Hear from clients who trust us",
+      "body": "How licensees and design partners use DeepMark's marking and detection to speed workflows, reduce risk, and meet regulatory and partner requirements, from marking generated media to verifying live AI calls.",
+      "items": ["Carousel of 3 testimonials (see proof.testimonials), one visible at a time"]
+    },
+    {
+      "type": "other",
+      "heading": "Insights & updates from our blog",
+      "body": "Our team writes about watermarking robustness, AI provenance and C2PA soft binding, Article 50, voice-agent authentication, and real-world deployment and benchmarking.",
+      "items": [
+        {"title": "Goodbye, PESQ. Meet ANNI.", "date": "08.11.2026."},
+        {"title": "Pitfalls of zero-bit watermarking", "date": "05.11.2026."},
+        {"title": "One sentence is enough", "date": "28.10.2026."},
+        {"title": "DeepMark Vigil vs Meta AudioSeal for real-time voice AI", "date": "07.10.2026."}
+      ]
+    },
+    {
+      "type": "faq",
+      "heading": "Frequently asked questions",
+      "body": "",
+      "items": [
+        {"q": "What is audio watermarking?", "a": "Audio watermarking embeds an imperceptible, machine-readable signal directly into the audio waveform. The signal carries an identity payload designed to survive compression, editing, and re-encoding."},
+        {"q": "Does the watermark affect audio quality?", "a": "No. DeepMark's watermark is designed to be imperceptible, embedded below the threshold of human hearing and evaluated for perceptual quality throughout development."},
+        {"q": "How does real-time verification work?", "a": "Detection runs on streaming or recorded audio, with clear results from a few seconds of audio. Verification can run server-side or in your own infrastructure."},
+        {"q": "Is DeepMark compliant with the EU AI Act?", "a": "DeepMark provides the marking and detection layer for an Article 50 transparency workflow. It supports compliance, the legal obligation remains with the provider."},
+        {"q": "What media formats are supported?", "a": "DeepMark marks audio, images, and video, including live streamed speech. Ask us about the specific formats and codecs in your pipeline."},
+        {"q": "Can the watermark be removed?", "a": "No watermark is impossible to remove. Ours is built and tested to withstand realistic transformations, making removal difficult without noticeably degrading the content."},
+        {"q": "How do I integrate DeepMark into my product?", "a": "Through an SDK and a REST API, deployable in your cloud, VPC, or on-premises. Docs and code samples cover embedding through verification."},
+        {"q": "What is the difference between marking and detection?", "a": "Marking embeds the watermark at generation time. Detection extracts and verifies it later, confirming origin, authenticity, and whether the content has been tampered with."},
+        {"q": "Do you offer a free trial?", "a": "Yes. Request a demo, and we'll set up evaluation access so you can test embedding and detection on your own audio, images, and video."},
+        {"q": "What happens if my content is re-encoded or compressed?", "a": "The watermark is designed to survive standard re-encoding and lossy compression. We test against realistic transformation chains and publish measured results in an open benchmark."}
+      ]
+    },
+    {
+      "type": "cta",
+      "heading": "Mark what you generate. Prove what you ship.",
+      "body": "Compliance you can demonstrate today, and a path to verified AI voice your customers actually trust, both built into the media you already produce.",
+      "items": ["CTA: Request a Demo", "Visual: cyan waveforms both sides"]
+    }
+  ],
+  "proof": {
+    "logos": [
+      {"name": "Y Combinator", "context": "'Backed by Y Combinator' badge in hero and footer (Fall 2026 batch per blog)", "path": "assets/proof/y-combinator.svg"},
+      {"name": "Meta", "context": "'Cited by' strip: research citation (arxiv 2401.17264), NOT a customer", "path": "assets/proof/meta-logo.png"},
+      {"name": "Microsoft", "context": "'Cited by' strip: research citation (arxiv 2308.12770), NOT a customer", "path": "assets/proof/microsoft-logo.png"},
+      {"name": "Adobe", "context": "'Cited by' strip: research citation (IEEE 10447253), NOT a customer", "path": "assets/proof/adobe-logo.png"},
+      {"name": "Deepgram", "context": "testimonial company logo", "path": "assets/proof/deepgram_logo.svg"},
+      {"name": "Confident Security", "context": "testimonial company logo", "path": "assets/proof/cfs_logo.svg"},
+      {"name": "Pencil", "context": "testimonial company logo", "path": "assets/proof/pencil_logo.svg"}
+    ],
+    "testimonials": [
+      {"quote": "As voice AI moves into real conversations at scale, knowing when you're hearing AI-generated speech builds the trust that makes it all work. DeepMark brings serious research and practical engineering to building that trust, and they've been a dependable partner from early design work to production.", "name": "Scott Stephenson", "role": "CEO", "company": "Deepgram", "photo": "assets/proof/deepgram_person.webp"},
+      {"quote": "DeepMark's real-time audio watermarking delivered the robustness we needed without impacting audio quality. It runs with low latency and has remained reliable throughout integration, testing, production use, and real-world conditions.", "name": "Jonathan Mortensen, PhD", "role": "CEO", "company": "Confident Security", "photo": "assets/proof/cfsec_person.webp"},
+      {"quote": "DeepMark helps us give brands confidence in AI-generated content. Invisible watermarking, deployed privately in our own environment, with a team that's responsive, transparent, and moves at startup speed. Exactly the partner we wanted.", "name": "Arjun Gupta", "role": "Product Manager", "company": "Pencil", "photo": "assets/proof/pencil_person.webp"}
+    ],
+    "metrics": [
+      "Up to 128 bits payload capacity (homepage)",
+      "Around 30,000 seconds of audio per second of GPU time on an L40S (homepage)",
+      "No added latency in streaming mode (homepage)",
+      "Clear pass/fail results from as little as a few seconds of audio (homepage)",
+      "Authenticity 100.00% (UI value inside hero phone mockup, illustrative)",
+      "Team spent six years on digital and neural watermarking (/company)",
+      "Vigil registered on the C2PA Soft Binding Algorithm List as me.deepmark.audio.vigil.128; operates at 128 bits per second (blog, 06.07.2026)",
+      "Research accepted at ICLR 2025; two Best Poster Awards at EEML 2026 (blog)",
+      "Partnership with Ortana Media Group (Cubix platform), announced for NAB 2026 (blog)",
+      "Supported by Montenegro's Innovation Fund (EUR 30,000 grant, blog 2023) and Katapult Accelerator (/company)"
+    ]
+  },
+  "brand": {
+    "colors": ["#151517", "#1b1b1d", "#262828", "#333637", "#3e4242", "#03d3d7", "#1ff0f1", "#65fbf9", "#05a0ab", "#136c77", "#073b45", "#ffffff", "#e85656"],
+    "color_roles": {
+      "page_bg": "#151517 (deep-space-950, also theme-color)",
+      "card_bg": "#1b1b1d / #262828, borders #333637 / #3e4242",
+      "accent_primary": "#03d3d7 (blue-500, most-used; Send Request button fill)",
+      "accent_bright": "#1ff0f1 (logo mark, waveforms)",
+      "accent_light": "#65fbf9",
+      "accent_dark": "#073b45 (eyebrow pill bg, icon tile), #136c77, #05a0ab",
+      "text": "#ffffff; body copy white at 60% opacity",
+      "error": "#e85656"
+    },
+    "fonts_detected": ["Space Grotesk (headings, 600; h1 60px, h2 42px)", "Geist (body, buttons, 500 for paragraphs)"],
+    "logo": "assets/logo.png",
+    "logo_notes": "Full wordmark is PNG only (546x150, cyan mark + white 'DeepMark'); no SVG wordmark published. assets/logo-mark.svg is the vector cyan mark (from favicon.svg). Pair the SVG mark with 'DeepMark' in a bold geometric sans if a vector lockup is needed.",
+    "mood": "Dark, technical, cyan-on-near-black signal/waveform aesthetic; research-lab credibility"
+  },
+  "images": [
+    {"path": "assets/hero-visual-desktop.svg", "what": "Hero visual: phone 'Unknown Caller' card with 'Verified by DeepMark' pill and Authenticity 100.00%, flanked by cyan waveforms"},
+    {"path": "assets/use-case1.webp", "what": "Use case card, Banking & financial services: desaturated dark photo of coins and stock chart"},
+    {"path": "assets/use-case2.webp", "what": "Use case card, Contact centers: desaturated desk with headset"},
+    {"path": "assets/use-case3.webp", "what": "Use case card, Healthcare & insurance: desaturated stethoscope"},
+    {"path": "assets/compliance.webp", "what": "Use case card, Compliance & content provenance: desaturated wall of screens"},
+    {"path": "assets/for-developers.svg", "what": "Isometric open box with server/database/gear icons in cyan, for the developers section"},
+    {"path": "assets/company.webp", "what": "Photo of founder speaking on stage (blue screen '3:47' behind), used in Company section"},
+    {"path": "assets/eu-ai-act-01.webp", "what": "'THE EU AI ACT: ARTICLE 50' pixel-type graphic with EU-flag chip, bright blue"},
+    {"path": "assets/logo-mark.svg", "what": "Vector DeepMark mark, #1FF0F1"},
+    {"path": "assets/proof/", "what": "Proof assets: YC, Meta/Microsoft/Adobe (cited-by), Deepgram/Confident Security/Pencil logos and 3 testimonial headshots (160px)"}
+  ],
+  "footer": {
+    "links": [
+      {"label": "Home", "href": "/"},
+      {"label": "Company", "href": "/company"},
+      {"label": "Blog", "href": "/blog"},
+      {"label": "Contact", "href": "/contact"},
+      {"label": "Request a Demo", "href": "#request-demo"},
+      {"label": "Backed by Y Combinator", "href": "https://www.ycombinator.com/companies/deepmark"},
+      {"label": "LinkedIn", "href": "https://www.linkedin.com/company/deepmark-me"},
+      {"label": "Instagram", "href": "https://www.instagram.com/deepmark.me/"}
+    ],
+    "legal": "© 2026 DeepMark Inc. All rights reserved."
+  }
+}

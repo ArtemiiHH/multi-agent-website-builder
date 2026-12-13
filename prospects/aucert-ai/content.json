@@ -1,0 +1,178 @@
+{
+  "company": "Aucert (Aucert Inc.)",
+  "tagline": "Autonomous testing for mobile apps.",
+  "one_liner": "Aucert agents explore your app, test critical flows, and explain every result.",
+  "secondary_tagline": "(Au)tomated (Cert)ification",
+  "meta_title": "Aucert - Mobile app verification for every build",
+  "meta_description": "Aucert explores your mobile app, learns your standards, and returns evidence-backed verdicts before release.",
+  "audience": "For mobile-first teams shipping high-consequence apps. Personas named on the page: Developers, Engineering leaders, QA & quality. Platforms: Android, iOS, Kotlin Multiplatform, React Native.",
+  "primary_cta": {"label": "Get your first scan on us", "href": "/#validate"},
+  "secondary_cta": {"label": "See a sample scan", "href": "/sample-scan/"},
+  "header_cta": {"label": "Book time with the founders", "href": "/#book"},
+  "announcement": {"label": "Just launched.", "link_label": "View our launch video", "href": "https://youtu.be/pd_mqx7HXNo"},
+  "nav": [
+    {"label": "Product", "href": "/#product"},
+    {"label": "Platform", "href": "/#platforms"},
+    {"label": "ROI", "href": "/roi/"},
+    {"label": "Team", "href": "/team/"},
+    {"label": "Contact", "href": "/#book"}
+  ],
+  "sections": [
+    {
+      "type": "hero",
+      "heading": "Autonomous testing for mobile apps.",
+      "body": "Aucert agents explore your app, test critical flows, and explain every result. For mobile-first teams shipping high-consequence apps. Backed by Y Combinator.",
+      "items": ["Get your first scan on us", "See a sample scan"]
+    },
+    {
+      "type": "social-proof",
+      "heading": "Built by founders who shipped mobile at",
+      "body": "These are the founders' past employers, NOT customers.",
+      "items": ["WhatsApp", "Meta", "Flipkart", "PhonePe", "PayPal", "Multiplier"]
+    },
+    {
+      "type": "features",
+      "heading": "A bench of experts.",
+      "body": "Each expert learns your product and your standards, then checks every build through its own lens. Together they cover what no single reviewer can.",
+      "items": [
+        {"name": "Sage", "role": "Steward", "line": "runs the bench for you", "status": "live", "image": "assets/agent-sage.png"},
+        {"name": "Genie", "role": "Design", "line": "your pickiest designer", "status": "live", "image": "assets/agent-genie.png"},
+        {"name": "Iris", "role": "Accessibility", "line": "sees what users can't", "status": "live", "image": "assets/agent-iris.png"},
+        {"name": "Vera", "role": "Validation", "line": "checks every promise", "status": "live", "image": "assets/agent-vera.png"},
+        {"name": "Pax", "role": "Google Play policy", "line": "knows every Play rule", "status": "live", "image": "assets/agent-pax.png"},
+        {"name": "Ash", "role": "Apple App Store policy", "line": "knows every Apple rule", "status": "live", "image": "assets/agent-ash.png"},
+        {"name": "Dax", "role": "Build Analyzer", "line": "inspects every build", "status": "live", "image": "assets/agent-dax.png"},
+        {"name": "Ember", "role": "Product", "line": "your sharpest PM", "status": "coming soon", "image_url": "https://www.aucert.ai/_astro/ember.motion.1A-6PpQd.webp"},
+        {"name": "Cipher (name shown redacted)", "role": "Security", "line": "your most paranoid eye", "status": "coming soon", "image_url": "https://www.aucert.ai/_astro/security.motion.TenczSaP.webp"},
+        {"name": "+ Create your own expert", "line": "built for your product"}
+      ]
+    },
+    {
+      "type": "other",
+      "heading": "Runs on",
+      "body": "Platform support.",
+      "items": ["Android", "iOS", "Kotlin Multiplatform", "React Native", "Coming soon: Flutter", "Coming soon: Web", "Coming soon: macOS", "Coming soon: Windows"]
+    },
+    {
+      "type": "features",
+      "heading": "What makes Aucert different.",
+      "body": "",
+      "items": [
+        {"title": "Autonomous.", "body": "We do the work. Not a tool you run."},
+        {"title": "Expert.", "body": "Judgment, not scripts."},
+        {"title": "Day one.", "body": "Nothing to write. Nothing to set up."},
+        {"title": "Everywhere.", "body": "One standard. Every agent, every teammate, the whole SDLC."}
+      ]
+    },
+    {
+      "type": "how-it-works",
+      "heading": "Three steps. Every build.",
+      "body": "Aucert learns your product, learns your standards, then holds every build to them.",
+      "items": [
+        {"step": "01 · Product intelligence", "title": "It learns your product.", "body": "Explores your app like a user would. Every screen and flow, mapped and kept current.", "ui_mock": "Live agent activity panel: 'Iris · Accessibility, On this screen now. Taking a pass for accessibility before we move on. Confirming touch targets and contrast on the onboarding CTA…' with log lines (Scanning InitialOnboarding…, Captured 8 components, Reasoning about the 'Get started' CTA…, Checking touch-target size on 'Skip'…)"},
+        {"step": "02 · Expectations", "title": "It learns your standards.", "body": "Your standards, captured as expectations. The experts add what you didn't write down. Nothing is enforced without your approval.", "ui_mock": "Expectations list, '8 across 7 sources': Ember (Product Manager, AGENT) 'Checkout completes in ≤ 3 steps from cart.'; Genie (UI/UX Analyst, AGENT) 'Primary CTA contrast ≥ 4.5:1 on every screen.'; Security (AGENT) 'Password fields never expose plaintext.'; No PII in logs (POLICY) 'Logs never contain emails or phone numbers.'; Jordan Park, Product lead (HUMAN) 'Refunds always require a confirmation step.' (sample data in a UI mock)"},
+        {"step": "03 · Validate & enforce", "title": "It holds every build to them.", "body": "Every expectation, verified on every build. You get verdicts, evidence, and the release gate.", "ui_mock": "Status report · RC v2.14.0 · 78/80 done · GATE: BLOCKED. 31 expectations, 80 tests generated, 73 passed / 2 failed / 5 skipped. Suites: Smoke, Regression, Performance, Security, Accessibility. Verdict: 'The T&C acceptance button is rendered off-screen. Compliance blocker.' Your call, always: Override with reason / Hold the release. (illustrative)"}
+      ]
+    },
+    {
+      "type": "features",
+      "heading": "Everyone ships with more confidence.",
+      "body": "For your whole team",
+      "items": [
+        {"persona": "Developers", "title": "Ship without the review queue.", "body": "Expert verdicts on every build, before anyone has to ask. Guardrails for your coding agents."},
+        {"persona": "Engineering leaders", "title": "Know what is ready to ship.", "body": "Release readiness for every team in one place. Standards enforced, evidence on demand."},
+        {"persona": "QA & quality", "title": "Author the standard. Stop gatekeeping.", "body": "Full coverage on every release, growing with the product instead of headcount."}
+      ]
+    },
+    {
+      "type": "other",
+      "heading": "What verification is costing you.",
+      "body": "Your team size, releases, validation hours, and blocking incidents in. The annual cost of checking by hand, out. CTA: Open the ROI calculator (/roi/). Worked example: 25 mobile engineers, 4 releases/month, 5 validation hours/engineer/release, 3 blocking incidents/quarter -> 450 engineering days reclaimed/yr, $934,615 annual value recovered. Illustrative only. Run your own numbers in the calculator.",
+      "items": []
+    },
+    {
+      "type": "other",
+      "heading": "Operators who have lived this problem.",
+      "body": "The founders.",
+      "items": [
+        {"title": "Lived the bottleneck.", "body": "Shipped at billions-scale through Apple & Google review: every rejection, hotfix, and 3 AM production fire."},
+        {"title": "Owned the pipeline.", "body": "Built and patented the exact QA systems Aucert now automates."},
+        {"title": "Building the platform.", "body": "Watched AI codegen overwhelm that pipeline from the inside. Now building the layer that removes it."},
+        {"person": "Vivek Soneja", "role": "CEO · WhatsApp, Meta, Flipkart, PhonePe", "image": "assets/team-vivek.png"},
+        {"person": "Rajesh Kumar", "role": "CTO · PayPal, Multiplier", "image": "assets/team-rajesh.jpg"}
+      ]
+    },
+    {
+      "type": "cta",
+      "heading": "Book a demo.",
+      "body": "Book 25 minutes with the founders. (Cal.com embed: https://cal.com/vivek-soneja-aucert/25min.) Or leave your details: Work email, Company, [Request a demo]. Or email contact@aucert.ai. What happens next: 01 Tell us where it hurts (Your platform, release cadence, and the checks that keep slipping). 02 We scan your app (The bench explores a build and reports what it finds: screens, flows, and gaps). 03 You see real findings (We walk the results together, against your standards, not a generic checklist). Helpful to include: Android or iOS (or both), Releases per month, Who signs off today, Your biggest release risk, Compliance or security requirements.",
+      "items": []
+    },
+    {
+      "type": "cta",
+      "heading": "Get your first scan on us.",
+      "body": "Send us your app's store link. Aucert's agents scan it, and we email you the report. Fields: App Store or Google Play link, Work email for the report, [Get my scan]. See what you get: a sample report (/sample-scan/).",
+      "items": []
+    }
+  ],
+  "proof": {
+    "logos": [],
+    "logos_note": "No customer logos on the site. WhatsApp, Meta, Flipkart, PhonePe, PayPal, Multiplier are the founders' former employers and must be framed that way.",
+    "backers": ["Y Combinator ('Backed by Y Combinator'; launch video title on their YouTube says 'YC F26')"],
+    "testimonials": [],
+    "metrics": [
+      "Founder: Improved WhatsApp's Android app for billions of users, at Meta (team page)",
+      "Founder: Founding architect at PhonePe, first commit to 500M+ users (team page)",
+      "Founder: Built Multiplier's 0→1 global payroll across 80+ countries (team page)",
+      "Founder (CTO) holds a US patent for the QA problem Aucert solves (team page)",
+      "Sample scan of Wikipedia Android app: 37 screens checked, 36 confirmed issues, 21-min automated scan, 14 WCAG 2.2 A/AA breaks (labelled illustrative preview, /sample-scan/)",
+      "ROI calculator default: 450 eng days / $934,615 per year (explicitly illustrative, not a customer result)"
+    ]
+  },
+  "brand": {
+    "colors": ["#007026", "#00782e", "#15803d", "#00c950", "#090b0c", "#46565a", "#ffffff", "#f9fbfb", "#f0fdf4"],
+    "colors_notes": {
+      "#007026": "Brand green: hero H1 accent 'Autonomous testing', '(Au)'/'(Cert)' accents (oklch .47 .15 150)",
+      "#00782e": "Primary button background (oklch .495 .15 150)",
+      "#15803d": "CSS fallback --accent-green",
+      "#00c950": "Bright green used in the dark OG card / dark theme (oklch .723 .219 149.6)",
+      "#090b0c": "Text and dark-theme background, also theme-color",
+      "#46565a": "Body/secondary text",
+      "#f9fbfb": "Secondary surface",
+      "#f0fdf4": "Text on green buttons",
+      "other accents in CSS": "amber #b45309, blue #1d4ed8, red #b91c1c (status colors in UI mocks)"
+    },
+    "theme": "Light by default, with a dark-mode toggle in the header. OG card is dark (#090b0c + bright green).",
+    "fonts_detected": ["Inter (400-800, all UI and headings)", "Momo Trust Display (Google Font, used only for the 'aucert.ai' wordmark)", "System monospace (ui-monospace/SF Mono/Menlo) for eyebrow labels like 'WHAT AUCERT IS'"],
+    "logo": "assets/logo-mark.png",
+    "logo_notes": "No SVG logo exists on the site. Mark = black rounded-square app icon with a white 'A' and a green lens/dot (assets/logo-mark.png 340px, assets/icon.png 512px, 64px light/dark variants). Wordmark is live text 'aucert.ai' with '.ai' in green, set in Momo Trust Display."
+  },
+  "images": [
+    {"path": "assets/logo-mark.png", "what": "Brand mark, 340x340, black app-icon style with white A and green lens"},
+    {"path": "assets/icon.png", "what": "Favicon/app icon 512x512"},
+    {"path": "assets/logo-mark-dark-64.png", "what": "64px mark for dark backgrounds"},
+    {"path": "assets/logo-mark-light-64.png", "what": "64px mark for light backgrounds"},
+    {"path": "assets/og-card.jpg", "what": "OG card 1200x630: dark bg, '(AU)TOMATED (CERT)IFICATION', 'Autonomous testing for mobile apps.' Good reference for a dark direction"},
+    {"path": "assets/agent-sage.png", "what": "Sage (Steward) 3D-cartoon agent portrait, 480px, coloured background (first frame of animated webp)"},
+    {"path": "assets/agent-genie.png", "what": "Genie (Design) agent portrait"},
+    {"path": "assets/agent-iris.png", "what": "Iris (Accessibility) agent portrait, yellow bg"},
+    {"path": "assets/agent-vera.png", "what": "Vera (Validation) agent portrait"},
+    {"path": "assets/agent-pax.png", "what": "Pax (Google Play policy) agent portrait"},
+    {"path": "assets/agent-ash.png", "what": "Ash (Apple App Store policy) agent portrait"},
+    {"path": "assets/agent-dax.png", "what": "Dax (Build Analyzer) agent portrait"},
+    {"path": "assets/team-vivek.png", "what": "Founder Vivek Soneja headshot, 128px (small)"},
+    {"path": "assets/team-rajesh.jpg", "what": "Founder Rajesh Kumar headshot, 128px (small)"},
+    {"path": "assets/ref-current-hero-viewport.png", "what": "Reference only: screenshot of the current hero at 1440x900 (the hero visual is a CSS/HTML 3D 'floor' of screen cards, not an image file)"}
+  ],
+  "footer": {
+    "brand_line": "(Au)tomated (Cert)ification Software",
+    "links": [
+      {"group": "Social", "items": ["X https://x.com/aucert_official", "LinkedIn https://www.linkedin.com/company/aucert/", "YouTube https://www.youtube.com/channel/UCd_tnVKd2vJESmrxpayoe-Q"]},
+      {"group": "Sitemap", "items": ["Home /", "ROI calculator /roi/", "Team /team/", "Contact /contact/"]},
+      {"group": "Legal", "items": ["Terms of Service /legal/terms/", "Privacy Policy /legal/privacy/", "Acceptable use /legal/aup/", "Data processing agreement /legal/dpa/", "Subprocessors /legal/subprocessors/", "Security /security/"]},
+      {"group": "For agents", "items": ["[Human]", "[Agent] /index.md", "llms.txt", "llms-full.txt"]}
+    ],
+    "legal": "©2026 Aucert Inc. All rights reserved.",
+    "contact_email": "contact@aucert.ai"
+  }
+}

@@ -1,0 +1,83 @@
+Source: https://www.deepmark.me/docs/api/audio-watermarking
+
+Home
+Company
+Blog
+Docs
+Contact
+Request a Demo
+Contents
+Vigil SDK Guide
+Overview
+Embedder
+Detector
+Status
+Thread Tuner
+API Reference — C
+Usage Examples
+Client API Guide
+API Key Guide
+Video Watermarking
+Audio Watermarking
+Image Watermarking
+Open Source
+Audio Watermarking
+Overview
+
+This page covers audio-specific details of the DeepMark watermarking API: supported audio formats, watermark length, and an audio comparison player.
+
+For general API usage (authentication, submitting jobs, downloading results), see the API Key Guide.
+
+Audio Comparison
+
+The following player demonstrates the difference between an original audio file and its watermarked version. Select a track using the headphone button and use the playhead to scrub through the audio.
+
+Original
+0:09
+Watermarked
+0:09
+0:00
+Play
+Audio Format Support
+Supported Formats
+WAV (PCM)
+MP3
+FLAC
+OGG (Vorbis/Opus)
+AIFF
+
+Other formats, such as M4A (AAC), are rejected at upload. For size and length limits, see the API Key Guide.
+
+Watermark Length
+
+The audio watermark payload supports up to 32 bits (minimum 8 bits). If the provided watermark is shorter than the maximum, it is automatically tiled (repeated) to fill the full capacity. Detection recovers the full payload and folds it back to the original length via majority voting, which improves detection reliability.
+
+ON THIS PAGE
+Overview
+Audio Comparison
+Audio Format Support
+All documentation
+Overview
+Embedder
+Detector
+Status
+Thread Tuner
+API Reference — C
+Usage Examples
+API Key Guide
+Video Watermarking
+Audio Watermarking
+Vigil
+Metis
+Image Watermarking
+phonesim
+AWARE
+ANNI
+Home
+Company
+Blog
+Contact
+Request a Demo
+Backed by
+Combinator
+© 2026 DeepMark Inc. All rights reserved.

@@ -24,6 +24,7 @@ Do this:
    ```
    Only include what is actually on the site. Get brand colors from CSS/screenshot, not guesses.
 3. Download the logo (SVG if available) and up to 8 key product/hero images into `prospects/<slug>/assets/`.
-4. Write `prospects/<slug>/audit.md`: the 5–8 most important problems with the current page, each with one line of evidence (e.g. "Hero headline is 'Welcome to Acme': says nothing about the product"). Order them by impact on conversion.
+4. **Look for real content the homepage doesn't show.** Check `/sitemap.xml`, the nav and footer links, and route names in the JS bundle (e.g. `/products`, `/about`, `/pricing`). Open any that exist and save their visible text to `prospects/<slug>/pages/<route>.txt`, with a short `pages/README.md` saying what was found. This is the prospect's own copy, so designers may use it. If a whole newer site is sitting there unlinked, say so in your report: it probably means a redesign is already in progress, which matters for the pitch.
+5. Write `prospects/<slug>/audit.md`: the 5–8 most important problems with the current page, each with one line of evidence (e.g. "Hero headline is 'Welcome to Acme': says nothing about the product"). Order them by impact on conversion.
 
 Report back: file paths plus a 3-line summary.

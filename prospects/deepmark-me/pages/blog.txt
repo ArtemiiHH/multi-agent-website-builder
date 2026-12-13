@@ -1,0 +1,70 @@
+Source: https://www.deepmark.me/blog
+
+Home
+Company
+Blog
+Docs
+Contact
+Request a Demo
+Blog
+
+Here, we dive deep into the challenges of the rapidly evolving world of generative AI, explore how we are shaping the future of content authenticity, and share expert tips to help businesses safeguard their digital assets.
+
+Newest Post
+Goodbye, PESQ. Meet ANNI.
+ANNI, an open-source audio quality metric, outperforms PESQ, ViSQOL, PEAQ, SCOREQ, NMR and the 2f-model on ODAQ.
+Read More
+Other Articles
+Pitfalls of zero-bit watermarking
+05.11.2026.
+One sentence is enough
+28.10.2026.
+DeepMark Vigil vs Meta AudioSeal for real-time voice AI
+07.10.2026.
+Why is voice watermarking so hard?
+03.10.2026.
+Masha and a diploma
+30.09.2026.
+Backed by Y Combinator!
+10.09.2026.
+DeepMark at EUSIPCO2026
+07.09.2026.
+The Song Became a QR Code. Its Provenance Survived
+04.09.2026.
+DeepMark vs PerTh: Which audio watermark actually holds up
+30.08.2026.
+A/B Video Watermarking: Turning Two Signals into a Recoverable Identifier
+10.08.2026.
+DeepMark Recognized with Two Best Poster Awards at EEML 2026
+08.08.2026.
+The Final EU AI Transparency Code Raises the Bar for Generative Audio
+15.07.2026.
+DeepMark’s Vigil Watermark Joins the C2PA Ecosystem
+06.07.2026.
+When Numbers Aren't Enough: Why We Built a Listening Tool
+03.07.2026.
+GITEX 2026
+02.07.2026.
+A DeepMark's Guide to C2PA: From Manifests to Soft-Bindings
+15.05.2026.
+DeepMark at TEDx Podgorica
+12.05.2026.
+WebRTC and Audio Watermarking in Real-Time Systems
+25.04.2026.
+The Digital Ear: How Audio Fingerprinting Tracks the World’s Sound
+10.04.2026.
+Speaker Signatures in ElevenLabs Voices
+01.04.2026.
+New for NAB 2026: Ortana and DeepMark Partner to Embed Invisible Provenance and Content Protection into Global Media Workflows
+26.03.2026.
+1
+2
+Next
+Home
+Company
+Blog
+Contact
+Request a Demo
+Backed by
+Combinator
+© 2026 DeepMark Inc. All rights reserved.

@@ -1,0 +1,28 @@
+URL: https://prototypes.fun/  (identical content also served at /landing)
+<title>: Proto
+meta description: A prototyping tool for the idea phase of building.
+og/twitter description: The Designer's IDE
+
+[pill button] Get early access ->            (links /early-access)
+
+H1: The Designer's Coding Agent
+
+Proto is like [Claude icon] Claude Code or [Cursor icon] Cursor, but with all the design features you wish they'd ship (like [Midjourney icon] Midjourney's rapid ideation). It will unlock your full creative potential. See demo
+   ("See demo" links to an X/Twitter post: https://x.com/maayanalbert/status/2118872746415509578)
+
+Backed by [Y Combinator "Y" tile] and design & product legends like:
+
+(draggable circular portraits; hover shows name + title; each links to the person's X profile)
+- Soleio — DESIGN MORPHEUS
+- John Phamous — HEAD OF PRODUCT DESIGN, VERCEL
+- Adrian Mato — DESIGN DIRECTOR, GITHUB
+- David Hoang — VP OF DESIGN, ATLASSIAN
+- Stephen Haney — CEO, PAPER
+- Ari Weinstein — PRODUCT LEADER, OPENAI
+
+Screen-reader hint: "Click and drag a portrait to move it. When focused, use the arrow keys."
+
+Top-right: theme switcher ("System. show color modes") with options Light / Dark / Terminal / p5.js / Macintosh / System.
+Macintosh theme adds a fake classic-Mac menu bar: [Apple] File  Edit  View  Special.
+Background: interactive physics canvas of colourful wireframe polygons (pink, purple, cyan, gold, green) that fall and pile up.
+No nav, no footer, no other sections. Page is exactly one viewport tall (100vh).

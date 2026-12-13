@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>Archangel Health: the post-training stack for medicine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Instrument+Sans:wght@500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* colour */
+    --white: #ffffff;
+    --surface: #f7f8f6;
+    --surface-2: #eff1ed;
+    --ink: #1a1b1a;
+    --slate: #5a5c58;
+    --muted: #6f716c;
+    --line: #e3e6e1;
+    --line-strong: #d2d6cf;
+    --accent: #367b2b;          /* brand green #4ca63c, deepened for AA text/button contrast */
+    --accent-brand: #4ca63c;
+    --accent-tint: #e8f3e5;
+    --accent-border: #c9e3c2;
+    --dark: #0f1a14;
+    --dark-2: #16241c;
+    --dark-line: #24342a;
+    --dark-ink: #f2f3f0;
+    --dark-muted: #8fa396;
+    --dark-accent: #6cc15b;
+    --orange: #f0a848;
+    --yellow: #d8c048;
+    --green: #60a830;
+    --yc: #ff6600;
+
+    /* spacing (4/8 based) */
+    --s-1: 4px;
+    --s-2: 8px;
+    --s-3: 12px;
+    --s-4: 16px;
+    --s-5: 20px;
+    --s-6: 24px;
+    --s-8: 32px;
+    --s-10: 40px;
+    --s-12: 48px;
+    --s-16: 64px;
+    --s-20: 80px;
+    --s-24: 96px;
+    --s-30: 120px;
+
+    /* type */
+    --f-head: "Inter", sans-serif;
+    --f-body: "Inter", sans-serif;
+    --f-mono: "IBM Plex Mono", monospace;
+    --f-word: "Instrument Sans", "Inter", sans-serif;
+    --t-hero: 52px;
+    --t-h2: 40px;
+    --t-h3: 24px;
+    --t-lead: 18px;
+    --t-body: 16px;
+    --t-sm: 14px;
+    --t-xs: 12px;
+
+    --radius: 6px;
+    --radius-sm: 4px;
+    --radius-lg: 12px;
+    --frame: 1264px;
+    --shadow-mock: 0 30px 45px -30px rgba(15, 26, 20, .28), 0 18px 36px -18px rgba(0, 0, 0, .12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--f-body); font-size: var(--t-body); line-height: 1.5; color: var(--ink); background: var(--white); -webkit-font-smoothing: antialiased; }
+  img { display: block; }
+  a { color: inherit; text-decoration: none; }
+
+  /* ---------- blueprint frame ---------- */
+  .band { width: 100%; display: flex; justify-content: center; border-bottom: 1px solid var(--line); }
+  .band.grey { background: var(--surface); }
+  .band.dark { background: var(--dark); border-bottom-color: var(--dark-line); }
+  .frame { width: var(--frame); border-left: 1px solid var(--line); border-right: 1px solid var(--line); display: flex; flex-direction: column; }
+  .dark .frame { border-color: var(--dark-line); }
+  .pad { padding: var(--s-24) var(--s-10); display: flex; flex-direction: column; gap: var(--s-12); }
+  .rule { border-top: 1px solid var(--line); }
+  .dark .rule { border-top-color: var(--dark-line); }
+
+  /* ---------- type ---------- */
+  .h-hero, .h2, .h3 { font-family: var(--f-head); font-weight: 300; letter-spacing: -0.03em; color: var(--ink); }
+  .h-hero { font-size: var(--t-hero); line-height: 1.1; }
+  .h2 { font-size: var(--t-h2); line-height: 1.1; }
+  .h3 { font-size: var(--t-h3); line-height: 1.15; letter-spacing: -0.015em; }
+  .mute { color: var(--slate); }
+  .dark .h2, .dark .h3 { color: var(--dark-ink); }
+  .dark .mute { color: var(--dark-muted); }
+  .lead { font-size: var(--t-lead); line-height: 1.5; color: var(--slate); }
+  .body { font-size: var(--t-body); line-height: 1.5; color: var(--slate); }
+  .small { font-size: var(--t-sm); line-height: 1.45; color: var(--slate); }
+  .label { font-size: var(--t-sm); line-height: 1.4; color: var(--slate); font-weight: 500; }
+  .label b { color: var(--ink); font-weight: 600; }
+  .mono { font-family: var(--f-mono); font-size: var(--t-xs); line-height: 1.4; letter-spacing: 0.02em; }
+  b, strong { font-weight: 600; color: var(--ink); }
+
+  /* ---------- buttons ---------- */
+  .btns { display: flex; gap: var(--s-3); align-items: center; }
+  .btn { display: inline-flex; align-items: center; gap: var(--s-2); height: 48px; padding: 0 var(--s-6); border-radius: var(--radius-sm); font-size: var(--t-body); font-weight: 500; line-height: 1; white-space: nowrap; }
+  .btn.sm { height: 40px; padding: 0 var(--s-4); font-size: var(--t-sm); }
+  .btn.primary { background: var(--accent); color: var(--white); }
+  .btn.outline { background: var(--white); color: var(--accent); border: 1px solid var(--accent-border); }
+  .btn .chev { font-size: 18px; line-height: 1; }
+  .link { color: var(--accent); font-weight: 500; font-size: var(--t-body); display: inline-flex; gap: var(--s-1); align-items: center; }
+
+  /* ---------- nav ---------- */
+  .nav { height: 76px; padding: 0 var(--s-10); display: flex; align-items: center; justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: var(--s-3); }
+  .brand img { height: 34px; width: auto; }
+  .brand span { font-family: var(--f-word); font-weight: 500; font-size: 19px; letter-spacing: -0.01em; color: var(--ink); }
+  .nav-left { display: flex; align-items: center; gap: var(--s-12); }
+  .nav-links { display: flex; gap: var(--s-8); font-size: 15px; font-weight: 500; color: var(--ink); }
+  .nav-right { display: flex; align-items: center; gap: var(--s-6); font-size: 15px; font-weight: 500; }
+
+  /* ---------- hero ---------- */
+  .hero { display: grid; grid-template-columns: 7fr 5fr; gap: var(--s-12); padding: var(--s-12) var(--s-10) var(--s-12) var(--s-10); align-items: stretch; }
+  .hero-copy { display: flex; flex-direction: column; justify-content: center; gap: var(--s-10); padding: var(--s-16) 0 var(--s-16) var(--s-4); }
+  .eyebrow { display: flex; align-items: center; gap: var(--s-2); font-size: var(--t-sm); color: var(--slate); }
+  .yc { width: 20px; height: 20px; border-radius: 3px; background: var(--yc); color: var(--white); font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; line-height: 1; }
+  .eyebrow b { font-weight: 500; }
+  .hero-facts { display: flex; gap: var(--s-6); font-size: var(--t-sm); color: var(--slate); }
+  .hero-facts span { display: flex; align-items: center; gap: var(--s-2); }
+  .tick { width: 16px; height: 16px; border-radius: 50%; background: var(--accent-tint); color: var(--accent); font-size: 10px; font-weight: 600; display: flex; align-items: center; justify-content: center; line-height: 1; flex-shrink: 0; }
+
+  .art { border-radius: var(--radius-lg); min-height: 600px; padding: var(--s-12) var(--s-10); display: flex; flex-direction: column; justify-content: center; gap: var(--s-3);
+    background:
+      radial-gradient(120% 70% at 0% 0%, rgba(240,168,72,.95) 0%, rgba(240,168,72,0) 60%),
+      radial-gradient(90% 60% at 100% 35%, rgba(216,192,72,.85) 0%, rgba(216,192,72,0) 65%),
+      radial-gradient(110% 70% at 30% 100%, rgba(96,168,48,.9) 0%, rgba(96,168,48,0) 65%),
+      linear-gradient(160deg, #f7d6a0 0%, #efe3a2 45%, #c6e0a6 100%); }
+
+  /* ---------- UI mocks ---------- */
+  .mock { background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow-mock); border: 1px solid rgba(15,26,20,.06); display: flex; flex-direction: column; overflow: hidden; }
+  .mock-bar { display: flex; align-items: center; justify-content: space-between; padding: var(--s-3) var(--s-4); border-bottom: 1px solid var(--line); background: var(--surface); }
+  .dots { display: flex; gap: 6px; }
+  .dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--line-strong); display: block; }
+  .mock-title { font-size: var(--t-xs); font-weight: 600; color: var(--ink); }
+  .mock-body { padding: var(--s-4); display: flex; flex-direction: column; gap: var(--s-3); }
+  .pt { display: flex; justify-content: space-between; align-items: center; }
+  .pt .mono { color: var(--slate); }
+  .chip { display: inline-flex; align-items: center; gap: var(--s-1); padding: 2px var(--s-2); border-radius: 999px; font-size: 11px; font-weight: 500; line-height: 1.5; background: var(--accent-tint); color: var(--accent); white-space: nowrap; }
+  .chip.grey { background: var(--surface-2); color: var(--slate); }
+  .chip.amber { background: #fbefd9; color: #9a5d12; }
+  .chart-rows { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--radius-sm); }
+  .chart-row { display: flex; justify-content: space-between; align-items: center; padding: var(--s-2) var(--s-3); font-size: 13px; color: var(--ink); border-bottom: 1px solid var(--line); }
+  .chart-row:last-child { border-bottom: 0; }
+  .chart-row .tick { background: var(--accent-brand); color: var(--white); }
+  .steps { display: flex; flex-direction: column; gap: var(--s-2); }
+  .step { display: grid; grid-template-columns: 64px 1fr auto; gap: var(--s-3); align-items: center; padding: var(--s-2) var(--s-3); border-radius: var(--radius-sm); background: var(--surface); }
+  .step.active { background: var(--accent-tint); }
+  .step .mono { color: var(--muted); }
+  .step.active .mono { color: var(--accent); }
+  .step-t { display: flex; flex-direction: column; }
+  .step-t strong { font-size: 13px; font-weight: 600; line-height: 1.35; }
+  .step-t span { font-size: 12px; color: var(--slate); line-height: 1.35; }
+  .caption { font-size: var(--t-xs); color: rgba(26,27,26,.62); font-weight: 500; }
+
+  /* ---------- audience row ---------- */
+  .aud-head { padding: var(--s-6) var(--s-10); display: flex; justify-content: space-between; align-items: center; }
+  .aud { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .aud-item { padding: var(--s-8) var(--s-10) var(--s-10); display: flex; flex-direction: column; gap: var(--s-4); border-right: 1px solid var(--line); }
+  .aud-item:last-child { border-right: 0; }
+  .icon-tile { width: 40px; height: 40px; border-radius: var(--radius-sm); border: 1px solid var(--accent-border); display: flex; align-items: center; justify-content: center; background: var(--white); flex-shrink: 0; }
+  .icon-tile svg { width: 20px; height: 20px; }
+
+  /* ---------- bento ---------- */
+  .bento { display: flex; flex-direction: column; gap: var(--s-4); }
+  .bento-row { display: grid; gap: var(--s-4); }
+  .r-21 { grid-template-columns: 2fr 1fr; }
+  .r-111 { grid-template-columns: 1fr 1fr 1fr; }
+  .card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); display: flex; flex-direction: column; overflow: hidden; }
+  .card-head { padding: var(--s-8) var(--s-8) var(--s-6); display: flex; flex-direction: column; gap: var(--s-3); }
+  .card-kicker { display: flex; justify-content: space-between; align-items: center; font-size: var(--t-sm); color: var(--muted); }
+  .card-kicker .num { color: var(--accent); font-weight: 500; }
+  .wash { flex: 1; padding: var(--s-8); display: flex; flex-direction: column; justify-content: flex-end; gap: var(--s-3);
+    background: linear-gradient(150deg, #fbf3e3 0%, #f6f2d8 45%, #e6f1dc 100%); border-top: 1px solid var(--line); }
+  .wash.cool { background: linear-gradient(160deg, #f3f6f1 0%, #e9f2e4 100%); }
+
+  .trace { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-2); }
+  .trace-step { background: var(--white); border-radius: var(--radius-sm); border: 1px solid var(--line); padding: var(--s-3); display: flex; flex-direction: column; gap: var(--s-2); }
+  .trace-step .mono { color: var(--accent); }
+  .trace-step strong { font-size: 13px; line-height: 1.35; }
+  .trace-step p { font-size: 12px; line-height: 1.4; color: var(--slate); }
+  .trace-grade { display: flex; justify-content: space-between; align-items: center; padding-top: var(--s-2); border-top: 1px dashed var(--line-strong); font-size: 11px; color: var(--slate); }
+
+  .list { display: flex; flex-direction: column; }
+  .list-item { display: grid; grid-template-columns: 28px 1fr; gap: var(--s-3); padding: var(--s-4) 0; border-top: 1px dashed var(--line-strong); }
+  .list-item .mono { color: var(--accent); padding-top: 3px; }
+  .list-item strong { font-size: 15px; font-weight: 600; display: block; }
+  .list-item p { font-size: 14px; color: var(--slate); line-height: 1.45; }
+
+  .record { display: flex; flex-direction: column; gap: var(--s-2); }
+  .kv { display: grid; grid-template-columns: 92px 1fr; gap: var(--s-2); font-size: 12px; line-height: 1.4; padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .kv:last-child { border-bottom: 0; }
+  .kv span:first-child { color: var(--muted); }
+  .redact { display: inline-block; height: 10px; width: 72px; background: var(--ink); border-radius: 2px; vertical-align: middle; opacity: .85; }
+
+  .flow { display: flex; flex-direction: column; gap: var(--s-2); }
+  .flow-item { display: flex; align-items: center; gap: var(--s-3); background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: var(--s-3) var(--s-4); }
+  .flow-item strong { font-size: 14px; flex: 1; }
+  .flow-item .small { font-size: 12px; }
+  .flow-join { height: 12px; width: 1px; background: var(--line-strong); margin-left: 27px; }
+
+  .timeline { display: grid; grid-template-columns: repeat(7, 1fr); gap: var(--s-1); }
+  .tl { height: 6px; border-radius: 3px; background: var(--surface-2); display: block; }
+  .tl.done { background: var(--accent-brand); }
+  .tl.now { background: var(--yellow); }
+  .soon { display: flex; flex-direction: column; gap: var(--s-3); }
+  .ph-line { height: 8px; border-radius: 4px; background: rgba(26,27,26,.08); }
+
+  /* ---------- dark chapter ---------- */
+  .statements { display: flex; flex-direction: column; gap: var(--s-8); }
+  .statement { font-family: var(--f-head); font-weight: 300; font-size: 40px; line-height: 1.12; letter-spacing: -0.03em; color: var(--dark-ink); }
+  .statement .mute { color: var(--dark-muted); }
+  .eyebrow-dark { font-size: var(--t-sm); color: var(--dark-muted); display: flex; gap: var(--s-2); align-items: center; }
+  .eyebrow-dark i { width: 8px; height: 8px; border-radius: 50%; background: var(--dark-accent); display: block; }
+  .chapter-top { display: grid; grid-template-columns: 7fr 5fr; gap: var(--s-16); align-items: center; }
+  .dark-btn { background: var(--dark-2); color: var(--dark-ink); border: 1px solid var(--dark-line); }
+  .rubric { background: var(--dark-2); border: 1px solid var(--dark-line); border-radius: var(--radius); display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(0,0,0,.6); }
+  .rubric .mock-bar { background: #1b2b21; border-bottom-color: var(--dark-line); }
+  .rubric .mock-title { color: var(--dark-ink); }
+  .rubric .dots i { background: #34463a; }
+  .rubric-body { padding: var(--s-5); display: flex; flex-direction: column; gap: var(--s-3); }
+  .rq { font-size: 13px; line-height: 1.5; color: var(--dark-ink); padding: var(--s-3); border-radius: var(--radius-sm); background: rgba(242,243,240,.04); border: 1px solid var(--dark-line); }
+  .rq .mono { color: var(--dark-muted); display: block; margin-bottom: var(--s-1); }
+  .crit { display: grid; grid-template-columns: 1fr auto; gap: var(--s-3); align-items: center; font-size: 13px; color: var(--dark-ink); padding: var(--s-2) 0; border-bottom: 1px solid var(--dark-line); }
+  .crit:last-child { border-bottom: 0; }
+  .score { font-family: var(--f-mono); font-size: 12px; padding: 2px var(--s-2); border-radius: 999px; }
+  .score.ok { background: rgba(108,193,91,.14); color: var(--dark-accent); }
+  .score.flag { background: rgba(240,168,72,.14); color: var(--orange); }
+  .rubric-note { font-size: 12px; color: var(--dark-muted); line-height: 1.5; padding: var(--s-3); border-left: 2px solid var(--orange); background: rgba(240,168,72,.06); }
+  .rubric-foot { display: flex; justify-content: space-between; align-items: center; padding: var(--s-3) var(--s-5); border-top: 1px solid var(--dark-line); font-size: 12px; color: var(--dark-muted); }
+  .rubric-foot strong { color: var(--dark-ink); }
+
+  .pw { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--dark-line); }
+  .pw-item { padding: var(--s-8) var(--s-8) var(--s-8) 0; display: flex; flex-direction: column; gap: var(--s-3); }
+  .pw-item + .pw-item { padding-left: var(--s-8); border-left: 1px solid var(--dark-line); }
+  .pw-num { display: flex; align-items: center; gap: var(--s-3); }
+  .pw-num .mono { color: var(--dark-accent); }
+  .pw-num .bar { flex: 1; height: 1px; background: var(--dark-line); }
+  .pw-item strong { color: var(--dark-ink); font-size: 18px; font-weight: 500; }
+  .pw-item p { color: var(--dark-muted); font-size: 15px; line-height: 1.5; }
+
+  /* ---------- benchmarks + workflows ---------- */
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-16); }
+  .split-l { display: flex; flex-direction: column; gap: var(--s-6); }
+  .table { display: flex; flex-direction: column; border-top: 1px solid var(--ink); }
+  .tr { display: grid; grid-template-columns: 1fr 160px 32px; align-items: center; padding: var(--s-5) 0; border-bottom: 1px solid var(--line); }
+  .tr.th { padding: var(--s-3) 0; font-size: var(--t-xs); color: var(--muted); font-weight: 500; }
+  .tr .bn { font-family: var(--f-head); font-weight: 300; font-size: 24px; letter-spacing: -0.015em; color: var(--ink); line-height: 1.2; }
+  .tr .pub { font-size: 15px; color: var(--slate); }
+  .tr .arr { color: var(--accent); font-size: 18px; text-align: right; }
+
+  .wf { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+  .wf-item { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: var(--s-8); display: flex; flex-direction: column; gap: var(--s-8); min-height: 152px; justify-content: space-between; background: var(--white); }
+  .wf-item .mono { color: var(--accent); font-size: 13px; }
+  .wf-item .h3 { font-size: 26px; }
+
+  /* ---------- data path ---------- */
+  .path { display: grid; grid-template-columns: repeat(5, 1fr); }
+  .stage { display: flex; flex-direction: column; gap: var(--s-4); padding-right: var(--s-6); }
+  .stage-top { display: flex; align-items: center; }
+  .node { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--accent-border); background: var(--white); display: flex; align-items: center; justify-content: center; font-family: var(--f-mono); font-size: 12px; color: var(--accent); flex-shrink: 0; }
+  .node.end { background: var(--accent); color: var(--white); border-color: var(--accent); }
+  .wire { flex: 1; height: 1px; background: var(--accent-border); }
+  .stage:last-child .wire { background: transparent; }
+  .stage strong { font-size: 17px; font-weight: 600; }
+  .stage p { font-size: 14px; color: var(--slate); line-height: 1.5; }
+  .trust { display: flex; justify-content: space-between; align-items: center; padding: var(--s-5) var(--s-6); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+  .trust-line { display: flex; gap: var(--s-4); align-items: center; font-family: var(--f-mono); font-size: 13px; letter-spacing: 0.04em; color: var(--ink); }
+  .trust-line i { width: 4px; height: 4px; border-radius: 50%; background: var(--accent-brand); display: block; }
+
+  /* ---------- proof placeholder ---------- */
+  .proof { display: grid; grid-template-columns: 7fr 5fr; gap: var(--s-4); }
+  .ph { border: 1px dashed var(--line-strong); border-radius: var(--radius); background: var(--white); }
+  .quote-card { padding: var(--s-10); display: flex; flex-direction: column; gap: var(--s-8); justify-content: space-between; }
+  .quote { font-family: var(--f-head); font-weight: 300; font-size: 30px; line-height: 1.2; letter-spacing: -0.02em; color: var(--slate); }
+  .who { display: flex; align-items: center; gap: var(--s-4); }
+  .avatar { width: 48px; height: 48px; border-radius: var(--radius-sm); background: var(--surface-2); border: 1px dashed var(--line-strong); display: flex; align-items: center; justify-content: center; font-size: 10px; color: var(--muted); text-align: center; line-height: 1.2; }
+  .ph-tag { font-family: var(--f-mono); font-size: 11px; color: var(--muted); letter-spacing: 0.04em; }
+  .stats { display: flex; flex-direction: column; gap: var(--s-4); }
+  .stat { padding: var(--s-6) var(--s-8); display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); flex: 1; }
+  .stat-n { font-family: var(--f-head); font-weight: 300; font-size: 40px; line-height: 1; letter-spacing: -0.03em; color: var(--muted); }
+
+  /* ---------- final CTA ---------- */
+  .cta { display: grid; grid-template-columns: 7fr 5fr; gap: var(--s-16); align-items: start; }
+  .cta-l { display: flex; flex-direction: column; gap: var(--s-8); }
+  .cta-r { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-8); }
+  .side { display: flex; flex-direction: column; gap: var(--s-3); }
+  .side strong { font-size: 16px; }
+
+  /* ---------- footer ---------- */
+  .foot { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr; }
+  .fcol { padding: var(--s-12) var(--s-8); display: flex; flex-direction: column; gap: var(--s-4); border-left: 1px dashed var(--line-strong); }
+  .fcol:first-child { border-left: 0; padding-left: var(--s-10); gap: var(--s-5); }
+  .fcol h4 { font-size: 15px; font-weight: 600; color: var(--ink); }
+  .fcol a, .fcol p { font-size: 15px; color: var(--slate); }
+  .foot-base { padding: var(--s-6) var(--s-10); display: flex; justify-content: space-between; align-items: center; font-size: var(--t-sm); color: var(--slate); }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="band" id="nav">
+  <div class="frame">
+    <nav class="nav">
+      <div class="nav-left">
+        <a class="brand" href="#">
+          <img src="../../assets/logo-mark.png" alt="Archangel Health mark">
+          <span>Archangel Health</span>
+        </a>
+        <div class="nav-links">
+          <a href="#products">Products</a>
+          <a href="#">For health systems</a>
+          <a href="#physicians">Physicians</a>
+          <a href="#data">Data contributors</a>
+          <a href="#mission">Mission</a>
+        </div>
+      </div>
+      <div class="nav-right">
+        <a href="#">Log in</a>
+        <a class="btn primary sm" href="#cta">Get data <span class="chev">›</span></a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="band" id="hero">
+  <div class="frame">
+    <div class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="yc">Y</span><b>Backed by Y Combinator</b></div>
+        <h1 class="h-hero">The post-training stack for medicine. <span class="mute"><span style="white-space:nowrap">Physician-verified</span> RL environments, data and evals that make capable models reliable and safe.</span></h1>
+        <div class="btns">
+          <a class="btn primary" href="#cta">Get data <span class="chev">›</span></a>
+          <a class="btn outline" href="#products">See a sample record</a>
+        </div>
+        <div class="hero-facts">
+          <span><i class="tick">✓</i>Real, de-identified cases</span>
+          <span><i class="tick">✓</i>Graded by physicians</span>
+          <span><i class="tick">✓</i>IP-cleared</span>
+        </div>
+      </div>
+
+      <div class="art">
+        <div class="mock">
+          <div class="mock-bar">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <span class="mock-title">Sandbox EHR · Patient chart</span>
+            <span class="chip">Live trace</span>
+          </div>
+          <div class="mock-body">
+            <div class="pt">
+              <strong style="font-size:15px">Patient 0421</strong>
+              <span class="mono">de-identified · sample</span>
+            </div>
+            <div class="chart-rows">
+              <div class="chart-row"><span>Encounters</span><i class="tick">✓</i></div>
+              <div class="chart-row"><span>Lab results</span><i class="tick">✓</i></div>
+              <div class="chart-row"><span>Medications</span><i class="tick">✓</i></div>
+            </div>
+            <div class="steps">
+              <div class="step"><span class="mono">Agent/01</span><div class="step-t"><strong>Find the relevant record</strong><span>Retrieve chart context and history</span></div><span class="chip">Graded</span></div>
+              <div class="step"><span class="mono">Agent/02</span><div class="step-t"><strong>Connect the evidence</strong><span>Reason across notes and results</span></div><span class="chip">Graded</span></div>
+              <div class="step active"><span class="mono">Agent/03</span><div class="step-t"><strong>Choose the next action</strong><span>Use EHR tools inside the sandbox</span></div><span class="chip amber">In review</span></div>
+              <div class="step"><span class="mono">Agent/04</span><div class="step-t"><strong>Leave a complete trace</strong><span>Document the work for grading</span></div><span class="chip grey">Queued</span></div>
+            </div>
+          </div>
+        </div>
+        <span class="caption">Illustrative workflow · physician-graded at every step</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHO WE BUILD FOR ============ -->
+<section class="band" id="audience">
+  <div class="frame">
+    <div class="aud-head rule" style="border-top:0">
+      <span class="label"><b>Who we build for.</b> Teams that need models to be right when a patient is downstream.</span>
+    </div>
+    <div class="aud rule">
+      <div class="aud-item">
+        <div class="icon-tile"><svg viewBox="0 0 20 20" fill="none" stroke="#367b2b" stroke-width="1.5"><circle cx="10" cy="10" r="7"/><path d="M3 10h14M10 3c2.2 2 2.2 12 0 14M10 3c-2.2 2-2.2 12 0 14"/></svg></div>
+        <p class="lead"><b>Frontier AI labs.</b> Training and evaluating general models that have to hold up on medicine.</p>
+      </div>
+      <div class="aud-item">
+        <div class="icon-tile"><svg viewBox="0 0 20 20" fill="none" stroke="#367b2b" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="1.5"/><path d="M3 8h14M7 11.5h6"/></svg></div>
+        <p class="lead"><b>Applied medical AI companies.</b> Building agents and models for real clinical workflows.</p>
+      </div>
+      <div class="aud-item">
+        <div class="icon-tile"><svg viewBox="0 0 20 20" fill="none" stroke="#367b2b" stroke-width="1.5"><path d="M4 17V6l6-3 6 3v11"/><path d="M10 8v5M7.5 10.5h5M2.5 17h15"/></svg></div>
+        <p class="lead"><b>Healthcare organizations.</b> From providers to life sciences, testing AI on their own cases.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRODUCTS BENTO ============ -->
+<section class="band grey" id="products">
+  <div class="frame">
+    <div class="pad">
+      <h2 class="h2" style="max-width:1040px">Five products. One post-training stack. <span class="mute">Each one graded by physicians who carry the consequences.</span></h2>
+
+      <div class="bento">
+        <div class="bento-row r-21">
+          <!-- RL environments -->
+          <article class="card">
+            <div class="card-head">
+              <div class="card-kicker"><span><span class="num">01</span> · Practice in context</span><span class="chip">Tool-calling EHR</span></div>
+              <h3 class="h3">RL environments</h3>
+              <p class="body" style="max-width:620px">Agents work inside a sandboxed EHR and are graded at every step. Plus long-horizon medical tasks: multi-visit clinical work, scored against what happened next.</p>
+            </div>
+            <div class="wash" style="justify-content:center">
+              <div class="mock">
+                <div class="mock-bar">
+                  <div class="dots"><i></i><i></i><i></i></div>
+                  <span class="mock-title">Episode 0421 · Sandbox EHR</span>
+                  <span class="chip grey">Visit 3 of 7</span>
+                </div>
+                <div class="mock-body" style="gap:var(--s-4)">
+                  <div class="timeline">
+                    <span class="tl done"></span><span class="tl done"></span><span class="tl now"></span><span class="tl"></span><span class="tl"></span><span class="tl"></span><span class="tl"></span>
+                  </div>
+              <div class="trace">
+                <div class="trace-step"><span class="mono">01 · Retrieve</span><strong>Find the relevant record</strong><p>Chart context and clinical history.</p><div class="trace-grade"><span>Physician</span><span class="chip">Pass</span></div></div>
+                <div class="trace-step"><span class="mono">02 · Reason</span><strong>Connect the evidence</strong><p>Across encounters, notes and results.</p><div class="trace-grade"><span>Physician</span><span class="chip">Pass</span></div></div>
+                <div class="trace-step"><span class="mono">03 · Act</span><strong>Choose the next action</strong><p>EHR tools inside the sandbox.</p><div class="trace-grade"><span>Physician</span><span class="chip amber">Corrected</span></div></div>
+                <div class="trace-step"><span class="mono">04 · Document</span><strong>Leave a complete trace</strong><p>The work, ready for grading.</p><div class="trace-grade"><span>Physician</span><span class="chip">Pass</span></div></div>
+              </div>
+                </div>
+              </div>
+              <span class="caption">Illustrative · sample long-horizon episode, no real patient data</span>
+            </div>
+          </article>
+
+          <!-- Post-training data -->
+          <article class="card">
+            <div class="card-head">
+              <div class="card-kicker"><span><span class="num">02</span> · Refine the model</span></div>
+              <h3 class="h3">Post-training data</h3>
+              <p class="body">Physician-written answers, preferences and rubrics.</p>
+            </div>
+            <div style="padding:0 var(--s-8) var(--s-6)">
+              <div class="list">
+                <div class="list-item"><span class="mono">01</span><div><strong>SFT</strong><p>Physician-written answers teach sound clinical reasoning.</p></div></div>
+                <div class="list-item"><span class="mono">02</span><div><strong>RLHF</strong><p>Physician comparisons guide models toward better answers.</p></div></div>
+                <div class="list-item"><span class="mono">03</span><div><strong>Red teaming</strong><p>Adversarial cases expose unsafe reasoning and blind spots.</p></div></div>
+                <div class="list-item"><span class="mono">04</span><div><strong>Rubric and verifier-based RL</strong><p>Rubrics and verifiers reward accurate, evidence-backed reasoning.</p></div></div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="bento-row r-111">
+          <!-- Datasets -->
+          <article class="card">
+            <div class="card-head">
+              <div class="card-kicker"><span><span class="num">03</span> · Ground in reality</span></div>
+              <h3 class="h3">Datasets and evals</h3>
+              <p class="body">De-identified records and imaging: off-the-shelf, multimodal, or built to spec.</p>
+            </div>
+            <div class="wash cool">
+              <div class="mock">
+                <div class="mock-bar"><span class="mock-title">Record 0421</span><span class="chip">De-identified</span></div>
+                <div class="mock-body" style="gap:0">
+                  <div class="record">
+                    <div class="kv"><span>Name</span><span><i class="redact"></i></span></div>
+                    <div class="kv"><span>Age band</span><span>60–69</span></div>
+                    <div class="kv"><span>Encounters</span><span>7 visits · dates shifted</span></div>
+                    <div class="kv"><span>Modalities</span><span>Notes · labs · CXR</span></div>
+                  </div>
+                </div>
+              </div>
+              <a class="link" href="#">See a sample record →</a>
+            </div>
+          </article>
+
+          <!-- Labeling -->
+          <article class="card">
+            <div class="card-head">
+              <div class="card-kicker"><span><span class="num">04</span> · Add expert judgment</span></div>
+              <h3 class="h3">Labeling as a service</h3>
+              <p class="body">Our physicians label your data, to your guidelines.</p>
+            </div>
+            <div class="wash cool" style="gap:0;justify-content:center">
+              <div class="flow">
+                <div class="flow-item"><span class="node" style="width:28px;height:28px;font-size:11px">01</span><strong>Review</strong><span class="small">Read the case</span></div>
+                <div class="flow-join"></div>
+                <div class="flow-item"><span class="node" style="width:28px;height:28px;font-size:11px">02</span><strong>Correct</strong><span class="small">Fix what's wrong</span></div>
+                <div class="flow-join"></div>
+                <div class="flow-item"><span class="node end" style="width:28px;height:28px;font-size:11px">03</span><strong>Verify</strong><span class="small">Sign off</span></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Benchmark -->
+          <article class="card">
+            <div class="card-head">
+              <div class="card-kicker"><span><span class="num">05</span> · On the horizon</span><span class="chip amber">Coming soon</span></div>
+              <h3 class="h3">Medical Guideline Benchmark</h3>
+              <p class="body">Testing how agents extract guideline evidence and turn it into recommendations.</p>
+            </div>
+            <div class="wash" style="gap:var(--s-4)">
+              <div class="mock">
+                <div class="mock-body soon">
+                  <div class="pt"><span class="mock-title">Guideline → recommendation</span><span class="chip grey">v0</span></div>
+                  <div class="ph-line" style="width:92%"></div>
+                  <div class="ph-line" style="width:76%"></div>
+                  <div class="ph-line" style="width:84%"></div>
+                  <div class="ph-line" style="width:58%"></div>
+                </div>
+              </div>
+              <a class="link" href="#cta">Get early access ›</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DARK CHAPTER: MISSION + PHYSICIANS ============ -->
+<section class="band dark" id="mission">
+  <div class="frame">
+    <div class="pad" style="gap:var(--s-16)">
+      <div class="chapter-top">
+        <div style="display:flex;flex-direction:column;gap:var(--s-10)">
+          <span class="eyebrow-dark"><i></i>Our mission</span>
+          <div class="statements">
+            <p class="statement">Verification is the scarce input <span class="mute">in medical AI.</span></p>
+            <p class="statement">A 70% benchmark score is not enough <span class="mute">when a patient is downstream.</span></p>
+            <p class="statement">The people who carry the consequences <span class="mute">should define what correct means.</span></p>
+          </div>
+        </div>
+        <div class="rubric">
+          <div class="mock-bar">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <span class="mock-title">Physician rubric · Case 0421</span>
+            <span class="score ok">3 / 4</span>
+          </div>
+          <div class="rubric-body">
+            <div class="rq"><span class="mono">Model response · excerpt</span>Recommends dose adjustment based on most recent creatinine; does not account for interacting medication.</div>
+            <div class="crit"><span>Retrieved the relevant labs</span><span class="score ok">Pass</span></div>
+            <div class="crit"><span>Reasoning is evidence-backed</span><span class="score ok">Pass</span></div>
+            <div class="crit"><span>Checked medication interactions</span><span class="score flag">Flag</span></div>
+            <div class="crit"><span>Documented next steps clearly</span><span class="score ok">Pass</span></div>
+            <div class="rubric-note">Physician note: reasoning breaks at step 3. Corrected answer written and attached.</div>
+          </div>
+          <div class="rubric-foot"><span>Graded by <strong>Physician · internal medicine</strong></span><span>Illustrative</span></div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:var(--s-8)" id="physicians">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s-12)">
+          <h2 class="h2" style="max-width:880px">How a case gets graded. <span class="mute">By a paid network of physician evaluators.</span></h2>
+          <a class="btn dark-btn" href="#">Become a medical evaluator <span class="chev">›</span></a>
+        </div>
+        <div class="pw">
+          <div class="pw-item"><div class="pw-num"><span class="mono">01</span><span class="bar"></span></div><strong>Case</strong><p>A physician works through a real de-identified case: labs, notes, medications, imaging.</p></div>
+          <div class="pw-item"><div class="pw-num"><span class="mono">02</span><span class="bar"></span></div><strong>Response</strong><p>They review the model's answer, with the full reasoning, not just the conclusion.</p></div>
+          <div class="pw-item"><div class="pw-num"><span class="mono">03</span><span class="bar"></span></div><strong>Judgment</strong><p>They annotate, correct, refine and rate: marking where reasoning breaks and writing what's right.</p></div>
+          <div class="pw-item"><div class="pw-num"><span class="mono">04</span><span class="bar"></span></div><strong>Graded</strong><p>The judgment becomes training signal and eval data your model can learn from.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BENCHMARKS ============ -->
+<section class="band" id="benchmarks">
+  <div class="frame">
+    <div class="pad">
+      <div class="split">
+        <div class="split-l">
+          <h2 class="h2">Built for the benchmarks labs report. <span class="mute">Environments and data designed around the evals frontier teams publish.</span></h2>
+          <p class="small">Benchmarks are listed by name and publisher for reference. They are not customers or partners.</p>
+        </div>
+        <div class="table">
+          <div class="tr th"><span>Benchmark</span><span>Publisher</span><span></span></div>
+          <div class="tr"><span class="bn">HealthBench</span><span class="pub">OpenAI</span><span class="arr">↗</span></div>
+          <div class="tr"><span class="bn">HealthBench Professional</span><span class="pub">OpenAI</span><span class="arr">↗</span></div>
+          <div class="tr"><span class="bn">PhysicianBench</span><span class="pub">Stanford</span><span class="arr">↗</span></div>
+          <div class="tr"><span class="bn">MedHELM</span><span class="pub">Stanford</span><span class="arr">↗</span></div>
+          <div class="tr"><span class="bn">MedAgentBench</span><span class="pub">Stanford</span><span class="arr">↗</span></div>
+          <div class="tr"><span class="bn">MedCalc-Bench</span><span class="pub">NIH</span><span class="arr">↗</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WORKFLOWS ============ -->
+<section class="band grey" id="workflows">
+  <div class="frame">
+    <div class="pad">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s-12)">
+        <h2 class="h2" style="max-width:820px">Workflows we cover. <span class="mute">From the bedside reasoning to the paperwork that follows it.</span></h2>
+        <a class="link" href="#cta">Ask about your workflow ›</a>
+      </div>
+      <div class="wf">
+        <div class="wf-item"><span class="mono">01</span><h3 class="h3">Clinical reasoning</h3></div>
+        <div class="wf-item"><span class="mono">02</span><h3 class="h3">Imaging interpretation</h3></div>
+        <div class="wf-item"><span class="mono">03</span><h3 class="h3">Clinical documentation and RCM</h3></div>
+        <div class="wf-item"><span class="mono">04</span><h3 class="h3">Registry abstraction</h3></div>
+        <div class="wf-item"><span class="mono">05</span><h3 class="h3">Guideline and evidence synthesis</h3></div>
+        <div class="wf-item"><span class="mono">06</span><h3 class="h3">Care management and referrals</h3></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DATA TRUST ============ -->
+<section class="band" id="data">
+  <div class="frame">
+    <div class="pad">
+      <h2 class="h2" style="max-width:1040px">Data, protected at every step. <span class="mute">Every record follows the same path from source to license, and never beyond it.</span></h2>
+      <div class="path">
+        <div class="stage"><div class="stage-top"><span class="node">01</span><span class="wire"></span></div><strong>Your record</strong><p>We connect to source systems. Holders choose what to share, within their governance and IRB review.</p></div>
+        <div class="stage"><div class="stage-top"><span class="node">02</span><span class="wire"></span></div><strong>De-identified</strong><p>PHI scanning and Expert Determination. Dates shift together to preserve clinical timelines.</p></div>
+        <div class="stage"><div class="stage-top"><span class="node">03</span><span class="wire"></span></div><strong>Watermarked</strong><p>Each dataset is traceable to its source and license. Encrypted, with access logged.</p></div>
+        <div class="stage"><div class="stage-top"><span class="node">04</span><span class="wire"></span></div><strong>Licensed &amp; paid</strong><p>A named buyer licenses the data. The holder earns under the agreed terms.</p></div>
+        <div class="stage"><div class="stage-top"><span class="node end">05</span><span class="wire"></span></div><strong>Never resold</strong><p>Use stays within the license. No onward resale.</p></div>
+      </div>
+      <div class="trust">
+        <div class="trust-line"><span>REAL</span><i></i><span>DE-IDENTIFIED</span><i></i><span>IP-CLEARED</span><i></i><span>NEVER RESOLD BEYOND LICENSE</span></div>
+        <span class="small">Need data to stay on site? <a class="link" style="font-size:14px" href="#cta">Ask about federated evaluation ›</a></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROOF PLACEHOLDER ============ -->
+<section class="band" id="proof">
+  <div class="frame">
+    <div class="pad">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span class="label"><b>Customer proof.</b> Placeholder slots, to be filled with real, approved quotes and numbers.</span>
+        <span class="ph-tag">PLACEHOLDER</span>
+      </div>
+      <div class="proof">
+        <div class="ph quote-card">
+          <p class="quote">“[Customer quote: frontier lab or applied medical AI team, on what physician-graded data changed in their model.]”</p>
+          <div class="who">
+            <div class="avatar">[Logo]</div>
+            <div style="display:flex;flex-direction:column">
+              <strong style="font-size:15px">[Name]</strong>
+              <span class="small">[Role, company]</span>
+            </div>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="ph stat"><span class="stat-n">[Metric]</span><span class="small" style="text-align:right">[Environments shipped]</span></div>
+          <div class="ph stat"><span class="stat-n">[Metric]</span><span class="small" style="text-align:right">[Physician evaluators in network]</span></div>
+          <div class="ph stat"><span class="stat-n">[Metric]</span><span class="small" style="text-align:right">[Specialties covered]</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="band grey" id="cta">
+  <div class="frame">
+    <div class="pad" style="padding-top:var(--s-30);padding-bottom:var(--s-30)">
+      <div class="cta">
+        <div class="cta-l">
+          <h2 class="h2">Tell us what you're building. <span class="mute">We'll show you a sample record and an eval built to spec.</span></h2>
+          <div class="btns">
+            <a class="btn primary" href="#">Get data <span class="chev">›</span></a>
+            <a class="btn outline" href="#">Talk to us</a>
+          </div>
+        </div>
+        <div class="cta-r">
+          <div class="side">
+            <div class="icon-tile"><svg viewBox="0 0 20 20" fill="none" stroke="#367b2b" stroke-width="1.5"><path d="M6 3v5a4 4 0 0 0 8 0V3"/><path d="M10 12v2a3 3 0 0 0 6 0v-1"/><circle cx="16" cy="11.5" r="1.5"/></svg></div>
+            <strong>For physicians</strong>
+            <p class="small">Your expertise and judgement will power the future of medicine.</p>
+            <a class="link" href="#">Become an evaluator ›</a>
+          </div>
+          <div class="side">
+            <div class="icon-tile"><svg viewBox="0 0 20 20" fill="none" stroke="#367b2b" stroke-width="1.5"><ellipse cx="10" cy="5" rx="6" ry="2.5"/><path d="M4 5v10c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5V5M4 10c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5"/></svg></div>
+            <strong>For data holders</strong>
+            <p class="small">Earn from the clinical data you already hold.</p>
+            <a class="link" href="#">Set up your portal ›</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="band grey" id="footer">
+  <div class="frame">
+    <div class="foot">
+      <div class="fcol">
+        <a class="brand" href="#"><img src="../../assets/logo-mark.png" alt="Archangel Health mark"><span>Archangel Health</span></a>
+        <p>Berkeley, California</p>
+        <div class="eyebrow"><span class="yc">Y</span><b>Backed by Y Combinator</b></div>
+      </div>
+      <div class="fcol">
+        <h4>Products</h4>
+        <a href="#">RL environments</a>
+        <a href="#">Post-training data</a>
+        <a href="#">Datasets and evals</a>
+        <a href="#">Labeling as a service</a>
+        <a href="#">Guideline Benchmark</a>
+      </div>
+      <div class="fcol">
+        <h4>Company</h4>
+        <a href="#">Mission &amp; team</a>
+        <a href="#">For health systems</a>
+        <a href="#">Talk to us</a>
+        <a class="link" style="font-size:15px" href="#">Get data ›</a>
+      </div>
+      <div class="fcol">
+        <h4>Join</h4>
+        <a href="#">Physicians</a>
+        <a href="#">Data contributors</a>
+        <a href="#">Log in</a>
+      </div>
+      <div class="fcol">
+        <h4>Legal</h4>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Data use</a>
+      </div>
+    </div>
+    <div class="foot-base rule">
+      <span>© 2026 Archangel Health, Inc. All rights reserved.</span>
+      <span class="mono" style="color:var(--slate)">REAL · DE-IDENTIFIED · IP-CLEARED · NEVER RESOLD BEYOND LICENSE</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

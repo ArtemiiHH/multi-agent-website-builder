@@ -1,0 +1,31 @@
+Source: https://www.deepmark.me/blog/deepmark-recognized-as-a-leader-in-watermarking-by-sony-ai
+
+Home
+Company
+Blog
+Docs
+Contact
+Request a Demo
+11/06/2024
+DeepMark Recognized as a Leader in Watermarking by Sony AI
+DD
+by DeepMark
+1 min read
+
+In a recent groundbreaking study, the research team at Sony AI has acknowledged DeepMark as a top contender in digital watermarking. This recognition places us alongside prominent projects such as AudioSeal by FAIR at Meta and WavMark by Microsoft Research Asia. Our innovative approach and leading-edge technology continue to set industry standards and inspire global research initiatives in digital security. This citation underlines our commitment to pioneering developments in watermarking technology.
+
+You can read their paper here.
+
+Mark what you generate. Prove what you ship.
+
+Compliance you can demonstrate today, and a path to verified AI voice your customers actually trust, both built into the media you already produce.
+
+Request a Demo
+Home
+Company
+Blog
+Contact
+Request a Demo
+Backed by
+Combinator
+© 2026 DeepMark Inc. All rights reserved.

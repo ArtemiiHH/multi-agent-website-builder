@@ -27,6 +27,10 @@ let html = readFileSync(inp, 'utf8')
     `${a}${q}${v.split(',').map(s => { const [u, ...d] = s.trim().split(/\s+/); return [toData(u), ...d].join(' '); }).join(', ')}${q}`)
   .replace(/url\(\s*(["']?)([^"')]+)\1\s*\)/gi, (_, q, v) => `url(${q}${toData(v)}${q})`);
 
+// html_to_figma lays pages out at a 1280px viewport; pin the page to the 1440px design width.
+const pin = '<style data-figma-pin>html,body{width:1440px;min-width:1440px;}</style>';
+html = /<\/head>/i.test(html) ? html.replace(/<\/head>/i, `${pin}</head>`) : pin + html;
+
 writeFileSync(out, html);
 const mb = (Buffer.byteLength(html) / 1048576).toFixed(2);
 console.log(`saved ${out} (${mb} MB)`);

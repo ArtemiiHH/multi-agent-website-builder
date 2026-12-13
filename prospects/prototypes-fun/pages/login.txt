@@ -1,0 +1,7 @@
+URL: https://prototypes.fun/login  (NOT linked; /prototypes, /settings, /design-system all redirect here)
+
+Log into Proto
+[Google logo] Sign up / log in with Google
+or
+Email link
+(Auth via Stytch, currently pointing at Stytch *test* environment.)

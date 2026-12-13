@@ -1,0 +1,63 @@
+{
+  "company": "RATLOG",
+  "tagline": "Building Reusable Heavy-Lift Rockets",
+  "one_liner": "We're building reusable heavy-lift rockets to make access to space more affordable and more available. Launch capacity sold by the kilogram, shaped around your mission.",
+  "audience": "Satellite operators and mission teams who need launch capacity (B2B space launch customers), plus investors and press arriving via YC.",
+  "primary_cta": {"label": "Watch on YouTube", "href": "https://www.youtube.com/watch?v=i-RuldD2YHU"},
+  "secondary_cta": null,
+  "_cta_note": "The live page has NO contact or booking CTA; the only outbound action is the YouTube link and the founders' mailto/LinkedIn links. The 2026-10-16 version had 'Book a call' / 'Book a call with Charlie' -> https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ3ij8Zkbmzkbp31q_uxcfwb2bLkduhz0jd_89KE1BwD-fKc8Dcv9IkyXGufKZMxcvEjXBTb894i and 'Let's talk about your launch plans'. That is the prospect's own copy, but they removed it, so confirm the link before using it. Fallback: mailto:charlie.weise@ratlog.space (on live site).",
+  "nav": [
+    {"label": "Video", "href": "#yc-launch"},
+    {"label": "Problem", "href": "#problem"},
+    {"label": "Solution", "href": "#solution"},
+    {"label": "Team", "href": "#team"},
+    {"label": "Y Combinator logo", "href": "https://www.ycombinator.com/companies/ratlog"}
+  ],
+  "sections": [
+    {"type": "hero", "heading": "- Building Reusable Heavy-Lift Rockets -", "body": "BACKED BY Y COMBINATOR / F26", "items": ["THE NEXT CHAPTER ↓ (scroll link)"]},
+    {"type": "other", "heading": "01 / Our YC launch video", "body": "YouTube embed 'RATLOG - Building reusable heavy-lift rockets' (i-RuldD2YHU).", "items": ["Watch on YouTube ↗"]},
+    {"type": "features", "heading": "No launch. No revenue.", "body": "Your satellite is ready. Your launch slot isn't. Long waits, high prices and limited alternatives hold missions back.", "items": [
+      {"title": "Years on the ground.", "body": "Waits can stretch into years. Every delay pushes back the start of operations and revenue."},
+      {"title": "High launch costs.", "body": "Getting to orbit takes a significant share of a mission's budget. Fewer options mean less room to negotiate."},
+      {"title": "Your mission. Their terms.", "body": "You build around the available launch: its schedule, orbit and payload constraints."}
+    ], "_label": "02 / Your Problem"},
+    {"type": "how-it-works", "heading": "A bus to space. Built for heavy lift.", "body": "We're building reusable heavy-lift rockets to make access to space more affordable and more available. Launch capacity sold by the kilogram, shaped around your mission.", "items": [
+      {"value": "$400M+", "label": "in Launch Reservation Agreements."},
+      {"value": "hot-fired", "label": "First successful hot-fire test completed."},
+      {"value": "YC F26", "label": "Backed by Y Combinator."}
+    ], "_label": "03 / Our solution"},
+    {"type": "other", "heading": "The people behind the mission.", "body": "From propulsion and avionics to business. One team building the next path to orbit.", "items": [
+      {"name": "Charlie Weise", "role": "Chief Executive Officer", "photo": "assets/charlie-weise.png", "linkedin": "https://www.linkedin.com/in/charlieweise/", "email": "charlie.weise@ratlog.space"},
+      {"name": "Paul Kunhart", "role": "Chief Technology Officer", "photo": "assets/paul-kunhart.png", "linkedin": "https://www.linkedin.com/in/paul-kunhart-577266392/", "email": "paul.kunhart@ratlog.space"},
+      {"name": "Felix Kelm", "role": "Chief Avionics Officer", "photo": "assets/felix-kelm.png", "linkedin": "https://www.linkedin.com/in/felix-kelm-666a00407/", "email": "felix.kelm@ratlog.space"},
+      {"name": "Matty Driesnack", "role": "Chief Operating Officer", "photo": "assets/matty-driesnack.png", "linkedin": "https://www.linkedin.com/in/matty-driesnack/", "email": "matty.driesnack@ratlog.space"}
+    ], "_label": "04 / The team"}
+  ],
+  "proof": {
+    "logos": [{"name": "Y Combinator (backer, batch F26)", "path": "assets/y-combinator.svg"}],
+    "testimonials": [],
+    "metrics": [
+      "$400M+ in Launch Reservation Agreements",
+      "First successful hot-fire test completed",
+      "YC F26 / Backed by Y Combinator"
+    ],
+    "_note": "No customer names, partner logos or testimonials on the site. Off-site (YC profile, NOT on site, do not use without confirmation): $3.8B reservations from 8 customers, SPRIND LOI, engine with 90% fewer parts, up to 20 t payloads. See pages/_offsite-yc-profile.txt."
+  },
+  "brand": {
+    "colors": ["#000000", "#f4f4f2", "#ff7922", "#ff772b", "#929292", "#aaaaaa", "#252525", "#111111"],
+    "_colors_note": "From CSS :root: --black #000, --white #f4f4f2, --accent #ff7922 (orange), --muted #929292, --line #252525; lead text #aaa; video placeholder #111. #ff772b is the sampled orange of the logo rocket. YC badge is #FF6600 (YC's color, not RATLOG's).",
+    "fonts_detected": ["Arial, Helvetica, sans-serif (all headings and body)", "Courier New, monospace (uppercase 10px section labels, letter-spacing 1.7px)"],
+    "logo": "assets/ratlog-logo.png",
+    "_logo_note": "No SVG exists. 4000x2000 transparent PNG: white wordmark 'RATLOG' with an orange rocket forming the R stem, for dark backgrounds only."
+  },
+  "images": [
+    {"path": "assets/ratlog-logo.png", "what": "Primary logo, white wordmark plus orange rocket, transparent PNG 4000x2000"},
+    {"path": "assets/y-combinator.svg", "what": "YC orange 'Y' square badge used in nav (48x48)"},
+    {"path": "assets/charlie-weise.png", "what": "CEO portrait, 400x400, dark navy studio background"},
+    {"path": "assets/paul-kunhart.png", "what": "CTO portrait, 400x400, dark navy studio background"},
+    {"path": "assets/felix-kelm.png", "what": "Chief Avionics Officer portrait, 400x400"},
+    {"path": "assets/matty-driesnack.png", "what": "COO portrait, 400x400"},
+    {"path": "assets/yc-launch-video-thumb.jpg", "what": "YouTube thumbnail of their own launch video (1280x720): thermal-camera shot of an engine hot-fire with a worker in the foreground, RATLOG logo plus 'INDUSTRIALIZE SPACE'. The only product/hardware image they have. Text is baked in, so crop or overlay carefully."}
+  ],
+  "footer": {"links": [{"label": "RATLOG logo", "href": "#home"}], "legal": "Reusable heavy-lift rockets. Backed by Y Combinator. © RATLOG 2026"}
+}

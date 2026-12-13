@@ -1,0 +1,51 @@
+Source: https://www.deepmark.me/blog/deepmark-joins-c2pa-empowering-ethical-ai-with-unbreakable-provenance
+
+Home
+Company
+Blog
+Docs
+Contact
+Request a Demo
+07/11/2025
+DeepMark Joins C2PA: Empowering Ethical AI with Unbreakable Provenance
+DD
+by DeepMark
+3 min read
+
+In 2025, synthetic media has transformed creativity, but it's also unleashed chaos. In the first quarter of 2025 alone, recorded deepfake incidents surpassed the total for all of 2024 by 19%, while fraud losses hit $40 billion annually. At DeepMark, our invisible watermarking embeds provenance markers at content creation, helping GenAI companies track outputs and build trust. Today, we're excited to announce our new status as a Contributor Member of the Coalition for Content Provenance and Authenticity (C2PA), a global alliance shaping open standards to certify the source and history of digital content. This step not only aligns with our mission to combat deepfakes and misinformation but also amplifies the value we deliver to our customers.
+
+As the synthetic media market surpasses $10 billion, C2PA membership cements DeepMark as a pioneer in secure, innovative AI.
+
+C2PA Explained: The Backbone of Media Authenticity
+
+The Coalition for Content Provenance and Authenticity (C2PA) is a global open-standard initiative co-founded by Adobe, Microsoft, Arm, and others, now uniting hundreds of members, including tech giants, media organizations, and security firms. It develops technical specifications that embed cryptographically signed metadata, called C2PA manifests, into images, videos, audio, and documents to certify their origin, history, and edits. Unlike traditional watermarking, C2PA creates a tamper-evident chain of provenance that travels with the file, enabling anyone to verify who created or modified content, when, and with what tools, laying the foundation for a trusted internet where synthetic media can be traced and authenticated at scale.
+
+The Strategic Imperative Behind DeepMark's C2PA Membership
+
+DeepMark joined C2PA to fuse our edit-resistant watermarking with industry standards, tackling 2025's synthetic media challenges head-on. Our technology embeds markers that survive AI attacks, delivering immediate value.
+
+Becoming a C2PA Contributor empowers us to actively influence the future of content provenance standards. By collaborating with industry leaders, we ensure our robust, AI-resilient watermarks integrate seamlessly with emerging ecosystems for authenticity verification. This membership validates our expertise and accelerates our R&D, fostering interoperability that makes our solutions even more scalable and future-proof.
+
+Benefits For Our Customers
+
+For our clients, C2PA membership means enhanced protection and compliance. Your AI-generated content will carry verifiable provenance that withstands edits and attacks, helping meet regulations like the EU AI Act and California's AI Transparency Act. This builds unbreakable trust: trace origins instantly, deter misuse, and safeguard reputations against deepfakes, ultimately empowering you to create and share content with confidence in an increasingly synthetic world.
+
+Looking Ahead: Partner with DeepMark for Proven Media
+
+DeepMark's C2PA membership underscores our dedication to trustworthy synthetic media in 2025's $10 billion market.
+
+We're proud to contribute to a more transparent digital landscape. If you're exploring provenance solutions, reach out. We'd love to discuss how this advances your goals.
+
+Mark what you generate. Prove what you ship.
+
+Compliance you can demonstrate today, and a path to verified AI voice your customers actually trust, both built into the media you already produce.
+
+Request a Demo
+Home
+Company
+Blog
+Contact
+Request a Demo
+Backed by
+Combinator
+© 2026 DeepMark Inc. All rights reserved.

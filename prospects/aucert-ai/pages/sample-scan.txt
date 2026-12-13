@@ -1,0 +1,994 @@
+URL: https://www.aucert.ai/sample-scan/
+TITLE: Wikipedia (Android App) Android app review · Aucert
+
+Wikipedia (Android App) app review
+Summary
+Where
+Up close
+Why
+Compare
+Standards
+Method
+Deeper
+Findings
+Download PDF
+SAMPLE REPORT
+Wikipedia Android app
+
+An expert review of Wikipedia (Android App) for Android: what Aucert’s agents found on 37 screens, why it happens, and what to fix first.
+
+37
+screens checked
+36
+confirmed issues
+21 min
+automated scan
+Read the review
+Download the PDF (13 pages)
+ILLUSTRATIVE PREVIEW · OCTOBER 2026
+EXECUTIVE SUMMARY
+36 confirmed issues.
+Three patterns cause 58%.
+
+Iris, Genie and Pax checked the 37 screens the scan reached in Wikipedia’s Android app. Most of what they found is a short search bar, tabs that don’t say they’re selected and small icons.
+
+37
+screens checked in 21 minutes
+28
+screens with at least one confirmed issue
+36 dp
+height of the article search bar; Android asks for 48 dp
+6
+selected feed tabs that don’t tell a screen reader so
+14
+break a WCAG 2.2 Level A or AA criterion
+54
+links inside article text, listed but not counted
+The three patterns
+9 issues
+Search bar and field 36 dp tall
+Give the search bar and field a 48 dp touch height.
+6 issues
+Selected tabs that don’t say so
+Give the feed tabs a tab role and selected state.
+6 issues
+Icon buttons under 48 dp
+Widen More options and the scroll button to 48 dp.
+Illustrative preview of one build of Wikipedia (Android App) for Android, scanned 22 Oct 2026. Not a full audit.
+SECTION 1
+Where the issues are
+Confirmed issues on
+28
+of the 37 screens the scan reached
+Of 36 confirmed issues,
+21
+come from three patterns
+
+The scan reached 37 screens of Wikipedia’s Android app, an alpha build, before it was stopped at 21 minutes. Iris, Genie and Pax checked each one.
+
+They reported 104 findings: 85 from Iris and 19 from Genie. 36 were confirmed and 68 were judgement calls. Nine screens had no confirmed issues; seven had no findings.
+
+Reading articles holds 9 confirmed issues and search 8. The same search bar, scroll button and feed tabs repeat across screens, so each is one fix.
+
+Exhibit 1
+The same few components repeat across every journey
+Confirmed issues on each screen, by journey. Select a screen to see its findings.
+Reading articles
+· 9
+clean
+SCREEN-12
+1
+SCREEN-15
+17
+SCREEN-20
+1
+SCREEN-23
+1
+SCREEN-26
+1
+SCREEN-27
+1
+SCREEN-29
+1
+SCREEN-30
+1
+SCREEN-31
+1
+SCREEN-34
+1
+SCREEN-35
+1
+SCREEN-36
+Contents
+· 6
+2
+SCREEN-21
+clean
+SCREEN-22
+2
+SCREEN-24
+clean
+SCREEN-25
+2
+SCREEN-28
+Search
+· 8
+1
+SCREEN-10
+3
+SCREEN-18
+3
+SCREEN-19
+1
+SCREEN-33
+Explore feed
+· 7
+1
+SCREEN-4
+clean
+SCREEN-5
+1
+SCREEN-7
+clean
+SCREEN-8
+1
+SCREEN-9
+1
+SCREEN-14
+1
+SCREEN-16
+2
+SCREEN-17
+Onboarding and settings
+· 6
+1
+SCREEN-1
+1
+SCREEN-2
+1
+SCREEN-3
+1
+SCREEN-6
+1
+SCREEN-11
+clean
+SCREEN-13
+1
+SCREEN-32
+clean
+SCREEN-37
+confirmed issues
+judgement calls only
+clean
+Exhibit 2
+Every finding was reviewed before it reached this report
+Findings by review verdict, number of findings (104 reported: 19 by Genie, 85 by Iris)
+36
+confirmed issues
+68
+judgement calls
+Source: Aucert scan of Wikipedia (Android App) for Android, 22 Oct 2026 (scan_7g7x8jhdauxub86); Aucert analysis
+SECTION 2 · TWO SCREENS UP CLOSE
+Up close
+Search
+Exhibit 3
+3 confirmed issues: a short search field and the “EN” button
+SCREEN-19, where people search Wikipedia, numbered for this report
+Iris
+· Accessibility
+Confirmed
+Judgement call
+1
+Search field
+285 × 35 dp; Android asks for 48 dp
+2
+Language button “EN”
+48 × 36 dp; Android asks for 48 dp
+Named “Wikipedia languages”, so saying “EN” to voice control misses it
+Pax
+· Google Play policy
+–
+Store policy (whole screen)
+162 Google Play policies checked on every screen; none broken
+Box 1
+What fixing this screen takes
+1
+confirmed issue cleared
+Give the search field a 48 dp touch height.
+1
+confirmed issue cleared
+Give the language button a 48 dp touch area.
+1
+confirmed issue cleared
+Put “EN” in the language button’s name.
+Source: Aucert scan of Wikipedia (Android App) for Android, 22 Oct 2026 (scan_7g7x8jhdauxub86), screenshot as captured; Google Play developer policy; Aucert analysis
+The Explore feed
+Exhibit 4
+2 confirmed issues: an unnamed Tabs button and a silent tab
+SCREEN-17, the Explore feed, numbered for this report
+Iris
+· Accessibility
+Confirmed
+Judgement call
+1
+Tabs button, showing “1”
+No name, so a screen reader can’t say what it does
+2
+Community tab
+Selected, but exposes no tab role or selected state
+Box 2
+What fixing this screen takes
+1
+confirmed issue cleared
+Name the Tabs button, e.g. “Tabs, 1 open”.
+1
+confirmed issue cleared
+Give the feed tabs a tab role and selected state.
+Source: Aucert scan of Wikipedia (Android App) for Android, 22 Oct 2026 (scan_7g7x8jhdauxub86), screenshot as captured; Aucert analysis
+SECTION 3
+Why it happens, and what to fix
+
+The same few problems repeat across screens. Fixing a pattern once, in the shared component or the colour token, fixes every screen that uses it.
+
+Exhibit 5
+Three patterns cause 21 of the 36 confirmed issues
+Confirmed issues by pattern, with the cumulative share
+Pattern
+Confirmed issues
+Cumulative
+Search bar and field 36 dp tall
+9
+25%
+Selected tabs that don’t say so
+6
+42%
+Icon buttons under 48 dp
+6
+58%
+Names that don’t match the screen
+5
+72%
+Icon buttons without a name
+4
+83%
+Intro pages without progress or Skip
+3
+92%
+Grammar and capitalization slips
+2
+97%
+Two prompts at once
+1
+100%
+Exhibit 6
+Every failing target is 35–44 dp
+Each confirmed failure, against the minimum it misses; green lines are the minimums
+Tap targets
+smaller side, dp
+3 of the 15 are 42–46 dp, within 6 dp of 48.
+24 · WCAG
+48 · Android
+16
+Box 3
+A fix plan in three steps
+1
+NOW
+Give the search bar and field a 48 dp touch height.
+Give the feed tabs a tab role and selected state.
+Widen More options and the scroll button to 48 dp.
+2
+NEXT RELEASE
+Name the Tabs button and the contents scroll button.
+Put “EN” in the language button’s name.
+Show progress dots and Skip on every intro page.
+3
+EVERY BUILD
+Check new screens: new components bring patterns back.
+Re-run the same checks to confirm each fix held.
+Source: Aucert scan of Wikipedia (Android App) for Android, 22 Oct 2026 (scan_7g7x8jhdauxub86); Aucert analysis
+SECTION 4
+How you compare
+Competitor values are placeholders
+PLACEHOLDER DATA
+Every competitor value in this section is a placeholder that shows the layout, not a measurement of any real app. Wikipedia (Android App)’s own numbers are real. A scan of a chosen competitor’s published app, run the same way, will replace them.
+0.78×
+Wikipedia (Android App)’s confirmed issues per screen, against the competitor’s PLACEHOLDER
+0.41
+issues per screen after the three fixes (real), below the competitor’s 1.25 PLACEHOLDER
+Exhibit 7
+Today and after the three fixes, beside a placeholder competitor
+Confirmed issues per screen, lower is better
+Wikipedia (Android App) today
+0.97
+Wikipedia (Android App) after the three fixes
+0.41
+Competitor
+PLACEHOLDER
+1.25
+Exhibit 8
+Issues per screen by type, beside a placeholder competitor
+Confirmed issues per screen, by type
+Wikipedia (Android App)
+Competitor
+PLACEHOLDER
+Touch targets
+0.41
+0.50
+Contrast
+0.00
+0.30
+Text in images
+0.03
+0.25
+Labels
+0.22
+0.20
+Box 4
+How we compare
+
+The competitor is scanned the same way: the same agents and checks, on the same journeys, within the same week.
+
+Until that scan is in, the competitor’s values here are placeholders, and no rank is shown.
+
+The competitor is never named, and no other app is shown.
+
+Exhibit 9
+The same journey, side by side: the whole scan
+App	Screens	Confirmed issues	Per screen	Smallest target	Lowest contrast
+Wikipedia (Android App)	37	36	1.0	35 dp	none failed
+Competitor PLACEHOLDER	5	4	0.8	44 dp	4.1:1
+Source: Aucert scan of Wikipedia (Android App) for Android, 22 Oct 2026 (scan_7g7x8jhdauxub86). The competitor’s values in this section are placeholders, not measurements of any app.
+SECTION 5
+The standards
+Of the 36 confirmed issues,
+14
+break a WCAG 2.2 Level A or AA criterion
+Exhibit 10
+14 issues break WCAG 2.2; 16 are Android guidance and 6 design guidelines
+Confirmed issues by standard, number
+WCAG Level A
+14
+Android guidance only
+16
+Aucert design guidelines
+6
+Exhibit 11
+Where the screens fall short, standard by standard
+Agent
+	Standard · criterion	What it asks	Result	Confirmed	Screens	Judgement
+
+	
+1.1.1 Non-text content
+WCAG 2.2 · Level A	Images that carry meaning have text; decor is hidden	
+Fails
+	2	2	0
+
+	
+2.5.3 Label in name
+WCAG 2.2 · Level A	The name includes the visible label	
+Fails
+	2	2	0
+
+	
+4.1.2 Name, role, value
+WCAG 2.2 · Level A	Controls expose a name, role and state	
+Fails
+	10	9	1
+
+	
+Touch target size
+Android accessibility guidance	At least 48 × 48 dp	
+Fails
+	15	13	54
+
+	
+Role repeated in label
+Android Accessibility Test Framework	Don’t restate the element type in its label	
+Fails
+	1	1	0
+
+	
+Navigation and wayfinding
+Aucert design guidelines	Every tab has an icon and a label in one style	
+Fails
+	3	3	3
+
+	
+Copy
+Aucert design guidelines	One capitalization style; no spelling or spacing errors	
+Fails
+	2	2	0
+
+	
+Dialogs and interruptions
+Aucert design guidelines	One prompt at a time	
+Fails
+	1	1	0
+Not checked by this preview: the iOS app.
+Sources: W3C, WCAG 2.2; Android accessibility guidance (developer.android.com); Aucert design guidelines; Aucert analysis
+SECTION 6
+How this preview was made
+37
+screens
+Aucert explores
+
+Walks the app like a user and captures each screen and its accessibility tree.
+
+17
+policies
+Genie, Iris, and Pax check
+
+Iris checked 101 policies, Genie 83, Pax 162.
+
+104
+findings reviewed
+Every finding reviewed
+
+Each one checked against the screenshot and element data. 36 confirmed issues.
+
+Time and credits
+21 min
+
+scan time, about 0.57 minutes a screen
+
+111
+
+credits: 37 screens × 3 agents × 1
+
+A credit covers one screen checked by one agent. Exploring the app isn’t counted.
+
+What the verdicts mean
+Confirmed · 36. The screen breaks the policy as written.
+Judgement call · 68. The evidence is real, but reasonable reviewers could disagree whether it breaks the policy.
+Not an issue · 0. The screen complies, or an exemption in the policy applies.
+What this preview doesn’t cover
+Stopped at 21 minutes, after 37 screens.
+2 screens have no screenshot.
+Inline article links aren’t counted.
+One alpha Android build; no iOS.
+Policies with findings
+P74
+Touch target size
+P79
+Role and state
+P78
+Labels
+P1060
+Visible way forward
+P1063
+Progress and a way out
+P1067
+Back control
+P11
+Label in name
+P1043
+Explain disabled controls
+P1091
+Visible hierarchy
+P20
+Text alternatives
+P72
+Decorative images
+P86
+Role in label
+P1013
+Capitalization
+P1017
+Copy errors
+P1019
+Truncated text
+P1020
+Honest enabled states
+P1064
+One prompt at a time
+ILLUSTRATIVE
+This report is a limited, automated preview of one build. It is not a full audit or a certification of compliance.
+SECTION 7
+Going deeper
+All
+reachable screens
+Every flow
+
+Every screen you can reach, including logged-in areas, using a test account you provide.
+
+6
+expert agents
+More of the bench
+
+Product, engineering, design and validation join accessibility and store policy.
+
+Each
+build
+Every release
+
+The same checks run on each build before it ships, not once.
+
+The expert bench
+Ran
+checked this preview
+Live
+available for a deeper scan
+Soon
+joining the bench
+Live
+Ember
+Product
+your sharpest PM
+Live
+Rio
+Engineering
+reviews every change like your best senior
+Ran
+Genie
+Design
+your pickiest designer
+Ran
+Iris
+Accessibility
+sees what users can’t
+Live
+Vera
+Validation
+checks every screen does what it promises
+Soon
+Security
+Security
+your most paranoid reviewer
+Ran
+Pax
+Google Play policy
+knows every Google Play policy
+Soon
+Ash
+Apple App Store policy
+knows every App Store review guideline
+Soon
+Dax
+Build Analyzer
+inspects every build you upload
+Soon
+Sage
+Steward
+coordinates the bench on your behalf
+What a deeper scan could take ESTIMATE
+~600
+
+credits: 100 screens × 6 agents × 1
+
+~0.7 h
+
+about twice this preview’s 21 minutes
+
+Credits assume an app of about 100 screens. This preview took 21 minutes and 111 credits.
+
+For a deeper, more thorough scan, work with us.
+
+Book a call with the founders
+
+Vivek Soneja and Rajesh Kumar · Co‑founders, Aucert
+Book a call
+Email Vivek
+Email Rajesh
+Download the PDF
+About Aucert. Aucert is the AI-native validation platform for mobile apps: expert agents that learn your product, encode its expectations, and verify every release before it ships.
+Not affiliated with the Wikimedia Foundation, Google or Apple. Not legal advice. Findings describe one build of Wikipedia (Android App) for Android, scanned 22 Oct 2026. Deeper-scan figures are estimates, not a quote. Competitor values in “How you compare” are placeholders, not measurements.
+APPENDIX
+Every finding, by screen
+
+36 confirmed issues and 68 judgement calls, grouped by screen. Select a row for the detail, or a screen name to see it.
+
+All
+Confirmed
+Judgement calls
+Search findings
+SCREEN-1 · Welcome
+1
+1
+P1060
+Forward arrow, intro
+no visible label
+P1063
+Welcome page
+no progress or skip
+SCREEN-2 · Intro: languages
+1
+1
+P1060
+Forward arrow, intro
+no visible label
+P1063
+Languages intro page
+no progress or skip
+SCREEN-3 · Intro: interests
+1
+1
+P1060
+Forward arrow, intro
+no visible label
+P72
+Curiosity illustration
+decorative, announced
+SCREEN-4 · Explore feed
+1
+P79
+Community tab
+no role or state
+SCREEN-5 · More menu
+No issues found
+SCREEN-6 · Settings
+1
+P1017
+Discover setting description
+grammar error
+SCREEN-7 · Explore: random article
+1
+P79
+Community tab
+no role or state
+SCREEN-8 · Swipe tip
+No issues found
+SCREEN-9 · Explore: places
+1
+P79
+“For you” tab
+no role or state
+SCREEN-10 · Search and history
+1
+P86
+Search history thumbnail
+role in label
+SCREEN-11 · Games intro
+1
+P1064
+Wikipedia games dialog
+two prompts at once
+SCREEN-12 · Article
+No issues found
+SCREEN-13 · Games
+No issues found
+SCREEN-14 · Explore: on this day
+1
+1
+P79
+Community tab
+no role or state
+P1019
+“On this day” card title
+text cut off
+SCREEN-15 · Tabs
+1
+2
+P74
+More options icon
+40×48 dp
+P1067
+Tab count as Back, Tabs screen
+no back control
+P78
+Close tab buttons
+same label twice
+SCREEN-16 · For you feed
+1
+P79
+“For you” tab
+no role or state
+SCREEN-17 · Discover reading list
+2
+#1
+P78
+Tabs button, top right
+no label
+#2
+P79
+Community tab
+no role or state
+SCREEN-18 · Search
+3
+P74
+Search field
+285×35 dp
+P74
+Language button “EN”
+48×36 dp
+P11
+Language button “EN”
+label not in name
+SCREEN-19 · Search: languages
+3
+1
+#1
+P74
+Search field
+285×35 dp
+#2
+P74
+Language button “EN”
+48×36 dp
+#2
+P11
+Language button “EN”
+label not in name
+P1020
+Add Wikipedia languages button
+looks disabled
+SCREEN-20 · Article
+17
+P74
+“1986–87 English football season” link
+224×19 dp
+P74
+“Gillingham F.C.” link
+101×19 dp
+P74
+“Football League Third Division” link
+272×44 dp
+P74
+“the Football League” link
+134×19 dp
+P74
+“voted back into the league” link
+177×19 dp
+P74
+“play-offs” link
+60×20 dp
+P74
+“promotion” link
+70×20 dp
+P74
+“Football League Second Division” link
+221×19 dp
+P74
+“Bristol City” link
+73×19 dp
+P74
+“Notts County” link
+88×20 dp
+P74
+“Bolton Wanderers” link
+120×18 dp
+P74
+“Sunderland” link
+77×19 dp
+P74
+“Swindon Town” link
+377×44 dp
+P74
+“on aggregate” link
+307×44 dp
+P74
+“the final” link
+54×19 dp
+P74
+“replay” link
+41×19 dp
+P74
+“neutral venue” link
+92×19 dp
+SCREEN-21 · Contents
+2
+1
+P78
+Contents scroll button
+no label
+P74
+Contents scroll button
+44×44 dp
+P1091
+Contents list
+flat hierarchy
+SCREEN-22 · Contents
+No issues found
+SCREEN-23 · Main page
+1
+16
+P1043
+Article toolbar
+disabled, unexplained
+P74
+“Wikipedia” link
+113×32 dp
+P74
+“free” link
+28×19 dp
+P74
+“anyone can edit” link
+106×19 dp
+P74
+“271,284” link
+50×18 dp
+P74
+“7,254,127” link
+60×16 dp
+P74
+“English” link
+45×16 dp
+P74
+“their 1986–87 season” link
+159×19 dp
+P74
+“Gillingham F.C.” link
+107×19 dp
+P74
+“Football League Third Division” link
+214×19 dp
+P74
+“Swindon Town” link
+104×20 dp
+P74
+“1987 Third Division final” link
+172×20 dp
+P74
+“replay” link
+43×20 dp
+P74
+“FA Cup” link
+51×19 dp
+P74
+“Football League Cup” link
+147×19 dp
+P74
+“Associate Members' Cup” link
+349×46 dp
+P74
+Search bar, article toolbar
+255×36 dp
+SCREEN-24 · Contents
+2
+P78
+Contents scroll button
+no label
+P74
+Contents scroll button
+44×44 dp
+SCREEN-25 · Contents
+No issues found
+SCREEN-26 · Article
+1
+1
+P74
+More options icon
+40×48 dp
+P1067
+Tab count as Back, Tabs screen
+no back control
+SCREEN-27 · Link preview
+1
+P1067
+Link preview sheet
+no close control
+SCREEN-28 · Contents
+2
+1
+P78
+Contents scroll button
+no label
+P74
+Contents scroll button
+44×44 dp
+P1091
+Contents list
+flat hierarchy
+SCREEN-29 · Article
+1
+17
+P74
+Search bar, article toolbar
+255×36 dp
+P74
+“1986–87 English football season” link
+224×19 dp
+P74
+“Gillingham F.C.” link
+101×19 dp
+P74
+“Football League Third Division” link
+272×44 dp
+P74
+“the Football League” link
+134×19 dp
+P74
+“voted back into the league” link
+177×19 dp
+P74
+“play-offs” link
+60×20 dp
+P74
+“promotion” link
+70×20 dp
+P74
+“Football League Second Division” link
+221×19 dp
+P74
+“Bristol City” link
+73×19 dp
+P74
+“Notts County” link
+88×20 dp
+P74
+“Bolton Wanderers” link
+120×18 dp
+P74
+“Sunderland” link
+77×19 dp
+P74
+“Swindon Town” link
+377×44 dp
+P74
+“on aggregate” link
+307×44 dp
+P74
+“the final” link
+54×19 dp
+P74
+“replay” link
+41×19 dp
+P74
+“neutral venue” link
+92×19 dp
+SCREEN-30 · Article
+1
+1
+P74
+“1986–87 English football season” link
+224×19 dp
+P74
+Search bar, article toolbar
+255×36 dp
+SCREEN-31 · Image details
+1
+P74
+More options icon
+40×48 dp
+SCREEN-32 · Intro: Data & Privacy
+1
+1
+P1063
+Data & Privacy intro page
+no progress or skip
+P1060
+Forward arrow, intro
+no visible label
+SCREEN-33 · Search widget
+1
+P1013
+Search widget heading
+mixed capitalization
+SCREEN-34 · Article
+1
+1
+P74
+“1986–87 English football season” link
+224×19 dp
+P74
+Search bar, article toolbar
+255×36 dp
+SCREEN-35 · Main page
+1
+1
+P74
+Search bar, article toolbar
+255×36 dp
+P1043
+Article toolbar
+disabled, unexplained
+SCREEN-36 · Article
+1
+3
+P20
+Article lead image
+no text alternative
+P74
+Inline article link
+101×19 dp
+P74
+“[a]” link
+13×15 dp
+P74
+“Trollhättan” link
+73×19 dp
+SCREEN-37 · Language settings
+No issues found
+The # column matches the numbered boxes on the annotated screenshots.
+Source: Aucert scan of Wikipedia (Android App) for Android, 22 Oct 2026 (scan_7g7x8jhdauxub86)
+Wikipedia (Android App) Android app review · Illustrative preview
+Download PDF

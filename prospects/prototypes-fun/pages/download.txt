@@ -1,0 +1,6 @@
+URL: https://prototypes.fun/download  (NOT linked anywhere; route found by probing)
+
+[Apple logo] Download for macOS  [download icon]
+  -> /api/desktop/download, which redirects to Proto-0.1.70-arm64.dmg (Vercel blob "desktop-releases/production-build-.../native/0.1.70/").
+
+Only content on the page; same falling-shapes canvas.

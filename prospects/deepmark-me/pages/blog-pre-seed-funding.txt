@@ -1,0 +1,64 @@
+Source: https://www.deepmark.me/blog/funding-update-deepmarks-12-m-pre-seed-round-enters-final-stretch
+
+Home
+Company
+Blog
+Docs
+Contact
+Request a Demo
+01/06/2025
+Funding Update: DeepMark’s $1.2 M Pre-Seed Round Enters Final Stretch
+DD
+by DeepMark
+2 min read
+
+After a year of heads-down research, product hardening, and early customer pilots, we’re excited to share that only $360k remains open before we close our pre-seed round.
+
+Below is a quick look at what we’ve accomplished so far, how this capital will accelerate the next phase, and why now is the moment to partner with DeepMark.
+
+What we’ve built
+
+Audio watermarking that’s production-ready. Imperceptible, high-capacity IDs delivering <3 % BER in real-world tests.
+
+Early pilots validating performance and compliance value.
+
+A lightweight SDK + cloud API.
+
+Where does the fresh capital go?
+
+Video watermarking R&D – extending our invisible-ID engine to frames and pixels so clients can secure multi-modal content with one toolset.
+
+Scaling go-to-market – expanding our Belgrade and Podgorica teams, and opening a U.S. sales footprint to support policy-driven demand.
+
+
+Regulatory readiness tooling – tightening detection dashboards to help customers meet EU AI Act and US NO FAKES requirements out of the box.
+
+Why now
+
+Regulation is no longer theoretical. The EU AI Act’s watermark mandate takes effect in 2026, and similar bills are advancing in the U.S. and APAC. Early adopters are already embedding provenance signals; late movers risk compliance penalties and reputational hits. DeepMark’s tech is battle-tested today and designed to evolve with new rules, giving creators and platforms a head start on an inevitable standard.
+
+Who are we looking for?
+
+We’re seeking a hands-on, strategic investor who brings more than capital, someone with experience scaling deep-tech SaaS, navigating content-regulation landscapes, or selling into media and GenAI markets. If you can open doors to customers, guide go-to-market execution, and help shape industry standards around digital trust, we’d love to explore how we can build this future together.
+
+Join the round
+
+If you’re an investor who shares our vision, we’d love to talk while space is still available.
+
+Drop us a line at slavko@deepmark.me or reach out directly to our CEO, Slavko Kovačević, on LinkedIn to schedule a call.
+
+To our existing backers and early design partners, thank you for believing that trust can, and must, be built into every byte. The next chapter starts now.
+
+Mark what you generate. Prove what you ship.
+
+Compliance you can demonstrate today, and a path to verified AI voice your customers actually trust, both built into the media you already produce.
+
+Request a Demo
+Home
+Company
+Blog
+Contact
+Request a Demo
+Backed by
+Combinator
+© 2026 DeepMark Inc. All rights reserved.

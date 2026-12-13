@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>Proto: The Designer's Coding Agent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* color */
+    --page: #f4f4f4;
+    --card: #ffffff;
+    --ink: #161616;
+    --ink-78: rgba(22,22,22,.78);
+    --ink-60: rgba(22,22,22,.60);
+    --ink-12: rgba(22,22,22,.12);
+    --ink-06: rgba(22,22,22,.06);
+    --white-72: rgba(255,255,255,.72);
+    --white-16: rgba(255,255,255,.16);
+    --pink: #FF1378;
+    --pink-mark: #FC388C;
+    --cyan: #10C4E2;
+    --gold: #FCC028;
+    --green: #0CD676;
+    --purple: #7A30F4;
+    --yc: #FB651E;
+    --slab-pink: #FFD6E8;
+    --slab-cyan: #CFF4FA;
+    --slab-gold: #FFEDB8;
+    --slab-green: #CFF7E2;
+    --tint-pink: #FFF0F6;
+    --tint-cyan: #EEFBFD;
+    --tint-gold: #FFF8E3;
+    --tint-green: #EDFCF4;
+    --footer: #161616;
+    --footer-line: #2c2c2c;
+    /* spacing (4/8) */
+    --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+    --s7: 40px; --s8: 48px; --s9: 64px; --s10: 80px; --s11: 96px; --s12: 120px; --s13: 160px;
+    /* radius */
+    --r-slab: 20px; --r-card: 8px; --r-sm: 6px; --r-pill: 999px;
+    /* type */
+    --display: 'Anton', Impact, sans-serif;
+    --ui: 'DM Sans', system-ui, sans-serif;
+    --mono: 'DM Mono', ui-monospace, monospace;
+    --t-d1: 144px; --t-d2: 96px; --t-d3: 72px; --t-d4: 40px;
+    --t-h3: 22px; --t-lg: 18px; --t-body: 16px; --t-sm: 14px; --t-xs: 12px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1440px; }
+  body { background: var(--page); color: var(--ink); font-family: var(--ui); font-size: var(--t-body); line-height: 24px; letter-spacing: -0.01em; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; }
+
+  .page { display: flex; flex-direction: column; align-items: center; gap: var(--s5); padding: var(--s3) 0 var(--s5); }
+
+  /* display type */
+  .d1, .d2, .d3 { font-family: var(--display); font-weight: 400; line-height: 0.9; letter-spacing: 0; }
+  .d1 { font-size: var(--t-d1); }
+  .d2 { font-size: var(--t-d2); }
+  .d3 { font-size: var(--t-d3); }
+  .lede { font-size: var(--t-lg); line-height: 28px; color: var(--ink-78); letter-spacing: -0.015em; }
+  .label { font-family: var(--mono); font-size: var(--t-xs); line-height: 16px; font-weight: 500; letter-spacing: 0.06em; color: var(--ink-60); }
+
+  /* buttons */
+  .btn { display: flex; align-items: center; gap: var(--s2); height: 48px; padding: 0 var(--s5); border-radius: var(--r-pill); font-size: var(--t-sm); font-weight: 600; line-height: 20px; letter-spacing: -0.01em; white-space: nowrap; }
+  .btn-ink { background: var(--ink); color: #fff; }
+  .btn-white { background: var(--card); color: var(--ink); }
+  .btn-outline { background: var(--card); color: var(--ink); border: 1px solid var(--ink-12); }
+  .btn-row { display: flex; gap: var(--s3); align-items: center; }
+
+  /* chips */
+  .chip { display: flex; align-items: center; gap: var(--s2); height: 28px; padding: 0 var(--s3); border-radius: var(--r-pill); font-family: var(--mono); font-size: var(--t-xs); font-weight: 500; letter-spacing: 0.06em; line-height: 16px; white-space: nowrap; }
+  .chip-dark { background: var(--ink); color: #fff; }
+  .chip-white { background: var(--card); color: var(--ink); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+
+  /* placeholders */
+  .ph { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s2); border: 1.5px dashed rgba(22,22,22,.28); border-radius: var(--r-sm); text-align: center; padding: var(--s5); }
+  .ph-text { font-family: var(--mono); font-size: var(--t-xs); line-height: 16px; letter-spacing: 0.04em; color: var(--ink-60); }
+
+  /* ---------- NAV ---------- */
+  .nav { width: 1392px; display: flex; align-items: center; justify-content: space-between; padding: var(--s2) 0; }
+  .brand { display: flex; align-items: center; gap: var(--s3); height: 56px; padding: 0 var(--s5) 0 var(--s4); background: var(--card); border-radius: var(--r-pill); }
+  .brand svg { width: 30px; height: 31px; }
+  .brand-name { font-family: var(--ui); font-size: 22px; font-weight: 700; letter-spacing: -0.04em; line-height: 28px; }
+  .nav-links { display: flex; align-items: center; gap: var(--s1); height: 56px; padding: 0 var(--s2); background: var(--card); border-radius: var(--r-pill); }
+  .nav-links a { padding: var(--s2) var(--s4); font-size: 15px; font-weight: 600; color: var(--ink-78); line-height: 24px; letter-spacing: -0.01em; }
+  .nav-cta { display: flex; gap: var(--s2); align-items: center; }
+
+  /* ---------- HERO ---------- */
+  .hero { width: 1376px; background: var(--card); border-radius: var(--r-slab); display: flex; flex-direction: column; align-items: center; overflow: hidden; }
+  .hero-copy { display: flex; flex-direction: column; align-items: center; gap: var(--s6); padding: var(--s10) var(--s9) var(--s6); text-align: center; }
+  .hero-eyebrow { display: flex; align-items: center; gap: var(--s2); height: 32px; padding: 0 var(--s3) 0 var(--s1); border-radius: var(--r-pill); background: var(--page); font-size: 13px; font-weight: 600; line-height: 20px; color: var(--ink-78); }
+  .yc { width: 24px; height: 24px; border-radius: var(--r-pill); background: var(--yc); color: #fff; font-family: var(--ui); font-weight: 700; font-size: 13px; line-height: 24px; text-align: center; flex: none; }
+  .yc-sq { border-radius: 4px; }
+  .hero-sub { max-width: 560px; }
+  .hero-sub b { color: var(--ink); font-weight: 600; }
+  .hero-art { width: 1376px; height: 400px; overflow: hidden; display: flex; justify-content: center; }
+  .hero-art img { width: 1720px; height: 400px; flex: none; object-fit: cover; object-position: 50% 100%; }
+
+  /* ---------- BACKERS ---------- */
+  .backers { width: 1152px; display: flex; flex-direction: column; align-items: center; gap: var(--s7); padding: var(--s10) 0 var(--s11); }
+  .backers-label { display: flex; align-items: center; gap: var(--s3); }
+  .backers-label .label { color: var(--ink); }
+  .backer-row { width: 1152px; display: grid; grid-template-columns: repeat(6, 1fr); background: var(--card); border-radius: var(--r-card); }
+  .backer { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s4); padding: var(--s5); border-left: 1px solid var(--ink-06); }
+  .backer:first-child { border-left: 0; }
+  .backer img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; }
+  .backer-text { display: flex; flex-direction: column; gap: var(--s1); }
+  .backer-name { font-size: var(--t-body); font-weight: 600; line-height: 22px; letter-spacing: -0.02em; }
+  .backer-title { font-size: 13px; line-height: 18px; color: var(--ink-60); }
+  .backers-note { font-size: 13px; line-height: 20px; color: var(--ink-60); }
+
+  /* ---------- SLABS ---------- */
+  .slab { width: 1392px; border-radius: var(--r-slab); display: flex; flex-direction: column; align-items: center; gap: var(--s9); padding: var(--s11) 0 var(--s12); }
+  .slab-pink { background: var(--slab-pink); }
+  .slab-cyan { background: var(--slab-cyan); }
+  .slab-gold { background: var(--slab-gold); }
+  .slab-green { background: var(--slab-green); }
+  .slab-purple { background: var(--purple); color: #fff; }
+  .wrap { width: 1152px; display: flex; flex-direction: column; gap: var(--s6); }
+
+  /* split headline around object */
+  .split { width: 1152px; display: flex; flex-direction: column; gap: var(--s2); }
+  .split-top { display: flex; align-items: flex-end; justify-content: space-between; }
+  .split-mid { display: flex; align-items: center; justify-content: center; padding: var(--s2) 0; }
+  .split-bottom { display: flex; align-items: flex-end; justify-content: space-between; }
+  .split-note { width: 432px; }
+
+  /* what-it-is cards */
+  .tri { width: 1152px; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s4); }
+  .card { background: var(--card); border-radius: var(--r-card); padding: var(--s5); display: flex; flex-direction: column; gap: var(--s5); }
+  .card-head { display: flex; align-items: center; justify-content: space-between; }
+  .card-title { font-size: var(--t-h3); font-weight: 600; line-height: 28px; letter-spacing: -0.03em; }
+  .card-body { font-size: var(--t-sm); line-height: 20px; color: var(--ink-60); }
+  .card-copy { display: flex; flex-direction: column; gap: var(--s2); }
+  .card .ph { height: 220px; }
+  .ph-pink { background: var(--tint-pink); }
+  .ph-cyan { background: var(--tint-cyan); }
+  .ph-gold { background: var(--tint-gold); }
+  .mini-logo { display: flex; align-items: center; gap: var(--s2); }
+  .mini-logo svg { width: 20px; height: 21px; }
+  .mini-logo span { font-weight: 700; font-size: 16px; letter-spacing: -0.04em; line-height: 20px; }
+
+  /* demo */
+  .demo-head { width: 1152px; display: flex; align-items: flex-end; justify-content: space-between; }
+  .demo-frame { width: 1152px; height: 648px; background: var(--ink); border-radius: var(--r-card); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s5); padding: var(--s6); }
+  .play { width: 96px; height: 96px; border-radius: 50%; background: var(--card); display: flex; align-items: center; justify-content: center; }
+  .play svg { width: 28px; height: 32px; margin-left: 6px; }
+  .demo-frame .ph-text { color: var(--white-72); font-size: var(--t-sm); line-height: 20px; }
+  .demo-frame .ph-sub { font-size: var(--t-sm); line-height: 20px; color: var(--white-72); }
+  .demo-foot { width: 1152px; display: flex; justify-content: space-between; align-items: center; }
+  .link { font-size: var(--t-body); font-weight: 600; line-height: 24px; border-bottom: 1.5px solid var(--ink); padding-bottom: 2px; }
+
+  /* mac */
+  .mac { width: 1152px; display: grid; grid-template-columns: 416px 1fr; gap: var(--s9); align-items: center; }
+  .mac-copy { display: flex; flex-direction: column; gap: var(--s6); align-items: flex-start; }
+  .facts { width: 100%; display: flex; flex-direction: column; background: var(--card); border-radius: var(--r-card); }
+  .fact { display: flex; justify-content: space-between; align-items: center; padding: var(--s4) var(--s5); border-top: 1px solid var(--ink-06); font-size: 15px; line-height: 22px; }
+  .fact:first-child { border-top: 0; }
+  .fact span:first-child { color: var(--ink-60); }
+  .fact span:last-child { font-weight: 600; }
+  .mac-note { font-size: 13px; line-height: 20px; color: var(--ink-60); }
+  .window { background: var(--card); border-radius: 12px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 24px 48px -24px rgba(22,22,22,.25); }
+  .titlebar { height: 40px; display: flex; align-items: center; gap: var(--s2); padding: 0 var(--s4); border-bottom: 1px solid var(--ink-06); background: #fafafa; }
+  .tl { width: 12px; height: 12px; border-radius: 50%; }
+  .titlebar-name { flex: 1; text-align: center; font-size: 13px; font-weight: 600; color: var(--ink-60); line-height: 20px; padding-right: 52px; }
+  .window .ph { height: 420px; margin: var(--s4); background: var(--tint-gold); }
+  .moods { width: 1152px; display: flex; flex-direction: column; gap: var(--s4); }
+  .moods-head { display: flex; justify-content: space-between; align-items: center; }
+  .moods-title { font-size: var(--t-h3); font-weight: 600; line-height: 28px; letter-spacing: -0.03em; }
+  .mood-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--s4); }
+  .mood { background: var(--card); border-radius: var(--r-card); padding: var(--s2); display: flex; flex-direction: column; gap: var(--s2); }
+  .mood img { width: 100%; height: 120px; object-fit: cover; object-position: 50% 30%; border-radius: var(--r-sm); }
+  .mood-name { display: flex; align-items: center; gap: var(--s2); padding: var(--s1) var(--s2) var(--s1); font-size: var(--t-sm); font-weight: 600; line-height: 20px; }
+
+  /* steps */
+  .steps { width: 1152px; display: grid; grid-template-columns: repeat(3, 1fr); background: var(--card); border-radius: var(--r-card); }
+  .step { display: flex; flex-direction: column; gap: var(--s5); padding: var(--s6); border-left: 1px solid var(--ink-06); }
+  .step:first-child { border-left: 0; }
+  .step-num { display: flex; align-items: center; gap: var(--s3); font-family: var(--display); font-size: var(--t-d4); line-height: 40px; color: var(--ink); }
+  .step-num .dot { width: 12px; height: 12px; background: var(--green); }
+  .step .card-body { font-size: 16px; line-height: 24px; }
+  .excite { width: 1152px; display: flex; align-items: center; justify-content: space-between; gap: var(--s5); padding: var(--s4) var(--s4) var(--s4) var(--s5); background: var(--tint-green); border-radius: var(--r-card); }
+  .excite-left { display: flex; align-items: center; gap: var(--s5); }
+  .excite-q { font-size: var(--t-body); font-weight: 600; line-height: 24px; }
+  .excite-opts { display: flex; gap: var(--s2); }
+  .opt { height: 40px; display: flex; align-items: center; padding: 0 var(--s4); border-radius: var(--r-pill); background: var(--card); border: 1px solid var(--ink-12); font-size: var(--t-sm); font-weight: 600; line-height: 20px; }
+  .opt-on { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  /* faq */
+  .faq { width: 1152px; display: grid; grid-template-columns: 448px 1fr; gap: var(--s9); padding: var(--s12) 0; }
+  .faq-left { display: flex; flex-direction: column; gap: var(--s5); align-items: flex-start; }
+  .faq-list { display: flex; flex-direction: column; border-top: 1px solid var(--ink-12); }
+  .qa { display: flex; flex-direction: column; gap: var(--s3); padding: var(--s6) 0; border-bottom: 1px solid var(--ink-12); }
+  .q { display: flex; justify-content: space-between; align-items: center; font-size: var(--t-h3); font-weight: 600; line-height: 28px; letter-spacing: -0.03em; }
+  .q-mark { font-family: var(--mono); font-size: 18px; color: var(--ink-60); font-weight: 400; }
+  .a { font-size: var(--t-body); line-height: 24px; color: var(--ink-78); max-width: 560px; }
+  .a .ph-inline { font-family: var(--mono); font-size: 13px; padding: 2px var(--s2); border: 1.5px dashed rgba(22,22,22,.28); border-radius: 4px; color: var(--ink-60); }
+
+  /* final cta */
+  .final { gap: var(--s7); padding: var(--s13) 0 var(--s12); text-align: center; }
+  .final .lede { color: rgba(255,255,255,.9); }
+  .signup { width: 560px; background: var(--card); border-radius: var(--r-card); padding: var(--s4); display: flex; flex-direction: column; gap: var(--s3); }
+  .input-pill { display: flex; align-items: center; justify-content: space-between; height: 64px; padding: 0 var(--s2) 0 var(--s5); border-radius: var(--r-pill); border: 1px solid var(--ink-12); background: var(--page); }
+  .input-ph { font-size: var(--t-body); color: var(--ink-60); line-height: 24px; }
+  .signup-note { font-size: 13px; line-height: 20px; color: var(--ink-60); }
+  .shape-row { display: flex; gap: var(--s4); align-items: center; }
+
+  /* footer */
+  .footer { width: 1392px; background: var(--footer); color: #fff; border-radius: var(--r-slab); display: flex; flex-direction: column; gap: var(--s10); padding: var(--s10) var(--s9) var(--s6); }
+  .footer-top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .footer-brand { display: flex; flex-direction: column; gap: var(--s5); }
+  .footer-mark { display: flex; align-items: flex-end; gap: var(--s5); }
+  .footer-mark svg { width: 140px; height: 143px; }
+  .footer-word { font-family: var(--display); font-size: 176px; line-height: 0.86; }
+  .footer-tag { font-size: var(--t-lg); line-height: 28px; color: var(--white-72); }
+  .footer-cols { display: flex; gap: var(--s10); }
+  .fcol { display: flex; flex-direction: column; gap: var(--s3); min-width: 160px; }
+  .fcol .label { color: rgba(255,255,255,.5); padding-bottom: var(--s1); }
+  .fcol a { font-size: 15px; line-height: 22px; font-weight: 500; color: #fff; }
+  .fcol .ph-link { font-family: var(--mono); font-size: 13px; color: rgba(255,255,255,.6); }
+  .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: var(--s5); border-top: 1px solid var(--footer-line); font-size: 13px; line-height: 20px; color: rgba(255,255,255,.6); }
+  .footer-bottom .backed { display: flex; align-items: center; gap: var(--s2); }
+  .tag-illus { font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; color: var(--ink-60); line-height: 16px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- NAV -->
+  <header class="nav">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 105 107" xmlns="http://www.w3.org/2000/svg"><path fill="#FC388C" d="M 50.844 2.443 Q 52.5 0 54.156 2.443 L 80.884 41.878 Q 83 45 79.228 45 L 25.772 45 Q 22 45 24.116 41.878 Z"/><rect fill="#10C4E2" x="0" y="63" width="44" height="43" rx="2" ry="2"/><circle fill="#FCC028" cx="81.5" cy="83.5" r="21.5"/></svg>
+      <span class="brand-name">Proto</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#what">What it is</a>
+      <a href="#demo">Demo</a>
+      <a href="#mac">Mac app</a>
+      <a href="#access">Early access</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-white" href="/login">Log in</a>
+      <a class="btn btn-ink" href="/early-access">Get early access →</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="hero-eyebrow"><span class="yc">Y</span><span>Backed by Y Combinator · Private pilot</span></div>
+      <h1 class="d1">THE DESIGNER'S<br>CODING AGENT</h1>
+      <p class="lede hero-sub">Proto is like <b>Claude Code</b> or <b>Cursor</b>, with the design features you wish they'd ship, like <b>Midjourney</b>-style rapid ideation.</p>
+      <div class="btn-row">
+        <a class="btn btn-ink" href="/early-access">Get early access →</a>
+        <a class="btn btn-outline" href="https://x.com/maayanalbert/status/2118872746415509578">See the demo ↗</a>
+      </div>
+    </div>
+    <div class="hero-art"><img src="../assets/hero-settled-2x.png" alt="Proto's pile of wireframe polygons in pink, cyan, gold, green and purple"></div>
+  </section>
+
+  <!-- BACKERS -->
+  <section class="backers" id="backers">
+    <div class="backers-label">
+      <span class="yc yc-sq">Y</span>
+      <span class="label">BACKED BY Y COMBINATOR AND DESIGN &amp; PRODUCT LEGENDS</span>
+    </div>
+    <div class="backer-row">
+      <a class="backer" href="https://x.com/soleio"><img src="../assets/backer-soleio.jpg" alt="Soleio"><div class="backer-text"><span class="backer-name">Soleio</span><span class="backer-title">Design Morpheus</span></div></a>
+      <a class="backer" href="https://x.com/JohnPhamous"><img src="../assets/backer-john-phamous.jpg" alt="John Phamous"><div class="backer-text"><span class="backer-name">John Phamous</span><span class="backer-title">Head of Product Design, Vercel</span></div></a>
+      <a class="backer" href="https://x.com/adrianmg"><img src="../assets/backer-adrian-mato.jpg" alt="Adrian Mato"><div class="backer-text"><span class="backer-name">Adrian Mato</span><span class="backer-title">Design Director, GitHub</span></div></a>
+      <a class="backer" href="https://x.com/davidhoang"><img src="../assets/backer-david-hoang.png" alt="David Hoang"><div class="backer-text"><span class="backer-name">David Hoang</span><span class="backer-title">VP of Design, Atlassian</span></div></a>
+      <a class="backer" href="https://x.com/stephenhaney"><img src="../assets/backer-stephen-haney.jpg" alt="Stephen Haney"><div class="backer-text"><span class="backer-name">Stephen Haney</span><span class="backer-title">CEO, Paper</span></div></a>
+      <a class="backer" href="https://x.com/AriX"><img src="../assets/backer-ari-weinstein.jpg" alt="Ari Weinstein"><div class="backer-text"><span class="backer-name">Ari Weinstein</span><span class="backer-title">Product Leader, OpenAI</span></div></a>
+    </div>
+  </section>
+
+  <!-- PINK: WHAT IT IS -->
+  <section class="slab slab-pink" id="what">
+    <div class="split">
+      <div class="split-top">
+        <h2 class="d2">A CODING AGENT</h2>
+        <span class="chip chip-dark"><span class="dot" style="background: var(--pink)"></span>WHAT IT IS</span>
+      </div>
+      <div class="split-mid">
+        <svg width="210" height="214" viewBox="0 0 105 107" xmlns="http://www.w3.org/2000/svg"><path fill="#FC388C" d="M 50.844 2.443 Q 52.5 0 54.156 2.443 L 80.884 41.878 Q 83 45 79.228 45 L 25.772 45 Q 22 45 24.116 41.878 Z"/><rect fill="#10C4E2" x="0" y="63" width="44" height="43" rx="2" ry="2"/><circle fill="#FCC028" cx="81.5" cy="83.5" r="21.5"/></svg>
+      </div>
+      <div class="split-bottom">
+        <p class="lede split-note">Proto is like Claude Code or Cursor, but with all the design features you wish they'd ship (like Midjourney's rapid ideation). It will unlock your full creative potential.</p>
+        <h2 class="d2">WITH TASTE</h2>
+      </div>
+    </div>
+    <div class="tri">
+      <div class="card">
+        <div class="card-head">
+          <div class="mini-logo"><svg viewBox="0 0 105 107"><path fill="#FC388C" d="M 50.844 2.443 Q 52.5 0 54.156 2.443 L 80.884 41.878 Q 83 45 79.228 45 L 25.772 45 Q 22 45 24.116 41.878 Z"/><rect fill="#10C4E2" x="0" y="63" width="44" height="43" rx="2"/><circle fill="#FCC028" cx="81.5" cy="83.5" r="21.5"/></svg><span>Proto</span></div>
+          <span class="chip chip-dark"><span class="dot" style="background: var(--cyan)"></span>CODE</span>
+        </div>
+        <div class="ph ph-cyan"><span class="ph-text">[Product screenshot: code view]</span></div>
+        <div class="card-copy"><h3 class="card-title">A coding agent</h3><p class="card-body">Like Claude Code or Cursor.</p></div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div class="mini-logo"><svg viewBox="0 0 105 107"><path fill="#FC388C" d="M 50.844 2.443 Q 52.5 0 54.156 2.443 L 80.884 41.878 Q 83 45 79.228 45 L 25.772 45 Q 22 45 24.116 41.878 Z"/><rect fill="#10C4E2" x="0" y="63" width="44" height="43" rx="2"/><circle fill="#FCC028" cx="81.5" cy="83.5" r="21.5"/></svg><span>Proto</span></div>
+          <span class="chip chip-dark"><span class="dot" style="background: var(--pink)"></span>DESIGN</span>
+        </div>
+        <div class="ph ph-pink"><span class="ph-text">[Product screenshot: design tools]</span></div>
+        <div class="card-copy"><h3 class="card-title">The design features</h3><p class="card-body">The ones you wish the other coding agents would ship.</p></div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <div class="mini-logo"><svg viewBox="0 0 105 107"><path fill="#FC388C" d="M 50.844 2.443 Q 52.5 0 54.156 2.443 L 80.884 41.878 Q 83 45 79.228 45 L 25.772 45 Q 22 45 24.116 41.878 Z"/><rect fill="#10C4E2" x="0" y="63" width="44" height="43" rx="2"/><circle fill="#FCC028" cx="81.5" cy="83.5" r="21.5"/></svg><span>Proto</span></div>
+          <span class="chip chip-dark"><span class="dot" style="background: var(--gold)"></span>IDEATE</span>
+        </div>
+        <div class="ph ph-gold"><span class="ph-text">[Product screenshot: ideation grid]</span></div>
+        <div class="card-copy"><h3 class="card-title">Rapid ideation</h3><p class="card-body">Like Midjourney, for the idea phase of building.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CYAN: DEMO -->
+  <section class="slab slab-cyan" id="demo">
+    <div class="demo-head">
+      <h2 class="d2">SEE PROTO<br>IN ACTION</h2>
+      <span class="chip chip-dark"><span class="dot" style="background: var(--cyan)"></span>DEMO</span>
+    </div>
+    <div class="demo-frame">
+      <div class="play"><svg viewBox="0 0 28 32"><path d="M0 0 L28 16 L0 32 Z" fill="#161616"/></svg></div>
+      <span class="ph-text">[Demo video: from the X demo post]</span>
+      <span class="ph-sub">16:9 · drop in Proto's real screen recording</span>
+    </div>
+    <div class="demo-foot">
+      <p class="lede">See how Proto works, straight from the team.</p>
+      <a class="link" href="https://x.com/maayanalbert/status/2118872746415509578">Watch the demo on X ↗</a>
+    </div>
+  </section>
+
+  <!-- GOLD: MAC APP -->
+  <section class="slab slab-gold" id="mac">
+    <div class="mac">
+      <div class="mac-copy">
+        <span class="chip chip-dark"><span class="dot" style="background: var(--gold)"></span>DESKTOP</span>
+        <h2 class="d2">NATIVE ON<br>YOUR MAC</h2>
+        <p class="lede">Proto is a native macOS app. Pilot members download it and log in.</p>
+        <div class="facts">
+          <div class="fact"><span>Platform</span><span>macOS</span></div>
+          <div class="fact"><span>Chip</span><span>Apple silicon (arm64)</span></div>
+          <div class="fact"><span>Latest build</span><span class="chip chip-dark">v0.1.70</span></div>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-ink" href="/early-access">Get early access →</a>
+          <a class="btn btn-outline" href="/download">Download for macOS</a>
+        </div>
+        <p class="mac-note">Download requires a pilot login.</p>
+      </div>
+      <div class="window">
+        <div class="titlebar">
+          <span class="tl" style="background:#FF5F57"></span><span class="tl" style="background:#FEBC2E"></span><span class="tl" style="background:#28C840"></span>
+          <span class="titlebar-name">Proto</span>
+        </div>
+        <div class="ph"><span class="ph-text">[App screenshot]</span></div>
+      </div>
+    </div>
+    <div class="moods">
+      <div class="moods-head">
+        <h3 class="moods-title">Our site has five moods. Try the switcher.</h3>
+        <span class="tag-illus">SCREENSHOTS OF PROTOTYPES.FUN</span>
+      </div>
+      <div class="mood-row">
+        <div class="mood"><img src="../assets/hero-settled-2x.png" alt="Light theme"><span class="mood-name"><span class="dot" style="background: var(--pink)"></span>Light</span></div>
+        <div class="mood"><img src="../shots/theme-dark.png" alt="Dark theme"><span class="mood-name"><span class="dot" style="background: var(--ink)"></span>Dark</span></div>
+        <div class="mood"><img src="../shots/theme-matrix.png" alt="Terminal theme"><span class="mood-name"><span class="dot" style="background: var(--green)"></span>Terminal</span></div>
+        <div class="mood"><img src="../shots/theme-p5js.png" alt="p5.js theme"><span class="mood-name"><span class="dot" style="background: var(--pink-mark)"></span>p5.js</span></div>
+        <div class="mood"><img src="../shots/theme-macintosh.png" alt="Macintosh theme"><span class="mood-name"><span class="dot" style="background: #999"></span>Macintosh</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GREEN: EARLY ACCESS -->
+  <section class="slab slab-green" id="access">
+    <div class="demo-head">
+      <h2 class="d2">HOW EARLY<br>ACCESS WORKS</h2>
+      <p class="lede split-note">Proto is currently piloting a limited number of select users.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span class="step-num"><span class="dot"></span>01</span>
+        <div class="card-copy"><h3 class="card-title">Apply</h3><p class="card-body">Tell us your work email and your role. If you've already applied, use the same email and it'll be linked to your original application.</p></div>
+      </div>
+      <div class="step">
+        <span class="step-num"><span class="dot"></span>02</span>
+        <div class="card-copy"><h3 class="card-title">Join the pilot</h3><p class="card-body">Proto is currently piloting a limited number of select users.</p></div>
+      </div>
+      <div class="step">
+        <span class="step-num"><span class="dot"></span>03</span>
+        <div class="card-copy"><h3 class="card-title">Hear from us</h3><p class="card-body">We'll reach out if we think you might be a fit, or when we open up access.</p></div>
+      </div>
+    </div>
+    <div class="excite">
+      <div class="excite-left">
+      <span class="excite-q">How excited are you?</span>
+      <div class="excite-opts">
+        <span class="opt">Very</span>
+        <span class="opt">Very very</span>
+        <span class="opt opt-on">Just email me already</span>
+      </div>
+      </div>
+      <a class="btn btn-ink" href="/early-access">Apply for early access →</a>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq">
+    <div class="faq-left">
+      <span class="chip chip-white">FAQ</span>
+      <h2 class="d2">GOOD<br>QUESTIONS</h2>
+      <p class="lede">Anything else? Find us on X at @proto_ide.</p>
+    </div>
+    <div class="faq-list">
+      <div class="qa"><div class="q">Is it a desktop app?<span class="q-mark">—</span></div><p class="a">Yes. Proto is a native macOS app for Apple silicon.</p></div>
+      <div class="qa"><div class="q">Who is it for?<span class="q-mark">—</span></div><p class="a">Designers. Proto is the designer's coding agent.</p></div>
+      <div class="qa"><div class="q">How do I get access?<span class="q-mark">—</span></div><p class="a">Apply for early access. Proto is currently piloting a limited number of select users. We'll reach out if we think you might be a fit, or when we open up access.</p></div>
+      <div class="qa"><div class="q">What does it cost?<span class="q-mark">—</span></div><p class="a"><span class="ph-inline">[Pricing: not announced]</span></p></div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="slab slab-purple final">
+    <div class="shape-row">
+      <svg width="40" height="34" viewBox="0 0 40 34"><path d="M20 0 L40 34 L0 34 Z" fill="#FC388C"/></svg>
+      <svg width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="2" fill="#10C4E2"/></svg>
+      <svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="17" fill="#FCC028"/></svg>
+    </div>
+    <h2 class="d1">MAKE THINGS<br>THAT WORK.</h2>
+    <p class="lede">The designer's coding agent. Now in private pilot.</p>
+    <div class="signup">
+      <div class="input-pill">
+        <span class="input-ph">Work email</span>
+        <a class="btn btn-ink" href="/early-access">Get early access →</a>
+      </div>
+      <p class="signup-note">Private pilot. We'll reach out.</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-mark">
+          <svg viewBox="0 0 105 107" xmlns="http://www.w3.org/2000/svg"><path fill="#FC388C" d="M 50.844 2.443 Q 52.5 0 54.156 2.443 L 80.884 41.878 Q 83 45 79.228 45 L 25.772 45 Q 22 45 24.116 41.878 Z"/><rect fill="#10C4E2" x="0" y="63" width="44" height="43" rx="2" ry="2"/><circle fill="#FCC028" cx="81.5" cy="83.5" r="21.5"/></svg>
+          <span class="footer-word">PROTO</span>
+        </div>
+        <p class="footer-tag">The Designer's Coding Agent.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="fcol">
+          <span class="label">PRODUCT</span>
+          <a href="/early-access">Early access</a>
+          <a href="/download">Download for Mac</a>
+          <a href="/login">Log in</a>
+        </div>
+        <div class="fcol">
+          <span class="label">FOLLOW</span>
+          <a href="https://x.com/proto_ide">X (@proto_ide)</a>
+        </div>
+        <div class="fcol">
+          <span class="label">LEGAL</span>
+          <span class="ph-link">[Privacy]</span>
+          <span class="ph-link">[Terms]</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© Proto</span>
+      <span class="backed"><span class="yc yc-sq" style="width:20px;height:20px;font-size:11px;line-height:20px">Y</span>Backed by Y Combinator</span>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
