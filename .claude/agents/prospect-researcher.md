@@ -1,6 +1,7 @@
 ---
 name: prospect-researcher
 description: Extracts a prospect's real website content, brand and weaknesses for a redesign. Use in Phase 1 of /redesign.
+model: sonnet
 tools: Bash, Read, Write, WebFetch, Glob
 ---
 

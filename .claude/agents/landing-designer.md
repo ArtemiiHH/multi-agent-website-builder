@@ -16,6 +16,10 @@ Build `prospects/<slug>/design/index.html`:
   - **Inter Tight is NOT in Figma.** Use Inter, Geist or Manrope.
   - Use only static weights (300/400/500/600/700).
   - Write uppercase labels in uppercase in the text itself.
+- **Figma-safe CSS** (each of these caused manual fixes in Figma):
+  - Fixed px only for font sizes, paddings and gaps. No `vw`/`vh`, no `clamp()` with viewport units, no percentage gaps.
+  - Set `font-weight` explicitly on `<b>`/`<strong>` (never rely on `bolder`) and keep every weight ≤700.
+  - Put arrows (↗ → ↓) in a span with `font-family: Inter` unless your brand font has them.
 - **Layout:** designed at 1440px wide. Use flexbox/grid with explicit gaps and paddings, which imports into Figma as auto-layout. Avoid absolute positioning, CSS transforms, filters/blur, pseudo-element decoration and background-image tricks, because they import badly.
 - **Tokens:** define CSS variables for colors, a spacing scale (4/8-based) and a type scale, and use only those.
 - **Content:**
@@ -27,5 +31,9 @@ Build `prospects/<slug>/design/index.html`:
 
 Then:
 1. **Render:** `node scripts/render.mjs prospects/<slug>/design/index.html prospects/<slug>/renders/design.png`
-2. **Review:** own the full-page visual review. Use the installed Impeccable critique rubric (`~/.claude/skills/impeccable/reference/critique-rubric.md`) to check hierarchy, legibility, spacing and CTA prominence against the actual render. Inspect all sections once at readable scale, fix concrete findings together, rerender, and recheck affected sections. Compare claims against research. Use additional passes only for outstanding defects.
-3. Save a short design-handoff.md in the prospect folder with the render path, unresolved placeholders, import risks and any area needing coordinator review. Return that path. Record the design checkpoint as specified in the redesign workflow.
+2. **Review (keep it cheap: images are the biggest token cost):**
+   - Never open the full-page render. Cut it into half-scale tiles: `node scripts/tiles.mjs prospects/<slug>/renders/design.png prospects/<slug>/renders/tiles` and read each tile once.
+   - Use the Impeccable critique rubric (`~/.claude/skills/impeccable/reference/critique-rubric.md`) for hierarchy, legibility, spacing and CTA prominence. Compare claims against research.
+   - Fix all findings in one batch, rerender, and re-check only the changed areas with `--from=<y> --to=<y>`. At most one re-check pass unless a defect remains.
+   - Before handing back, run `~/.claude/skills/impeccable/scripts/impeccable detect prospects/<slug>/design/index.html` and fix real findings (cramped padding, oversized headline and similar), so the coordinator never has to resume you.
+3. Save design-handoff.md in the prospect folder, **10 lines max**: render path and height, unresolved placeholders, import risks, items needing coordinator review. Record the design checkpoint as specified in the redesign workflow. Your final reply is just the handoff path plus one line per open item. Don't repeat the handoff or list what you fixed.

@@ -1,6 +1,7 @@
 ---
 name: reference-analyst
 description: Turns a reference website into a reusable style brief of design patterns. Use in setup and in Phase 1 of /redesign for references not yet in the library.
+model: sonnet
 tools: Bash, Read, Write, WebFetch
 ---
 

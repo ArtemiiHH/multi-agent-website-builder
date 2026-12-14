@@ -65,7 +65,7 @@ Read only the short research handoffs for reference selection. Leave detailed ev
 Start one landing-designer per pending prospect in parallel. Give it the batch ID, slug, selected reference and handoff paths. The designer owns direction.md, HTML, render, full-page review and the design checkpoint. It reads its own research files directly.
 
 ## Phase 4: Review
-1. Read the design handoff. After generating comparisons, review the above-the-fold images together for differentiation, CTA clarity and obvious defects. Inspect deeper sections only when a handoff or visible defect warrants it. Send specific fixes to the same designer and refresh affected outputs and checkpoints.
+1. Read only each design handoff (≤10 lines) and the `compare-fold.png` images, together, for differentiation, CTA clarity and obvious defects. **Do not open full-page renders or `compare.png`**: tall images are the biggest token cost in a run. Open a half-scale tile (`node scripts/tiles.mjs … --from --to`) only when a handoff flags a specific section. Send specific fixes to the same designer and refresh affected outputs and checkpoints.
 2. Make two comparisons per prospect:
    - **Above the fold, for emails:**
      `node scripts/compare.mjs prospects/<slug>/shots/before.png prospects/<slug>/renders/design.png prospects/<slug>/renders/compare-fold.png 690`
@@ -88,19 +88,16 @@ Start one landing-designer per pending prospect in parallel. Give it the batch I
 1. Create **one Figma file for the batch**, named `Redesigns <YYYY-MM-DD>: <Company A>, <Company B>, …`.
 2. With `use_figma`, rename the first page and create one page per company, named after the company (e.g. `Archangel Health`).
 3. **On each company page**, put `shots/before.png` as an image frame named `Before: <domain>`. Upload it with `upload_assets` and `currentPageId` set to that page.
-4. **Import each design** into its company page:
-   - First run `node scripts/inline.mjs prospects/<slug>/design/index.html prospects/<slug>/design/figma.html`.
-   - Then call `html_to_figma` with `nodeId` = the page id and POST `figma.html`.
-   - Do the imports one after another, not in parallel.
-   - Place the design frame 200px to the right of the Before frame.
+4. **Import, check and finish each design.** Do the imports one after another, not in parallel. Per company:
+   1. Call `html_to_figma` with `nodeId` = the page id, then run
+      `scripts/figma-import.sh <batch> <slug> <pageId> <submitUrl>`. It inlines the HTML, POSTs it, records the inline and import checkpoints and prints the new top frame id.
+   2. Run the finish pass: send `scripts/figma/finish.js` to `use_figma` with `__PAGE__`, `__TOP__` and `__COMPANY__` filled in (sed them into a scratch copy). It is prebuilt to the figma-use rules. It positions the frame 200px right of the Before frame, sets hug height, and names `<Company>: Redesign`, `Page`, `Nav`, `Hero — …`, `Section — …`, `Final CTA` and `Footer`. It maps weights above 700 to Bold, moves arrow glyphs to Inter, and returns fonts, fixes and zero-gap grids. Check that `fonts` lists only the design's families. Fix any zero-gap grid against the CSS.
+   3. Check visually without looking: `get_screenshot` of the top frame (maxDimension ≥ frame height), curl it to the scratchpad, then run
+      `node scripts/diff.mjs prospects/<slug>/renders/design.png <screenshot.png> <scratch>/diff-<slug>`.
+      Minor regions (text rewraps) are fine. Open only the `MAJOR` slices it writes, and fix those with `use_figma`.
+   4. Record the finish checkpoint with the frame id.
+   - Load the figma-use skill only when you write `use_figma` code beyond `finish.js`.
    - **Fallback** if there's no HTML-import tool: rebuild the page with `use_figma`, section by section, at 1440px wide.
-5. **Check each import against `renders/design.png`.**
-   - Read back the fonts used and compare them to the design's fonts. Screenshot the frame and slice it to compare section by section.
-   - Fix every difference with `use_figma`: substituted fonts, broken auto-layout, spacing, missing images.
-6. **Finish each design so it's clean to edit.**
-   - Name the top frame `<Company>: Redesign` and the wrapper `Page`.
-   - Name each section frame: `Nav`, `Hero — …`, `Section — …`, `Final CTA`, `Footer`.
-   - Set the top frame to hug its content's height. Remove empty or stray layers.
 
 ## Phase 6: Report
 1. Write `prospects/<slug>/summary.md` for each prospect with:

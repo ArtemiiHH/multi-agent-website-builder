@@ -21,7 +21,16 @@ const toData = (ref) => {
   return `data:${mime};base64,${readFileSync(p).toString('base64')}`;
 };
 
+// html_to_figma lays pages out at a 1280px viewport, so vw-based sizes (clamp(…, 6vw, …))
+// come in ~11% too small. Resolve vw/vh against the 1440×900 design viewport, in CSS only.
+// Runs before image inlining so base64 payloads are never touched.
+const VW = 1440 / 100, VH = 900 / 100;
+const fixUnits = css => css.replace(/(-?\d*\.?\d+)(vw|vh|svh|dvh|lvh)\b/g, (_, n, u) =>
+  `${+(parseFloat(n) * (u === 'vw' ? VW : VH)).toFixed(2)}px`);
+
 let html = readFileSync(inp, 'utf8')
+  .replace(/(<style\b[^>]*>)([\s\S]*?)(<\/style>)/gi, (_, a, css, b) => a + fixUnits(css) + b)
+  .replace(/(\sstyle=)(["'])(.*?)\2/gi, (_, a, q, v) => `${a}${q}${fixUnits(v)}${q}`)
   .replace(/(\ssrc=)(["'])(.*?)\2/gi, (_, a, q, v) => `${a}${q}${toData(v)}${q}`)
   .replace(/(\ssrcset=)(["'])(.*?)\2/gi, (_, a, q, v) =>
     `${a}${q}${v.split(',').map(s => { const [u, ...d] = s.trim().split(/\s+/); return [toData(u), ...d].join(' '); }).join(', ')}${q}`)
