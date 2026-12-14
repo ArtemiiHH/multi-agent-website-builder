@@ -1,0 +1,174 @@
+Archangel Health
+Products
+For health systems
+Physicians
+Data contributors
+Mission
+Log in
+Get data
+→
+Products
+
+ARCHANGEL
+/
+PRODUCTS
+
+The post-training stack for medicine.
+
+Making capable models reliable and safe.
+
+Get data
+WHO WE BUILD FOR
+Frontier AI labs
+
+Training and evaluating general models.
+
+Applied medical AI companies
+
+Building for clinical workflows.
+
+Healthcare organizations
+
+From providers to life sciences.
+
+PRODUCT SUITE
+01 / PRACTICE IN CONTEXT
+RL environments
+Tool-calling EHR environments
+
+Agents work inside a sandboxed EHR, graded at every step.
+
+SANDBOX EHR
+PATIENT CHART
+Encounters
+✓
+Lab results
+✓
+Medications
+✓
+AGENT / 01
+Find the relevant record
+
+Retrieve chart context and clinical history.
+
+AGENT / 02
+Connect the evidence
+
+Reason across encounters, notes and results.
+
+AGENT / 03
+Choose the next action
+
+Use EHR tools inside the sandbox.
+
+AGENT / 04
+Leave a complete trace
+
+Document the work for physician grading.
+
+01
+Retrieve
+02
+Reason
+03
+Act
+04
+Document
+ILLUSTRATIVE WORKFLOW · PHYSICIAN-GRADED AT EVERY STEP
+Long-horizon medical tasks
+
+Multi-visit clinical work, scored against what happened next.
+
+02 / REFINE THE MODEL
+Post-training data
+
+Physician-written answers, preferences and rubrics.
+
+01
+SFT
+
+Physician-written answers teach models sound clinical reasoning.
+
+02
+RLHF
+
+Physician comparisons guide models toward better clinical answers.
+
+03
+Red teaming
+
+Adversarial clinical cases expose unsafe reasoning and blind spots.
+
+04
+Rubric and verifier-based RL
+
+Clinical rubrics and verifiers reward accurate, evidence-backed reasoning.
+
+EXPERT SIGNAL. BETTER BEHAVIOR.
+03 / GROUND IN REALITY
+Datasets and evals
+
+De-identified records and imaging, ready or built to spec.
+
+Off-the-shelf data
+Multimodal data
+Custom evals and training datasets
+See a sample record →
+04 / ADD EXPERT JUDGMENT
+Labeling as a service
+
+Our physicians label your data, to your guidelines.
+
+Review
+Correct
+Verify
+05 / ON THE HORIZON
+Archangel Health Medical Guideline Benchmark
+
+Testing how agents extract guideline evidence and turn it into recommendations.
+
+COMING SOON
+BUILT FOR THE BENCHMARKS LABS REPORT
+HealthBench
+OPENAI
+↗
+HealthBench Professional
+OPENAI
+↗
+PhysicianBench
+STANFORD
+↗
+MedHELM
+STANFORD
+↗
+MedAgentBench
+STANFORD
+↗
+MedCalc-Bench
+NIH
+↗
+SOME OF THE WORKFLOWS WE COVER
+01
+Clinical reasoning
+02
+Imaging interpretation
+03
+Clinical documentation and RCM
+04
+Registry abstraction
+05
+Guideline and evidence synthesis
+06
+Care management and referrals
+Tell us what you're building.
+Get in touch
+Archangel Health
+Berkeley, California
+Mission & team
+tejpatel@berkeley.edu
+JOIN OR LOG IN
+Physicians
+Data contributors
+Get data
+
+REAL · DE-IDENTIFIED · IP-CLEARED · NEVER RESOLD BEYOND LICENSE

@@ -1,0 +1,18 @@
+SOURCE: https://www.ycombinator.com/companies/ratlog (third-party page, company-provided text; fetched 2026-12-13 via summarizer, so wording may be paraphrased).
+NOT ON RATLOG.SPACE. Do NOT use in designs as stated facts without confirming with the prospect. Useful only as pitch context.
+
+One-liner: "Reusable heavy-lift rockets with $3.8B in reservations"
+Description: "RATLOG builds reusable heavy-lift rockets to make space transportation as boring as logistics."
+- Engine designed with 90% fewer parts; first engine hot-fired four months after starting, on $30,000.
+- LOI with SPRIND (German federal agency for disruptive innovation) for a paid validation project.
+- Based in Dresden, Germany (YC lists San Francisco). Founded 2026. Batch Fall 2026. Team size 4. Target first launch 2030.
+- Launch post: "RATLOG: Reusable heavy-lift rockets powered by an engine with 90% fewer parts" — shared "bus to space", book capacity, pay by the kilogram; payloads up to 20 tonnes; printing an engine with 200x the thrust for a hot fire in November.
+- Customers: eight customers with launch reservations worth $3.8B if converted; two paid deposits; 70+ potential launch customers spoken to.
+  CONFLICT: the live site says "$400M+ in Launch Reservation Agreements"; the YC page says $3.8B. Use the site figure.
+Founders:
+- Charlie Weise (CEO): propulsion design/simulation for ESA's Argonaut Moon Lander at TU Dresden Aerospace Institute; additive manufacturing of space-grade telescope hardware at Fraunhofer IWS; led a pre-seed incubator at YETI Dresden.
+- Matty Driesnack (COO): founding team of Lio (YC S23); MS Business Administration, TU Dresden.
+- Felix Kelm (Chief Avionics Officer): electronics since 16 (motor control, medical-device PCBs, test-stand electronics); Electronics Lead at student group Innuendo.
+- Paul Kunhart (CTO): designed/simulated engine nozzles for Argonaut; built the company's engine design software; co-founded Innuendo.
+Socials: linkedin.com/company/103988498, x.com/ratlog_space
+Also: YouTube launch video thumbnail (assets/yc-launch-video-thumb.jpg) shows a thermal-camera hot-fire shot with the line "INDUSTRIALIZE SPACE".

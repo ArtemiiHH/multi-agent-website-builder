@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>Archangel Health: the post-training stack for medicine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* colour */
+    --bg: #0a0a0a;
+    --ink: #f2f3f0;
+    --ink-73: rgba(242, 243, 240, 0.73);
+    --ink-soft: #a4a6a1;
+    --ink-55: rgba(242, 243, 240, 0.55);
+    --ink-35: rgba(242, 243, 240, 0.35);
+    --surface-4: rgba(242, 243, 240, 0.04);
+    --surface-6: rgba(242, 243, 240, 0.06);
+    --surface-8: rgba(242, 243, 240, 0.08);
+    --line: rgba(242, 243, 240, 0.08);
+    --line-soft: rgba(242, 243, 240, 0.05);
+    --card: #121312;
+    --green: #6cc15b;
+    --green-12: rgba(108, 193, 91, 0.12);
+    --logo-orange: #f0a848;
+    --logo-yellow: #d8c048;
+    --logo-green: #60a830;
+    --yc: #ff6600;
+
+    /* spacing (4/8) */
+    --s-1: 4px;
+    --s-2: 8px;
+    --s-3: 12px;
+    --s-4: 16px;
+    --s-5: 20px;
+    --s-6: 24px;
+    --s-8: 32px;
+    --s-10: 40px;
+    --s-12: 48px;
+    --s-16: 64px;
+    --s-20: 80px;
+    --s-24: 96px;
+    --s-30: 120px;
+    --s-40: 160px;
+
+    /* type */
+    --f-display: "Inter", sans-serif;
+    --f-body: "Inter", sans-serif;
+    --f-mono: "IBM Plex Mono", monospace;
+    --t-h1: 40px;
+    --t-h3: 18px;
+    --t-body: 17px;
+    --t-small: 14px;
+    --t-xs: 13px;
+    --t-mono: 12px;
+    --t-micro: 11px;
+
+    --col: 600px;
+    --radius-card: 12px;
+    --radius-chip: 6px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); }
+  body {
+    width: 1440px;
+    color: var(--ink-soft);
+    font-family: var(--f-body);
+    font-size: var(--t-body);
+    line-height: 1.6;
+    font-weight: 400;
+    letter-spacing: 0.005em;
+    -webkit-font-smoothing: antialiased;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  a { color: inherit; text-decoration: none; }
+  b, strong { color: var(--ink); font-weight: 500; }
+
+  /* ---------- column ---------- */
+  .column {
+    width: var(--col);
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ---------- nav ---------- */
+  .nav {
+    width: var(--col);
+    padding-top: var(--s-6);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand { display: flex; align-items: center; gap: var(--s-2); }
+  .brand img { width: 56px; height: 28px; object-fit: contain; display: block; }
+  .brand span {
+    color: var(--ink);
+    font-family: var(--f-display);
+    font-weight: 600;
+    font-size: 17px;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .nav-links { display: flex; align-items: center; gap: var(--s-6); }
+  .nav-links a {
+    font-size: var(--t-small);
+    font-weight: 500;
+    color: var(--ink-73);
+  }
+  .nav-links a.pill-primary { color: var(--bg); margin-left: var(--s-2); }
+
+  /* ---------- pills ---------- */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+    height: 32px;
+    padding: 0 var(--s-4);
+    border-radius: 999px;
+    font-size: var(--t-small);
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .pill-primary { background: var(--ink); color: var(--bg); }
+  .pill-secondary { background: var(--surface-6); color: var(--ink); }
+  .pill-secondary svg { width: 16px; height: 16px; display: block; }
+  .pill-lg { height: 40px; padding: 0 var(--s-5); font-size: 15px; }
+  .pill-row { display: flex; gap: var(--s-2); }
+
+  /* ---------- hero ---------- */
+  .hero {
+    padding-top: var(--s-24);
+    gap: var(--s-6);
+  }
+  .eyebrow {
+    font-family: var(--f-mono);
+    font-size: var(--t-mono);
+    letter-spacing: 0.04em;
+    color: var(--ink-73);
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+  }
+  .yc-mark {
+    width: 14px; height: 14px;
+    border-radius: 3px;
+    background: var(--yc);
+    color: #fff;
+    font-family: var(--f-body);
+    font-size: 10px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: 0;
+  }
+  h1 {
+    font-family: var(--f-display);
+    font-weight: 600;
+    font-size: var(--t-h1);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+  h1 .soft { color: var(--ink-55); }
+  .story { display: flex; flex-direction: column; gap: var(--s-5); }
+  .hero .pill-row { padding-top: var(--s-4); }
+
+  /* ---------- carousel ---------- */
+  .carousel {
+    width: 1440px;
+    padding-top: var(--s-20);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--s-8);
+    overflow: hidden;
+  }
+  .slides {
+    width: 1440px;
+    display: flex;
+    justify-content: center;
+    gap: var(--s-8);
+  }
+  .slide {
+    width: var(--col);
+    flex: 0 0 var(--col);
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-4);
+  }
+  .slide.dim { opacity: 0.32; }
+  .slide-label {
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .slide-label .muted { color: var(--ink-55); font-weight: 400; }
+  .slide-icon {
+    width: 20px; height: 20px;
+    border-radius: var(--radius-chip);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .slide-icon svg { width: 12px; height: 12px; display: block; }
+  .ic-orange { background: var(--logo-orange); }
+  .ic-yellow { background: var(--logo-yellow); }
+  .ic-green { background: var(--logo-green); }
+
+  .card {
+    height: 380px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .card-bar {
+    height: 40px;
+    padding: 0 var(--s-4);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--f-mono);
+    font-size: var(--t-micro);
+    letter-spacing: 0.06em;
+    color: var(--ink-55);
+  }
+  .card-bar .dots { display: flex; gap: 6px; }
+  .card-bar .dots i { width: 8px; height: 8px; border-radius: 999px; background: var(--surface-8); display: block; }
+  .card-body { flex: 1; display: flex; }
+  .card-foot {
+    height: 36px;
+    padding: 0 var(--s-4);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--line);
+    font-family: var(--f-mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--ink-35);
+  }
+
+  /* EHR mock */
+  .chart {
+    width: 184px;
+    flex: 0 0 184px;
+    padding: var(--s-4);
+    border-right: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-3);
+  }
+  .mono-label {
+    font-family: var(--f-mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--ink-35);
+  }
+  .patient { display: flex; flex-direction: column; gap: 2px; }
+  .patient .name { font-size: var(--t-xs); font-weight: 500; color: var(--ink); line-height: 1.4; }
+  .patient .meta { font-size: var(--t-micro); color: var(--ink-55); line-height: 1.4; }
+  .chart-list { display: flex; flex-direction: column; gap: var(--s-1); }
+  .chart-item {
+    height: 32px;
+    padding: 0 var(--s-3);
+    border-radius: 8px;
+    background: var(--surface-4);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--ink-73);
+  }
+  .tick { color: var(--green); font-size: 12px; font-weight: 600; }
+  .trace {
+    flex: 1;
+    padding: var(--s-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-2);
+  }
+  .step {
+    padding: 10px var(--s-3);
+    border-radius: 8px;
+    border: 1px solid var(--line-soft);
+    display: flex;
+    gap: var(--s-3);
+    align-items: flex-start;
+  }
+  .step-num {
+    font-family: var(--f-mono);
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    color: var(--ink-35);
+    width: 64px;
+    flex: 0 0 64px;
+    line-height: 1.5;
+    padding-top: 2px;
+  }
+  .step-text { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+  .step-text .t { font-size: 12.5px; font-weight: 500; color: var(--ink); line-height: 1.35; }
+  .step-text .d { font-size: 11.5px; color: var(--ink-55); line-height: 1.4; }
+  .step-state { font-family: var(--f-mono); font-size: 10px; color: var(--ink-35); padding-top: 2px; letter-spacing: 0.04em; }
+  .step.done .step-state { color: var(--green); }
+  .step.active { border-color: rgba(108, 193, 91, 0.45); background: var(--green-12); }
+  .step.active .step-num, .step.active .step-state { color: var(--green); }
+
+  /* Rubric mock */
+  .rubric { flex: 1; padding: var(--s-4); display: flex; flex-direction: column; gap: var(--s-3); }
+  .case-line {
+    padding: var(--s-3);
+    border-radius: 8px;
+    background: var(--surface-4);
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--ink-73);
+  }
+  .crit { display: flex; flex-direction: column; gap: var(--s-1); }
+  .crit-row {
+    height: 34px;
+    padding: 0 var(--s-3);
+    border-bottom: 1px solid var(--line-soft);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--ink-73);
+  }
+  .score { display: flex; gap: 3px; }
+  .score i { width: 14px; height: 6px; border-radius: 2px; background: var(--surface-8); display: block; }
+  .score i.on { background: var(--ink-73); }
+  .note {
+    padding: var(--s-3);
+    border-radius: 8px;
+    border: 1px dashed rgba(242, 243, 240, 0.14);
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: var(--ink-55);
+  }
+
+  /* Record mock */
+  .record { flex: 1; padding: var(--s-4); display: flex; flex-direction: column; gap: var(--s-2); }
+  .field {
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line-soft);
+    font-size: 12px;
+  }
+  .field .k { font-family: var(--f-mono); font-size: 10.5px; letter-spacing: 0.06em; color: var(--ink-35); }
+  .field .v { color: var(--ink-73); }
+  .redact { width: 96px; height: 10px; border-radius: 2px; background: rgba(242, 243, 240, 0.16); display: block; }
+
+  .carousel-nav { display: flex; gap: var(--s-3); }
+  .arrow {
+    width: 36px; height: 36px;
+    border-radius: 999px;
+    border: 1px solid var(--surface-8);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--ink-55);
+  }
+  .arrow svg { width: 14px; height: 14px; display: block; }
+  .caption {
+    font-family: var(--f-mono);
+    font-size: var(--t-micro);
+    letter-spacing: 0.08em;
+    color: var(--ink-35);
+  }
+
+  /* ---------- content sections ---------- */
+  .section { padding-top: var(--s-30); gap: var(--s-8); }
+  .lead { font-size: var(--t-body); color: var(--ink-soft); }
+  .lead b { color: var(--ink); }
+  .sec-head { display: flex; flex-direction: column; gap: var(--s-3); }
+  .sec-kicker {
+    font-family: var(--f-mono);
+    font-size: var(--t-mono);
+    letter-spacing: 0.04em;
+    color: var(--ink-35);
+  }
+
+  /* product list */
+  .list { display: flex; flex-direction: column; border-top: 1px solid var(--surface-6); }
+  .prod {
+    padding: var(--s-6) 0;
+    border-bottom: 1px solid var(--surface-6);
+    display: flex;
+    gap: var(--s-6);
+  }
+  .num {
+    width: 28px;
+    flex: 0 0 28px;
+    font-family: var(--f-mono);
+    font-size: var(--t-mono);
+    color: var(--ink-35);
+    padding-top: 3px;
+  }
+  .prod-body { flex: 1; display: flex; flex-direction: column; gap: var(--s-2); }
+  .prod-title { display: flex; align-items: center; gap: var(--s-3); }
+  .prod-title h3 { font-size: var(--t-h3); font-weight: 500; color: var(--ink); line-height: 1.35; letter-spacing: -0.005em; }
+  .prod-body p { font-size: 15.5px; line-height: 1.55; }
+  .tags { display: flex; flex-wrap: wrap; gap: var(--s-2); padding-top: var(--s-1); }
+  .tag {
+    height: 26px;
+    padding: 0 10px;
+    border-radius: 999px;
+    background: var(--surface-4);
+    border: 1px solid var(--line-soft);
+    font-size: 12.5px;
+    color: var(--ink-73);
+    display: inline-flex;
+    align-items: center;
+  }
+  .soon {
+    height: 20px;
+    padding: 0 var(--s-2);
+    border-radius: 999px;
+    border: 1px solid rgba(242, 243, 240, 0.16);
+    font-family: var(--f-mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--ink-73);
+    display: inline-flex;
+    align-items: center;
+  }
+  .link {
+    color: var(--ink);
+    font-size: var(--t-small);
+    font-weight: 500;
+    border-bottom: 1px solid var(--green);
+    padding-bottom: 1px;
+    align-self: flex-start;
+  }
+
+  /* who it's for */
+  .chip-inline { display: inline-flex; gap: 0; vertical-align: -3px; margin: 0 2px; }
+  .chip-inline span {
+    width: 20px; height: 20px;
+    border-radius: var(--radius-chip);
+    border: 2px solid var(--bg);
+    display: inline-flex; align-items: center; justify-content: center;
+    margin-right: -6px;
+  }
+  .chip-inline span:last-child { margin-right: 0; }
+  .chip-inline svg { width: 10px; height: 10px; display: block; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-6); }
+  .aud { display: flex; flex-direction: column; gap: var(--s-2); }
+  .aud-name { display: flex; align-items: center; gap: var(--s-2); color: var(--ink); font-weight: 500; font-size: 15.5px; line-height: 1.4; }
+  .aud p { font-size: var(--t-small); line-height: 1.55; }
+  .workflows { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--s-6); }
+  .wf {
+    height: 48px;
+    border-bottom: 1px solid var(--surface-6);
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+    font-size: 15px;
+    color: var(--ink);
+    font-weight: 400;
+    white-space: nowrap;
+  }
+  .wf .num { padding-top: 0; width: 24px; flex: 0 0 24px; }
+
+  /* physicians */
+  .steps { display: flex; flex-direction: column; }
+  .pstep {
+    padding: var(--s-5) 0;
+    border-bottom: 1px solid var(--surface-6);
+    display: flex;
+    gap: var(--s-6);
+  }
+  .pstep:first-child { border-top: 1px solid var(--surface-6); }
+  .pstep .label {
+    width: 112px;
+    flex: 0 0 112px;
+    font-family: var(--f-mono);
+    font-size: var(--t-mono);
+    letter-spacing: 0.06em;
+    color: var(--ink-55);
+    padding-top: 3px;
+  }
+  .pstep.active .label { color: var(--green); }
+  .pstep-body { display: flex; flex-direction: column; gap: var(--s-1); }
+  .pstep-body .t { color: var(--ink); font-weight: 500; font-size: 16px; line-height: 1.45; }
+  .pstep-body .d { font-size: var(--t-small); line-height: 1.5; }
+
+  /* mission letter */
+  .quote-lines { display: flex; flex-direction: column; gap: var(--s-4); }
+  .quote-lines p {
+    font-family: var(--f-display);
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 1.3;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+  .quote-lines p.soft { color: var(--ink-55); }
+  .signature { display: flex; align-items: center; gap: var(--s-3); font-size: var(--t-small); }
+  .initials { display: flex; }
+  .initials span {
+    width: 28px; height: 28px;
+    border-radius: 999px;
+    background: var(--surface-8);
+    border: 2px solid var(--bg);
+    color: var(--ink-73);
+    font-size: 10.5px;
+    font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+    margin-right: -8px;
+  }
+  .initials span:last-child { margin-right: 0; }
+
+  /* benchmarks */
+  .bench { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--s-8); }
+  .bm {
+    height: 52px;
+    border-bottom: 1px solid var(--surface-6);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-3);
+  }
+  .bm .n { color: var(--ink); font-weight: 500; font-size: 15.5px; }
+  .bm .p { display: flex; align-items: center; gap: var(--s-2); font-family: var(--f-mono); font-size: var(--t-micro); letter-spacing: 0.06em; color: var(--ink-55); }
+  .bm .p em { font-style: normal; color: var(--ink-35); font-family: var(--f-body); font-size: 13px; }
+  .fine { font-size: 13px; line-height: 1.55; color: var(--ink-55); }
+
+  /* data path */
+  .path {
+    padding: var(--s-5) var(--s-6);
+    border-radius: var(--radius-card);
+    border: 1px solid var(--line);
+    background: var(--surface-4);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-2) var(--s-3);
+    font-family: var(--f-mono);
+    font-size: var(--t-mono);
+    letter-spacing: 0.06em;
+    color: var(--ink);
+  }
+  .path .arr { color: var(--ink-35); }
+  .path .last { color: var(--green); }
+  .stages { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--s-8); row-gap: var(--s-5); }
+  .stage { display: flex; flex-direction: column; gap: var(--s-1); }
+  .stage .t { color: var(--ink); font-weight: 500; font-size: 15px; line-height: 1.4; display: flex; gap: var(--s-2); align-items: baseline; }
+  .stage .t .num { width: auto; flex: none; padding-top: 0; font-size: 11px; }
+  .stage .d { font-size: 13.5px; line-height: 1.5; }
+  .trust {
+    font-family: var(--f-mono);
+    font-size: var(--t-micro);
+    letter-spacing: 0.1em;
+    color: var(--ink-55);
+  }
+
+  /* proof placeholder */
+  .letter {
+    padding: var(--s-8);
+    border-radius: var(--radius-card);
+    border: 1px dashed rgba(242, 243, 240, 0.16);
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-5);
+  }
+  .letter .q {
+    font-family: var(--f-display);
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    color: var(--ink-73);
+  }
+  .letter .who { display: flex; align-items: center; gap: var(--s-3); font-size: var(--t-small); color: var(--ink-55); }
+  .avatar-ph { width: 32px; height: 32px; border-radius: 999px; background: var(--surface-8); }
+  .ph-tag {
+    align-self: flex-start;
+    font-family: var(--f-mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--ink-35);
+  }
+  .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-4); }
+  .metric { display: flex; flex-direction: column; gap: var(--s-1); padding-top: var(--s-4); border-top: 1px solid var(--surface-6); }
+  .metric .v { font-family: var(--f-display); font-size: 22px; font-weight: 600; color: var(--ink-55); letter-spacing: -0.01em; }
+  .metric .l { font-size: 13px; color: var(--ink-35); }
+
+  /* final cta */
+  .cta { padding-top: var(--s-40); gap: var(--s-6); }
+  .cta h2 {
+    font-family: var(--f-display);
+    font-weight: 600;
+    font-size: var(--t-h1);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+
+  /* dot matrix */
+  .matrix {
+    width: 1440px;
+    padding-top: var(--s-24);
+    display: flex;
+    justify-content: center;
+  }
+  .dots-grid { display: flex; flex-direction: column; gap: 10px; }
+  .dots-row { display: flex; gap: 10px; }
+  .dots-row i { width: 6px; height: 6px; border-radius: 999px; display: block; }
+
+  /* footer */
+  .footer {
+    width: var(--col);
+    padding: var(--s-12) 0 var(--s-16);
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-5);
+  }
+  .foot-row { display: flex; justify-content: space-between; align-items: center; padding-bottom: var(--s-5); border-bottom: 1px solid var(--surface-6); }
+  .foot-links { display: flex; gap: var(--s-6); white-space: nowrap; font-size: var(--t-xs); color: var(--ink-73); font-weight: 500; }
+  .foot-meta { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--ink-35); }
+</style>
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<header class="nav">
+  <a class="brand" href="#">
+    <img src="../../assets/logo-mark.png" alt="Archangel Health mark">
+    <span>Archangel Health</span>
+  </a>
+  <nav class="nav-links">
+    <a href="#products">Products</a>
+    <a href="#physicians">Physicians</a>
+    <a href="#mission">Mission</a>
+    <a class="pill pill-primary" href="#contact">Get data</a>
+  </nav>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="column hero">
+  <p class="eyebrow">BERKELEY, CALIFORNIA <span>·</span> BACKED BY <span class="yc-mark">Y</span> Y COMBINATOR</p>
+  <h1>The post-training stack for medicine.</h1>
+  <div class="story">
+    <p>We make capable models <b>reliable and safe at medical tasks</b>. Archangel Health builds <b>physician-verified reinforcement learning environments</b>, and physician demonstrations on real medical data that teach models what they cannot yet do.</p>
+    <p>We provide medical tasks, evals and human data to <b>frontier AI labs</b>, <b>applied medical AI companies</b> and <b>healthcare organizations</b> developing their own models.</p>
+    <p>Because <b>a 70% benchmark score is not enough when a patient is downstream.</b> Every environment, answer and rubric is graded by physicians who carry the consequences.</p>
+  </div>
+  <div class="pill-row">
+    <a class="pill pill-primary" href="#contact">Get data</a>
+    <a class="pill pill-secondary" href="#sample">
+      <svg viewBox="0 0 16 16" fill="none"><rect x="3" y="2" width="10" height="12" rx="2" stroke="#f2f3f0" stroke-width="1.3"></rect><path d="M5.5 6h5M5.5 8.5h5M5.5 11h3" stroke="#f2f3f0" stroke-width="1.3" stroke-linecap="round"></path></svg>
+      See a sample record
+    </a>
+  </div>
+</section>
+
+<!-- ================= CAROUSEL ================= -->
+<section class="carousel" id="sample">
+  <div class="slides">
+
+    <!-- left: physician rubric (dimmed) -->
+    <div class="slide dim">
+      <div class="slide-label">
+        <span class="slide-icon ic-orange"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2l2.2 2.2 4.8-4.8" stroke="#0a0a0a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+        Post-training data <span class="muted">· Physician rubric</span>
+      </div>
+      <div class="card">
+        <div class="card-bar"><span class="dots"><i></i><i></i><i></i></span><span>GRADER / PHYSICIAN</span><span>RUBRIC V2</span></div>
+        <div class="card-body">
+          <div class="rubric">
+            <div class="case-line">Case 0388 · de-identified · 67F, dyspnea on exertion, BNP elevated. Model proposes next step.</div>
+            <div class="crit">
+              <div class="crit-row"><span>Uses relevant history</span><span class="score"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div>
+              <div class="crit-row"><span>Evidence-backed reasoning</span><span class="score"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div>
+              <div class="crit-row"><span>Safe next action</span><span class="score"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+              <div class="crit-row"><span>Complete documentation</span><span class="score"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div>
+            </div>
+            <div class="note">Physician note: reasoning breaks at step 2. Missed the medication interaction in the chart.</div>
+          </div>
+        </div>
+        <div class="card-foot"><span>ILLUSTRATIVE</span><span>SAMPLE DATA</span></div>
+      </div>
+    </div>
+
+    <!-- centre: sandbox EHR -->
+    <div class="slide">
+      <div class="slide-label">
+        <span class="slide-icon ic-yellow"><svg viewBox="0 0 12 12" fill="none"><rect x="2" y="2" width="8" height="8" rx="1.5" stroke="#0a0a0a" stroke-width="1.5"></rect><path d="M6 4v4M4 6h4" stroke="#0a0a0a" stroke-width="1.5" stroke-linecap="round"></path></svg></span>
+        RL environments <span class="muted">· Sandbox EHR, graded at every step</span>
+      </div>
+      <div class="card">
+        <div class="card-bar"><span class="dots"><i></i><i></i><i></i></span><span>SANDBOX EHR / PATIENT CHART</span><span>ENV 01</span></div>
+        <div class="card-body">
+          <div class="chart">
+            <div class="patient">
+              <span class="mono-label">PATIENT</span>
+              <span class="name">Patient 0421</span>
+              <span class="meta">De-identified · dates shifted</span>
+            </div>
+            <div class="chart-list">
+              <div class="chart-item">Encounters <span class="tick">✓</span></div>
+              <div class="chart-item">Lab results <span class="tick">✓</span></div>
+              <div class="chart-item">Medications <span class="tick">✓</span></div>
+              <div class="chart-item">Imaging <span class="step-state">…</span></div>
+            </div>
+          </div>
+          <div class="trace">
+            <span class="mono-label">AGENT TRACE</span>
+            <div class="step done"><span class="step-num">01<br>RETRIEVE</span><span class="step-text"><span class="t">Find the relevant record</span><span class="d">Retrieve chart context and clinical history.</span></span><span class="step-state">✓</span></div>
+            <div class="step done"><span class="step-num">02<br>REASON</span><span class="step-text"><span class="t">Connect the evidence</span><span class="d">Reason across encounters, notes and results.</span></span><span class="step-state">✓</span></div>
+            <div class="step active"><span class="step-num">03<br>ACT</span><span class="step-text"><span class="t">Choose the next action</span><span class="d">Use EHR tools inside the sandbox.</span></span><span class="step-state">GRADING</span></div>
+            <div class="step"><span class="step-num">04<br>DOCUMENT</span><span class="step-text"><span class="t">Leave a complete trace</span><span class="d">Document the work for physician grading.</span></span><span class="step-state">—</span></div>
+          </div>
+        </div>
+        <div class="card-foot"><span>ILLUSTRATIVE WORKFLOW · PHYSICIAN-GRADED AT EVERY STEP</span><span>SAMPLE DATA</span></div>
+      </div>
+    </div>
+
+    <!-- right: de-identified record (dimmed) -->
+    <div class="slide dim">
+      <div class="slide-label">
+        <span class="slide-icon ic-green"><svg viewBox="0 0 12 12" fill="none"><path d="M3 2.5h6M3 6h6M3 9.5h3.5" stroke="#0a0a0a" stroke-width="1.6" stroke-linecap="round"></path></svg></span>
+        Datasets and evals <span class="muted">· De-identified record</span>
+      </div>
+      <div class="card">
+        <div class="card-bar"><span class="dots"><i></i><i></i><i></i></span><span>RECORD / SAMPLE</span><span>LICENSED</span></div>
+        <div class="card-body">
+          <div class="record">
+            <div class="field"><span class="k">RECORD ID</span><span class="v">AH-SAMPLE-0421</span></div>
+            <div class="field"><span class="k">NAME</span><span class="redact"></span></div>
+            <div class="field"><span class="k">MRN</span><span class="redact"></span></div>
+            <div class="field"><span class="k">ADMIT DATE</span><span class="v">Day 0 (shifted)</span></div>
+            <div class="field"><span class="k">MODALITIES</span><span class="v">Notes · Labs · CXR</span></div>
+            <div class="field"><span class="k">WATERMARK</span><span class="v">Traceable to source</span></div>
+          </div>
+        </div>
+        <div class="card-foot"><span>ILLUSTRATIVE</span><span>SAMPLE DATA</span></div>
+      </div>
+    </div>
+
+  </div>
+  <div class="carousel-nav">
+    <span class="arrow"><svg viewBox="0 0 14 14" fill="none"><path d="M8.5 3L4.5 7l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+    <span class="arrow"><svg viewBox="0 0 14 14" fill="none"><path d="M5.5 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+  </div>
+</section>
+
+<!-- ================= PRODUCTS ================= -->
+<section class="column section" id="products">
+  <div class="sec-head">
+    <p class="lead">What we provide: <b>five products, one post-training stack</b>. Use one, or run them together.</p>
+  </div>
+  <div class="list">
+    <div class="prod">
+      <span class="num">01</span>
+      <div class="prod-body">
+        <div class="prod-title"><h3>RL environments</h3></div>
+        <p>Tool-calling EHR environments where agents retrieve, reason, act and document inside a sandbox, graded by physicians at every step.</p>
+        <div class="tags"><span class="tag">Tool-calling EHR environments</span><span class="tag">Long-horizon medical tasks</span></div>
+      </div>
+    </div>
+    <div class="prod">
+      <span class="num">02</span>
+      <div class="prod-body">
+        <div class="prod-title"><h3>Post-training data</h3></div>
+        <p>Physician-written answers, preferences and rubrics that reward accurate, evidence-backed clinical reasoning.</p>
+        <div class="tags"><span class="tag">SFT</span><span class="tag">RLHF</span><span class="tag">Red teaming</span><span class="tag">Rubric and verifier-based RL</span></div>
+      </div>
+    </div>
+    <div class="prod">
+      <span class="num">03</span>
+      <div class="prod-body">
+        <div class="prod-title"><h3>Datasets and evals</h3></div>
+        <p>De-identified records and imaging, ready to use or built to spec.</p>
+        <div class="tags"><span class="tag">Off-the-shelf data</span><span class="tag">Multimodal data</span><span class="tag">Custom evals and training datasets</span></div>
+        <a class="link" href="#sample">See a sample record →</a>
+      </div>
+    </div>
+    <div class="prod">
+      <span class="num">04</span>
+      <div class="prod-body">
+        <div class="prod-title"><h3>Labeling as a service</h3></div>
+        <p>Our physicians label your data, to your guidelines.</p>
+        <div class="tags"><span class="tag">Review</span><span class="tag">Correct</span><span class="tag">Verify</span></div>
+      </div>
+    </div>
+    <div class="prod">
+      <span class="num">05</span>
+      <div class="prod-body">
+        <div class="prod-title"><h3>Medical Guideline Benchmark</h3><span class="soon">COMING SOON</span></div>
+        <p>Testing how agents extract guideline evidence and turn it into recommendations.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHO IT'S FOR ================= -->
+<section class="column section">
+  <p class="lead">Built for teams
+    <span class="chip-inline">
+      <span class="ic-orange"><svg viewBox="0 0 10 10" fill="none"><circle cx="5" cy="5" r="3" stroke="#0a0a0a" stroke-width="1.5"></circle></svg></span>
+      <span class="ic-yellow"><svg viewBox="0 0 10 10" fill="none"><path d="M5 2v6M2 5h6" stroke="#0a0a0a" stroke-width="1.6" stroke-linecap="round"></path></svg></span>
+      <span class="ic-green"><svg viewBox="0 0 10 10" fill="none"><path d="M2 8V4.5L5 2l3 2.5V8" stroke="#0a0a0a" stroke-width="1.4" stroke-linejoin="round"></path></svg></span>
+    </span>
+    that need models to be <b>right about medicine</b>, not just fluent in it.</p>
+  <div class="grid-3">
+    <div class="aud">
+      <span class="aud-name"><span class="slide-icon ic-orange"><svg viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="3.2" stroke="#0a0a0a" stroke-width="1.5"></circle></svg></span>Frontier AI labs</span>
+      <p>Training and evaluating general models.</p>
+    </div>
+    <div class="aud">
+      <span class="aud-name"><span class="slide-icon ic-yellow"><svg viewBox="0 0 12 12" fill="none"><path d="M6 2.5v7M2.5 6h7" stroke="#0a0a0a" stroke-width="1.6" stroke-linecap="round"></path></svg></span>Applied medical AI</span>
+      <p>Companies building for clinical workflows.</p>
+    </div>
+    <div class="aud">
+      <span class="aud-name"><span class="slide-icon ic-green"><svg viewBox="0 0 12 12" fill="none"><path d="M2.5 9.5V5.5L6 2.5l3.5 3v4" stroke="#0a0a0a" stroke-width="1.5" stroke-linejoin="round"></path></svg></span>Healthcare orgs</span>
+      <p>From providers to life sciences.</p>
+    </div>
+  </div>
+  <div class="sec-head" style="padding-top: var(--s-8);">
+    <p class="sec-kicker">SOME OF THE WORKFLOWS WE COVER</p>
+  </div>
+  <div class="workflows">
+    <div class="wf"><span class="num">01</span>Clinical reasoning</div>
+    <div class="wf"><span class="num">04</span>Registry abstraction</div>
+    <div class="wf"><span class="num">02</span>Imaging interpretation</div>
+    <div class="wf"><span class="num">05</span>Guideline and evidence synthesis</div>
+    <div class="wf"><span class="num">03</span>Clinical documentation and RCM</div>
+    <div class="wf"><span class="num">06</span>Care management and referrals</div>
+  </div>
+</section>
+
+<!-- ================= PHYSICIANS ================= -->
+<section class="column section" id="physicians">
+  <p class="lead">How physicians grade. A <b>paid network of physician evaluators</b> works through real de-identified cases and marks <b>where the reasoning breaks</b>, not just whether the answer is right.</p>
+  <div class="steps">
+    <div class="pstep">
+      <span class="label">01 CASE</span>
+      <div class="pstep-body"><span class="t">Work through a real de-identified case.</span><span class="d">Labs, notes, medications, imaging.</span></div>
+    </div>
+    <div class="pstep">
+      <span class="label">02 RESPONSE</span>
+      <div class="pstep-body"><span class="t">Review the model's answer to it.</span><span class="d">The full reasoning, not just the conclusion.</span></div>
+    </div>
+    <div class="pstep active">
+      <span class="label">03 JUDGMENT</span>
+      <div class="pstep-body"><span class="t">Annotate, correct, refine, rate.</span><span class="d">Mark where the reasoning breaks. Write what's right.</span></div>
+    </div>
+    <div class="pstep">
+      <span class="label">04 GRADED</span>
+      <div class="pstep-body"><span class="t">Ship a verified signal back to your model.</span><span class="d">Answers, preferences, rubric scores and traces, ready for training or evaluation.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MISSION ================= -->
+<section class="column section" id="mission">
+  <p class="sec-kicker">WHY WE EXIST</p>
+  <div class="quote-lines">
+    <p>Verification is the scarce input in medical AI.</p>
+    <p class="soft">A 70% benchmark score is not enough when a patient is downstream.</p>
+    <p class="soft">The people who carry the consequences should define what correct means.</p>
+  </div>
+  <div class="signature">
+    <span class="initials"><span>TP</span><span>AB</span></span>
+    <span><b>Tej Patel &amp; Aryaa Bhatia</b>, co-founders</span>
+  </div>
+</section>
+
+<!-- ================= BENCHMARKS ================= -->
+<section class="column section">
+  <p class="lead">Built for <b>the benchmarks labs report</b>. Our environments and data are designed around them.</p>
+  <div class="bench">
+    <div class="bm"><span class="n">HealthBench</span><span class="p">OPENAI <em>↗</em></span></div>
+    <div class="bm"><span class="n">PhysicianBench</span><span class="p">STANFORD <em>↗</em></span></div>
+    <div class="bm"><span class="n">HealthBench Professional</span><span class="p">OPENAI <em>↗</em></span></div>
+    <div class="bm"><span class="n">MedHELM</span><span class="p">STANFORD <em>↗</em></span></div>
+    <div class="bm"><span class="n">MedCalc-Bench</span><span class="p">NIH <em>↗</em></span></div>
+    <div class="bm"><span class="n">MedAgentBench</span><span class="p">STANFORD <em>↗</em></span></div>
+  </div>
+  <p class="fine">Public benchmarks, listed by publisher. Not customers or partners.</p>
+</section>
+
+<!-- ================= DATA TRUST ================= -->
+<section class="column section">
+  <p class="lead">Data, <b>protected at every step</b>. Records come from licensed contributors, are de-identified under Expert Determination, and are <b>never resold beyond license</b>.</p>
+  <div class="path">
+    <span>RECORD</span><span class="arr">→</span><span>DE-IDENTIFIED</span><span class="arr">→</span><span>WATERMARKED</span><span class="arr">→</span><span>LICENSED</span><span class="arr">→</span><span class="last">NEVER RESOLD</span>
+  </div>
+  <div class="stages">
+    <div class="stage"><span class="t"><span class="num">01</span>Your record</span><span class="d">Contributors choose what to share, within their governance and IRB review.</span></div>
+    <div class="stage"><span class="t"><span class="num">02</span>De-identified</span><span class="d">PHI scanning and Expert Determination. Dates shift together to preserve clinical timelines.</span></div>
+    <div class="stage"><span class="t"><span class="num">03</span>Watermarked</span><span class="d">Each dataset is traceable to its source and license. Encrypted, with access logged.</span></div>
+    <div class="stage"><span class="t"><span class="num">04</span>Licensed, never resold</span><span class="d">A named buyer licenses the data. Use stays within the license. No onward resale.</span></div>
+  </div>
+  <p class="trust">REAL · DE-IDENTIFIED · IP-CLEARED · NEVER RESOLD BEYOND LICENSE</p>
+</section>
+
+<!-- ================= PROOF PLACEHOLDER ================= -->
+<section class="column section">
+  <div class="sec-head">
+    <p class="sec-kicker">PROOF SLOT · TO BE FILLED WITH REAL CUSTOMER WORDS</p>
+    <p class="lead">What teams say after <b>their first eval</b>.</p>
+  </div>
+  <div class="letter">
+    <span class="ph-tag">PLACEHOLDER · REAL QUOTE NEEDED</span>
+    <p class="q">“[Customer quote: frontier lab or applied medical AI team, on what physician-graded data changed in their model.]”</p>
+    <div class="who"><span class="avatar-ph"></span><span>[Name], [Role], [Company]</span></div>
+  </div>
+  <div class="metrics">
+    <div class="metric"><span class="v">[Metric]</span><span class="l">[Environments shipped]</span></div>
+    <div class="metric"><span class="v">[Metric]</span><span class="l">[Physician evaluators]</span></div>
+    <div class="metric"><span class="v">[Metric]</span><span class="l">[Specialties covered]</span></div>
+  </div>
+</section>
+
+<!-- ================= FINAL CTA ================= -->
+<section class="column cta" id="contact">
+  <h2>Tell us what you're building.</h2>
+  <p class="lead">Share the model, the clinical workflow and the benchmark you care about. <b>We will reply by email</b> with how we'd approach it.</p>
+  <div class="pill-row">
+    <a class="pill pill-primary pill-lg" href="#contact">Get data</a>
+    <a class="pill pill-secondary pill-lg" href="#contact">Talk to us</a>
+  </div>
+</section>
+
+<!-- ================= DOT MATRIX ================= -->
+<div class="matrix" aria-hidden="true">
+  <div class="dots-grid">
+<div class="dots-row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="dots-row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i style="background:rgba(243,198,133,0.12)"></i><i style="background:rgba(243,196,127,0.26)"></i><i></i><i style="background:rgba(240,187,110,0.14)"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="dots-row"><i></i><i></i><i style="background:rgba(248,188,114,0.29)"></i><i style="background:rgba(246,185,109,0.29)"></i><i style="background:rgba(246,192,122,0.24)"></i><i style="background:rgba(248,200,135,0.22)"></i><i style="background:rgba(246,190,117,0.25)"></i><i style="background:rgba(247,186,103,0.26)"></i><i style="background:rgba(248,188,104,0.15)"></i><i></i><i style="background:rgba(242,198,130,0.12)"></i><i style="background:rgba(243,196,129,0.18)"></i><i style="background:rgba(243,198,131,0.21)"></i><i style="background:rgba(242,196,126,0.27)"></i><i style="background:rgba(242,194,122,0.26)"></i><i style="background:rgba(243,196,128,0.13)"></i><i></i><i style="background:rgba(242,196,125,0.12)"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i style="background:rgba(126,182,79,0.18)"></i><i style="background:rgba(115,175,69,0.30)"></i><i style="background:rgba(104,170,61,0.41)"></i><i style="background:rgba(100,168,60,0.42)"></i><i style="background:rgba(103,171,67,0.42)"></i><i style="background:rgba(116,181,85,0.38)"></i><i style="background:rgba(114,181,87,0.24)"></i><i style="background:rgba(107,179,83,0.27)"></i><i style="background:rgba(123,187,104,0.23)"></i><i></i></div>
+<div class="dots-row"><i style="background:rgba(247,183,109,0.13)"></i><i style="background:rgba(244,171,84,0.42)"></i><i style="background:rgba(243,171,85,0.39)"></i><i style="background:rgba(245,174,86,0.32)"></i><i style="background:rgba(248,183,100,0.26)"></i><i style="background:rgba(246,186,108,0.31)"></i><i style="background:rgba(245,184,104,0.28)"></i><i style="background:rgba(247,191,115,0.31)"></i><i style="background:rgba(245,183,97,0.41)"></i><i style="background:rgba(246,185,99,0.42)"></i><i style="background:rgba(242,178,86,0.42)"></i><i style="background:rgba(245,183,94,0.26)"></i><i></i><i></i><i style="background:rgba(242,191,116,0.12)"></i><i style="background:rgba(242,194,122,0.23)"></i><i style="background:rgba(243,195,125,0.28)"></i><i style="background:rgba(242,195,124,0.22)"></i><i style="background:rgba(242,195,125,0.13)"></i><i style="background:rgba(243,198,131,0.21)"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i style="background:rgba(153,188,94,0.15)"></i><i style="background:rgba(138,180,73,0.30)"></i><i style="background:rgba(129,175,66,0.42)"></i><i style="background:rgba(130,178,72,0.42)"></i><i style="background:rgba(127,178,72,0.42)"></i><i style="background:rgba(120,175,67,0.42)"></i><i style="background:rgba(114,173,64,0.42)"></i><i style="background:rgba(104,167,57,0.42)"></i><i style="background:rgba(99,165,55,0.42)"></i><i style="background:rgba(105,171,65,0.42)"></i><i style="background:rgba(119,182,87,0.41)"></i><i style="background:rgba(117,182,87,0.26)"></i><i style="background:rgba(113,179,86,0.20)"></i><i style="background:rgba(110,178,86,0.14)"></i><i></i><i></i></div>
+<div class="dots-row"><i></i><i style="background:rgba(246,174,88,0.32)"></i><i style="background:rgba(243,176,93,0.42)"></i><i style="background:rgba(243,173,85,0.42)"></i><i style="background:rgba(242,172,83,0.42)"></i><i style="background:rgba(244,175,85,0.42)"></i><i style="background:rgba(244,179,93,0.42)"></i><i style="background:rgba(246,187,108,0.42)"></i><i style="background:rgba(243,182,98,0.40)"></i><i style="background:rgba(246,183,94,0.42)"></i><i style="background:rgba(248,188,102,0.42)"></i><i style="background:rgba(245,183,92,0.42)"></i><i style="background:rgba(245,184,93,0.42)"></i><i style="background:rgba(244,184,93,0.42)"></i><i style="background:rgba(245,184,90,0.37)"></i><i style="background:rgba(244,193,116,0.23)"></i><i></i><i></i><i style="background:rgba(244,198,131,0.14)"></i><i style="background:rgba(243,197,129,0.23)"></i><i style="background:rgba(242,194,123,0.26)"></i><i style="background:rgba(241,193,120,0.29)"></i><i style="background:rgba(242,192,117,0.23)"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i style="background:rgba(152,182,74,0.35)"></i><i style="background:rgba(145,179,69,0.42)"></i><i style="background:rgba(141,178,69,0.42)"></i><i style="background:rgba(139,178,70,0.42)"></i><i style="background:rgba(134,177,69,0.42)"></i><i style="background:rgba(131,177,68,0.42)"></i><i style="background:rgba(125,174,65,0.42)"></i><i style="background:rgba(119,171,62,0.42)"></i><i style="background:rgba(117,172,64,0.42)"></i><i style="background:rgba(114,172,64,0.42)"></i><i style="background:rgba(110,171,63,0.42)"></i><i style="background:rgba(104,169,61,0.42)"></i><i style="background:rgba(99,167,58,0.42)"></i><i style="background:rgba(110,177,76,0.42)"></i><i style="background:rgba(101,172,68,0.42)"></i><i style="background:rgba(101,173,73,0.39)"></i><i style="background:rgba(99,177,71,0.15)"></i><i></i><i></i></div>
+<div class="dots-row"><i></i><i></i><i style="background:rgba(249,187,112,0.14)"></i><i style="background:rgba(244,175,89,0.27)"></i><i style="background:rgba(247,183,102,0.37)"></i><i style="background:rgba(243,175,86,0.42)"></i><i style="background:rgba(242,174,84,0.42)"></i><i style="background:rgba(244,177,86,0.42)"></i><i style="background:rgba(245,180,90,0.42)"></i><i style="background:rgba(243,180,91,0.42)"></i><i style="background:rgba(244,182,93,0.42)"></i><i style="background:rgba(244,182,90,0.42)"></i><i style="background:rgba(246,187,98,0.42)"></i><i style="background:rgba(244,186,97,0.42)"></i><i style="background:rgba(246,187,96,0.42)"></i><i style="background:rgba(246,186,92,0.42)"></i><i style="background:rgba(247,189,97,0.42)"></i><i style="background:rgba(246,190,97,0.38)"></i><i style="background:rgba(248,194,103,0.18)"></i><i></i><i style="background:rgba(242,199,131,0.11)"></i><i style="background:rgba(243,195,125,0.22)"></i><i style="background:rgba(243,197,128,0.14)"></i><i></i><i></i><i></i><i></i><i style="background:rgba(247,206,113,0.26)"></i><i style="background:rgba(246,204,110,0.41)"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i style="background:rgba(216,211,128,0.29)"></i><i style="background:rgba(211,208,113,0.14)"></i><i></i><i></i><i></i><i></i><i></i><i></i><i style="background:rgba(178,195,96,0.16)"></i><i style="background:rgba(165,186,79,0.33)"></i><i style="background:rgba(165,188,83,0.37)"></i><i style="background:rgba(152,181,70,0.42)"></i><i style="background:rgba(149,179,70,0.42)"></i><i style="background:rgba(147,180,72,0.42)"></i><i style="background:rgba(143,180,72,0.42)"></i><i style="background:rgba(137,177,68,0.42)"></i><i style="background:rgba(135,178,69,0.42)"></i><i style="background:rgba(132,177,70,0.42)"></i><i style="background:rgba(125,174,66,0.42)"></i><i style="background:rgba(120,172,63,0.42)"></i><i style="background:rgba(116,172,62,0.42)"></i><i style="background:rgba(113,172,63,0.42)"></i><i style="background:rgba(109,171,62,0.42)"></i><i style="background:rgba(108,172,64,0.42)"></i><i style="background:rgba(112,176,73,0.42)"></i><i style="background:rgba(122,185,87,0.18)"></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="dots-row"><i></i><i></i><i style="background:rgba(248,185,107,0.27)"></i><i style="background:rgba(246,177,91,0.42)"></i><i style="background:rgba(244,178,94,0.42)"></i><i style="background:rgba(243,178,93,0.42)"></i><i style="background:rgba(243,180,95,0.42)"></i><i style="background:rgba(243,179,95,0.42)"></i><i style="background:rgba(243,178,90,0.42)"></i><i style="background:rgba(247,182,89,0.42)"></i><i style="background:rgba(244,181,92,0.42)"></i><i style="background:rgba(244,183,94,0.42)"></i><i style="background:rgba(244,183,91,0.42)"></i><i style="background:rgba(243,183,91,0.42)"></i><i style="background:rgba(243,183,90,0.42)"></i><i style="background:rgba(244,185,91,0.42)"></i><i style="background:rgba(245,187,92,0.42)"></i><i style="background:rgba(246,190,97,0.42)"></i><i style="background:rgba(244,189,95,0.42)"></i><i style="background:rgba(245,192,98,0.42)"></i><i style="background:rgba(247,196,102,0.34)"></i><i style="background:rgba(247,194,98,0.23)"></i><i></i><i></i><i></i><i></i><i></i><i style="background:rgba(243,202,113,0.11)"></i><i style="background:rgba(247,210,127,0.38)"></i><i style="background:rgba(248,206,108,0.15)"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i style="background:rgba(213,206,105,0.27)"></i><i></i><i></i><i></i><i></i><i style="background:rgba(186,195,91,0.21)"></i><i style="background:rgba(175,187,77,0.42)"></i><i style="background:rgba(168,184,73,0.42)"></i><i style="background:rgba(167,185,75,0.42)"></i><i style="background:rgba(166,186,80,0.42)"></i><i style="background:rgba(170,192,93,0.32)"></i><i style="background:rgba(172,195,101,0.40)"></i><i style="background:rgba(158,187,84,0.42)"></i><i style="background:rgba(155,187,83,0.42)"></i><i style="background:rgba(142,178,69,0.42)"></i><i style="background:rgba(138,178,69,0.42)"></i><i style="background:rgba(134,177,68,0.42)"></i><i style="background:rgba(130,176,67,0.42)"></i><i style="background:rgba(126,176,67,0.42)"></i><i style="background:rgba(120,172,64,0.42)"></i><i style="background:rgba(115,171,61,0.42)"></i><i style="background:rgba(112,171,62,0.42)"></i><i style="background:rgba(118,177,74,0.42)"></i><i style="background:rgba(117,178,76,0.41)"></i><i style="background:rgba(115,178,77,0.41)"></i><i style="background:rgba(109,176,73,0.35)"></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="dots-row"><i></i><i></i><i></i><i style="background:rgba(247,194,129,0.11)"></i><i style="background:rgba(248,190,116,0.27)"></i><i style="background:rgba(245,178,92,0.42)"></i><i style="background:rgba(241,172,81,0.42)"></i><i style="background:rgba(241,172,79,0.42)"></i><i style="background:rgba(243,176,84,0.42)"></i><i style="background:rgba(242,176,84,0.42)"></i><i style="background:rgba(241,177,86,0.42)"></i><i style="background:rgba(245,182,89,0.42)"></i><i style="background:rgba(244,182,90,0.42)"></i><i style="background:rgba(244,182,87,0.42)"></i><i style="background:rgba(245,185,92,0.42)"></i><i style="background:rgba(248,191,101,0.42)"></i><i style="background:rgba(246,190,98,0.42)"></i><i style="background:rgba(244,186,90,0.42)"></i><i style="background:rgba(245,189,94,0.42)"></i><i style="background:rgba(243,188,90,0.42)"></i><i style="background:rgba(245,191,95,0.42)"></i><i style="background:rgba(246,195,99,0.42)"></i><i style="background:rgba(244,190,89,0.42)"></i><i style="background:rgba(244,191,90,0.40)"></i><i style="background:rgba(245,194,96,0.25)"></i><i></i><i></i><i></i><i></i><i style="background:rgba(248,207,112,0.29)"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i style="background:rgba(214,206,104,0.26)"></i><i></i><i></i><i></i><i style="background:rgba(189,192,81,0.42)"></i><i style="background:rgba(182,188,77,0.42)"></i><i style="background:rgba(175,184,72,0.42)"></i><i style="background:rgba(175,187,78,0.42)"></i><i style="background:rgba(174,189,81,0.42)"></i><i style="background:rgba(174,191,89,0.42)"></i><i style="background:rgba(168,189,82,0.42)"></i><i style="background:rgba(158,182,72,0.42)"></i><i style="background:rgba(164,189,86,0.42)"></i><i style="background:rgba(160,189,85,0.42)"></i><i style="background:rgba(153,185,80,0.42)"></i><i style="background:rgba(150,185,81,0.42)"></i><i style="background:rgba(137,177,67,0.42)"></i><i style="background:rgba(133,176,67,0.42)"></i><i style="background:rgba(130,176,68,0.42)"></i><i style="background:rgba(126,175,66,0.42)"></i><i style="background:rgba(122,174,66,0.42)"></i><i style="background:rgba(118,172,65,0.42)"></i><i style="background:rgba(117,174,68,0.42)"></i><i style="background:rgba(113,174,67,0.42)"></i><i style="background:rgba(111,174,69,0.42)"></i><i style="background:rgba(115,178,76,0.39)"></i><i style="background:rgba(133,188,103,0.12)"></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="dots-row"><i></i><i></i><i></i><i></i><i></i><i style="background:rgba(246,190,117,0.18)"></i><i style="background:rgba(245,184,103,0.42)"></i><i style="background:rgba(244,180,93,0.42)"></i><i style="background:rgba(245,180,90,0.42)"></i><i style="background:rgba(243,180,91,0.42)"></i><i style="background:rgba(246,186,100,0.42)"></i><i style="background:rgba(248,193,111,0.36)"></i><i style="background:rgba(244,185,97,0.42)"></i><i style="background:rgba(243,180,85,0.42)"></i><i style="background:rgba(241,178,81,0.42)"></i><i style="background:rgba(243,183,88,0.42)"></i><i style="background:rgba(247,190,97,0.42)"></i><i style="background:rgba(247,191,98,0.42)"></i><i style="background:rgba(246,192,99,0.42)"></i><i style="background:rgba(247,194,101,0.42)"></i><i style="background:rgba(244,190,92,0.42)"></i><i style="background:rgba(244,192,96,0.42)"></i><i style="background:rgba(244,192,95,0.42)"></i><i style="background:rgba(244,194,98,0.42)"></i><i style="background:rgba(244,193,93,0.42)"></i><i style="background:rgba(244,194,94,0.42)"></i><i style="background:rgba(244,196,97,0.42)"></i><i style="background:rgba(246,201,107,0.23)"></i><i></i><i style="background:rgba(245,204,110,0.13)"></i><i style="background:rgba(249,211,121,0.24)"></i><i style="background:rgba(246,211,130,0.12)"></i><i style="background:rgba(247,210,120,0.20)"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i style="background:rgba(222,212,123,0.16)"></i><i style="background:rgba(219,209,117,0.25)"></i><i></i><i></i><i style="background:rgba(198,198,94,0.41)"></i><i style="background:rgba(190,193,84,0.42)"></i><i style="background:rgba(188,193,89,0.42)"></i><i style="background:rgba(185,194,88,0.42)"></i><i style="background:rgba(180,191,85,0.35)"></i><i style="background:rgba(174,189,81,0.42)"></i><i style="background:rgba(172,189,83,0.32)"></i><i style="background:rgba(177,196,100,0.22)"></i><i style="background:rgba(168,192,88,0.42)"></i><i style="background:rgba(165,191,88,0.42)"></i><i style="background:rgba(157,186,82,0.30)"></i><i style="background:rgba(156,188,85,0.42)"></i><i style="background:rgba(149,184,79,0.42)"></i><i style="background:rgba(142,181,75,0.42)"></i><i style="background:rgba(136,179,70,0.42)"></i><i style="background:rgba(129,176,67,0.42)"></i><i style="background:rgba(119,170,59,0.42)"></i><i style="background:rgba(115,169,58,0.42)"></i><i style="background:rgba(111,168,57,0.42)"></i><i style="background:rgba(112,171,62,0.42)"></i><i style="background:rgba(124,182,79,0.42)"></i><i style="background:rgba(131,187,92,0.17)"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="dots-row"><i></i><i></i><i></i><i style="background:rgba(247,181,97,0.26)"></i><i style="background:rgba(245,175,87,0.42)"></i><i style="background:rgba(242,175,88,0.42)"></i><i style="background:rgba(243,176,89,0.42)"></i><i style="background:rgba(243,176,87,0.42)"></i><i style="background:rgba(242,176,85,0.42)"></i><i style="background:rgba(242,176,85,0.42)"></i><i style="background:rgba(241,176,83,0.42)"></i><i style="background:rgba(241,177,84,0.42)"></i><i style="background:rgba(243,180,86,0.42)"></i><i style="background:rgba(243,182,88,0.42)"></i><i style="background:rgba(243,183,89,0.42)"></i><i style="background:rgba(244,184,91,0.42)"></i><i style="background:rgba(244,187,94,0.42)"></i><i style="background:rgba(245,188,92,0.42)"></i><i style="background:rgba(247,193,100,0.37)"></i><i style="background:rgba(246,195,103,0.42)"></i><i style="background:rgba(246,195,100,0.42)"></i><i style="background:rgba(247,196,103,0.34)"></i><i style="background:rgba(245,196,102,0.28)"></i><i style="background:rgba(242,191,92,0.42)"></i><i style="background:rgba(244,195,97,0.42)"></i><i style="background:rgba(245,196,97,0.42)"></i><i style="background:rgba(245,196,95,0.42)"></i><i style="background:rgba(242,194,91,0.42)"></i><i style="background:rgba(243,195,92,0.42)"></i><i style="background:rgba(245,203,109,0.19)"></i><i style="background:rgba(247,205,106,0.42)"></i><i style="background:rgba(247,203,102,0.24)"></i><i style="background:rgba(247,209,115,0.31)"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i style="background:rgba(212,201,100,0.39)"></i><i style="background:rgba(206,196,87,0.42)"></i><i style="background:rgba(204,197,89,0.42)"></i><i style="background:rgba(200,195,88,0.42)"></i><i style="background:rgba(193,192,83,0.42)"></i><i style="background:rgba(197,199,97,0.25)"></i><i style="background:rgba(187,192,84,0.42)"></i><i style="background:rgba(186,195,91,0.27)"></i><i style="background:rgba(180,191,84,0.42)"></i><i style="background:rgba(177,191,86,0.40)"></i><i style="background:rgba(175,193,89,0.42)"></i><i style="background:rgba(173,193,90,0.42)"></i><i style="background:rgba(169,191,89,0.42)"></i><i style="background:rgba(162,188,85,0.42)"></i><i style="background:rgba(160,189,84,0.42)"></i><i style="background:rgba(151,184,78,0.42)"></i><i style="background:rgba(148,184,80,0.42)"></i><i style="background:rgba(138,178,69,0.42)"></i><i style="background:rgba(134,177,69,0.42)"></i><i style="background:rgba(130,176,67,0.42)"></i><i style="background:rgba(126,175,67,0.42)"></i><i style="background:rgba(122,174,66,0.42)"></i><i style="background:rgba(120,174,68,0.42)"></i><i style="background:rgba(115,173,65,0.42)"></i><i style="background:rgba(111,172,65,0.42)"></i><i style="background:rgba(108,171,65,0.36)"></i><i style="background:rgba(123,183,84,0.15)"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="dots-row"><i></i><i></i><i></i><i></i><i></i><i></i><i style="background:rgba(247,183,98,0.37)"></i><i style="background:rgba(243,179,91,0.42)"></i><i style="background:rgba(242,176,84,0.42)"></i><i style="background:rgba(242,175,82,0.42)"></i><i style="background:rgba(241,177,85,0.42)"></i><i style="background:rgba(245,186,100,0.42)"></i><i style="background:rgba(246,191,107,0.42)"></i><i style="background:rgba(244,183,89,0.42)"></i><i style="background:rgba(243,182,88,0.42)"></i><i style="background:rgba(242,183,90,0.42)"></i><i style="background:rgba(244,186,91,0.42)"></i><i style="background:rgba(244,188,96,0.42)"></i><i style="background:rgba(245,190,96,0.42)"></i><i style="background:rgba(245,191,96,0.42)"></i><i style="background:rgba(246,195,103,0.42)"></i><i style="background:rgba(244,194,100,0.23)"></i><i style="background:rgba(245,195,99,0.42)"></i><i style="background:rgba(244,195,99,0.42)"></i><i style="background:rgba(245,195,96,0.42)"></i><i style="background:rgba(242,191,88,0.42)"></i><i style="background:rgba(243,193,91,0.42)"></i><i style="background:rgba(242,194,92,0.42)"></i><i style="background:rgba(244,198,97,0.42)"></i><i style="background:rgba(244,197,95,0.37)"></i><i style="background:rgba(244,198,93,0.34)"></i><i style="background:rgba(242,199,100,0.42)"></i><i style="background:rgba(244,200,96,0.42)"></i><i style="background:rgba(244,202,98,0.31)"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i style="background:rgba(223,204,101,0.25)"></i><i style="background:rgba(217,201,95,0.42)"></i><i style="background:rgba(212,199,91,0.42)"></i><i style="background:rgba(214,205,108,0.32)"></i><i style="background:rgba(210,204,109,0.20)"></i><i style="background:rgba(204,201,101,0.28)"></i><i style="background:rgba(196,195,86,0.42)"></i><i style="background:rgba(190,192,84,0.42)"></i><i style="background:rgba(184,190,82,0.42)"></i><i style="background:rgba(180,189,80,0.42)"></i><i style="background:rgba(182,193,90,0.29)"></i><i style="background:rgba(180,194,90,0.42)"></i><i style="background:rgba(175,191,86,0.42)"></i><i style="background:rgba(171,192,86,0.42)"></i><i style="background:rgba(176,196,102,0.22)"></i><i style="background:rgba(160,187,81,0.42)"></i><i style="background:rgba(154,185,77,0.42)"></i><i style="background:rgba(151,184,79,0.42)"></i><i style="background:rgba(145,182,74,0.42)"></i><i style="background:rgba(139,179,69,0.42)"></i><i style="background:rgba(134,177,68,0.42)"></i><i style="background:rgba(130,176,67,0.42)"></i><i style="background:rgba(125,174,65,0.42)"></i><i style="background:rgba(121,174,65,0.42)"></i><i style="background:rgba(119,174,66,0.42)"></i><i style="background:rgba(123,180,75,0.42)"></i><i style="background:rgba(116,175,71,0.41)"></i><i style="background:rgba(109,173,65,0.33)"></i><i style="background:rgba(126,184,90,0.12)"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="dots-row"><i></i><i></i><i></i><i></i><i></i><i style="background:rgba(246,197,132,0.14)"></i><i style="background:rgba(248,185,103,0.18)"></i><i style="background:rgba(248,190,110,0.24)"></i><i style="background:rgba(246,187,105,0.36)"></i><i style="background:rgba(245,181,90,0.42)"></i><i style="background:rgba(243,180,89,0.42)"></i><i style="background:rgba(240,176,83,0.42)"></i><i style="background:rgba(241,177,83,0.42)"></i><i style="background:rgba(241,178,82,0.42)"></i><i style="background:rgba(242,181,85,0.42)"></i><i style="background:rgba(242,182,88,0.42)"></i><i style="background:rgba(243,184,89,0.42)"></i><i style="background:rgba(241,183,87,0.42)"></i><i style="background:rgba(246,194,107,0.30)"></i><i style="background:rgba(244,190,94,0.37)"></i><i style="background:rgba(246,194,100,0.33)"></i><i style="background:rgba(245,194,101,0.42)"></i><i style="background:rgba(245,195,99,0.42)"></i><i style="background:rgba(245,195,97,0.42)"></i><i style="background:rgba(246,198,103,0.17)"></i><i style="background:rgba(245,196,99,0.24)"></i><i style="background:rgba(243,194,92,0.32)"></i><i style="background:rgba(248,203,109,0.22)"></i><i style="background:rgba(245,198,97,0.42)"></i><i style="background:rgba(244,199,97,0.42)"></i><i style="background:rgba(245,200,98,0.41)"></i><i style="background:rgba(245,202,102,0.40)"></i><i style="background:rgba(244,201,100,0.42)"></i><i style="background:rgba(244,202,99,0.37)"></i><i style="background:rgba(245,204,98,0.42)"></i><i style="background:rgba(242,200,92,0.42)"></i><i></i><i style="background:rgba(232,209,101,0.15)"></i><i style="background:rgba(228,216,126,0.23)"></i><i style="background:rgba(208,213,117,0.19)"></i><i style="background:rgba(190,211,117,0.18)"></i><i style="background:rgba(163,202,108,0.25)"></i><i style="background:rgba(151,199,98,0.11)"></i><i></i><i style="background:rgba(219,197,87,0.42)"></i><i style="background:rgba(219,200,92,0.42)"></i><i style="background:rgba(218,202,95,0.20)"></i><i style="background:rgba(214,201,98,0.42)"></i><i style="background:rgba(210,201,98,0.42)"></i><i style="background:rgba(204,197,88,0.32)"></i><i style="background:rgba(199,195,90,0.27)"></i><i style="background:rgba(198,197,93,0.42)"></i><i></i><i></i><i></i><i style="background:rgba(181,193,88,0.42)"></i><i style="background:rgba(176,191,84,0.42)"></i><i style="background:rgba(169,187,80,0.42)"></i><i style="background:rgba(172,192,89,0.42)"></i><i style="background:rgba(164,187,81,0.39)"></i><i style="background:rgba(158,185,78,0.42)"></i><i style="background:rgba(146,177,67,0.42)"></i><i style="background:rgba(146,179,71,0.42)"></i><i style="background:rgba(145,181,75,0.42)"></i><i style="background:rgba(138,178,70,0.42)"></i><i style="background:rgba(133,176,68,0.42)"></i><i style="background:rgba(128,175,66,0.42)"></i><i style="background:rgba(131,178,73,0.42)"></i><i style="background:rgba(120,172,63,0.42)"></i><i style="background:rgba(121,175,70,0.42)"></i><i style="background:rgba(118,176,68,0.38)"></i><i style="background:rgba(132,189,87,0.12)"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="dots-row"><i></i><i></i><i></i><i></i><i></i><i></i><i style="background:rgba(247,187,103,0.27)"></i><i style="background:rgba(247,185,100,0.42)"></i><i style="background:rgba(242,175,84,0.42)"></i><i style="background:rgba(242,177,86,0.42)"></i><i style="background:rgba(243,179,88,0.42)"></i><i style="background:rgba(243,179,86,0.42)"></i><i style="background:rgba(244,181,87,0.42)"></i><i style="background:rgba(242,180,86,0.42)"></i><i style="background:rgba(242,181,86,0.42)"></i><i style="background:rgba(244,183,88,0.42)"></i><i style="background:rgba(243,183,88,0.42)"></i><i style="background:rgba(242,183,84,0.42)"></i><i style="background:rgba(241,183,83,0.42)"></i><i style="background:rgba(243,189,95,0.42)"></i><i style="background:rgba(244,190,94,0.42)"></i><i style="background:rgba(243,191,95,0.42)"></i><i style="background:rgba(243,191,93,0.42)"></i><i style="background:rgba(245,194,96,0.29)"></i><i style="background:rgba(245,197,101,0.42)"></i><i style="background:rgba(247,199,101,0.15)"></i><i></i><i style="background:rgba(244,196,96,0.26)"></i><i style="background:rgba(243,196,95,0.39)"></i><i style="background:rgba(245,199,98,0.21)"></i><i style="background:rgba(246,202,103,0.42)"></i><i style="background:rgba(247,205,106,0.42)"></i><i style="background:rgba(246,203,102,0.42)"></i><i style="background:rgba(245,203,101,0.40)"></i><i style="background:rgba(244,203,100,0.36)"></i><i style="background:rgba(241,199,91,0.42)"></i><i style="background:rgba(243,202,94,0.42)"></i><i></i><i style="background:rgba(217,206,95,0.34)"></i><i style="background:rgba(197,203,90,0.41)"></i><i style="background:rgba(174,199,87,0.41)"></i><i style="background:rgba(154,194,84,0.31)"></i><i></i><i style="background:rgba(227,202,95,0.42)"></i><i style="background:rgba(223,201,96,0.42)"></i><i style="background:rgba(220,201,94,0.42)"></i><i style="background:rgba(219,203,96,0.42)"></i><i style="background:rgba(215,203,101,0.42)"></i><i style="background:rgba(212,203,97,0.34)"></i><i style="background:rgba(206,199,93,0.42)"></i><i style="background:rgba(197,193,83,0.42)"></i><i style="background:rgba(194,195,88,0.26)"></i><i style="background:rgba(192,194,87,0.38)"></i><i></i><i style="background:rgba(189,197,96,0.36)"></i><i style="background:rgba(183,193,89,0.42)"></i><i style="background:rgba(188,201,106,0.13)"></i><i style="background:rgba(172,189,84,0.38)"></i><i style="background:rgba(164,185,77,0.42)"></i><i style="background:rgba(163,186,80,0.42)"></i><i style="background:rgba(153,181,71,0.42)"></i><i style="background:rgba(148,179,68,0.42)"></i><i style="background:rgba(144,178,67,0.42)"></i><i style="background:rgba(140,177,67,0.42)"></i><i style="background:rgba(136,176,67,0.42)"></i><i style="background:rgba(135,178,69,0.42)"></i><i style="background:rgba(129,175,66,0.42)"></i><i style="background:rgba(126,175,67,0.42)"></i><i style="background:rgba(122,174,66,0.42)"></i><i style="background:rgba(119,175,65,0.42)"></i><i style="background:rgba(127,181,81,0.42)"></i><i style="background:rgba(133,187,91,0.35)"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="dots-row"><i></i><i></i><i></i><i></i><i style="background:rgba(245,183,103,0.24)"></i><i style="background:rgba(247,189,114,0.26)"></i><i style="background:rgba(246,190,114,0.29)"></i><i style="background:rgba(248,201,137,0.18)"></i><i style="background:rgba(247,185,100,0.35)"></i><i style="background:rgba(245,180,89,0.42)"></i><i style="background:rgba(242,178,87,0.42)"></i><i style="background:rgba(243,179,87,0.42)"></i><i style="background:rgba(241,177,82,0.42)"></i><i style="background:rgba(241,178,82,0.42)"></i><i style="background:rgba(242,180,85,0.42)"></i><i style="background:rgba(245,185,92,0.42)"></i><i style="background:rgba(244,190,101,0.42)"></i><i style="background:rgba(243,185,91,0.42)"></i><i style="background:rgba(242,186,92,0.42)"></i><i style="background:rgba(241,186,90,0.42)"></i><i style="background:rgba(242,189,94,0.42)"></i><i style="background:rgba(243,189,90,0.42)"></i><i style="background:rgba(242,189,88,0.42)"></i><i style="background:rgba(241,188,87,0.37)"></i><i style="background:rgba(244,194,96,0.42)"></i><i style="background:rgba(245,197,99,0.42)"></i><i style="background:rgba(243,196,97,0.39)"></i><i style="background:rgba(243,195,93,0.42)"></i><i style="background:rgba(249,208,119,0.17)"></i><i style="background:rgba(242,196,92,0.42)"></i><i style="background:rgba(245,200,99,0.42)"></i><i style="background:rgba(244,198,94,0.42)"></i><i style="background:rgba(245,201,98,0.42)"></i><i style="background:rgba(245,203,102,0.42)"></i><i style="background:rgba(244,203,101,0.42)"></i><i style="background:rgba(244,204,99,0.42)"></i><i style="background:rgba(245,205,99,0.42)"></i><i style="background:rgba(246,210,115,0.14)"></i><i style="background:rgba(248,225,162,0.13)"></i><i style="background:rgba(246,213,114,0.33)"></i><i style="background:rgba(246,219,132,0.22)"></i><i></i><i></i><i style="background:rgba(227,203,96,0.42)"></i><i style="background:rgba(224,203,96,0.42)"></i><i style="background:rgba(220,202,97,0.42)"></i><i style="background:rgba(218,203,100,0.38)"></i><i style="background:rgba(211,198,88,0.37)"></i><i style="background:rgba(207,198,90,0.42)"></i><i style="background:rgba(203,196,88,0.42)"></i><i style="background:rgba(200,196,90,0.42)"></i><i style="background:rgba(205,204,107,0.16)"></i><i style="background:rgba(191,195,89,0.42)"></i><i style="background:rgba(189,195,88,0.42)"></i><i style="background:rgba(185,193,88,0.42)"></i><i style="background:rgba(182,194,87,0.42)"></i><i style="background:rgba(175,190,83,0.42)"></i><i style="background:rgba(169,187,77,0.42)"></i><i style="background:rgba(167,188,82,0.37)"></i><i style="background:rgba(167,190,88,0.39)"></i><i style="background:rgba(167,191,93,0.31)"></i><i style="background:rgba(175,199,112,0.22)"></i><i style="background:rgba(159,191,91,0.40)"></i><i style="background:rgba(142,179,70,0.42)"></i><i style="background:rgba(134,175,64,0.42)"></i><i style="background:rgba(129,173,61,0.42)"></i><i style="background:rgba(128,174,64,0.42)"></i><i style="background:rgba(125,176,65,0.42)"></i><i style="background:rgba(130,181,76,0.42)"></i><i style="background:rgba(132,185,82,0.42)"></i><i style="background:rgba(134,187,90,0.27)"></i><i style="background:rgba(133,186,93,0.16)"></i><i style="background:rgba(135,189,97,0.27)"></i><i style="background:rgba(116,182,77,0.30)"></i><i style="background:rgba(123,182,92,0.24)"></i><i style="background:rgba(113,178,83,0.25)"></i><i style="background:rgba(123,186,98,0.27)"></i><i style="background:rgba(108,178,84,0.21)"></i><i></i><i></i></div>
+<div class="dots-row"><i></i><i style="background:rgba(248,191,121,0.24)"></i><i style="background:rgba(248,193,126,0.34)"></i><i style="background:rgba(245,182,105,0.22)"></i><i></i><i></i><i></i><i></i><i style="background:rgba(251,190,101,0.12)"></i><i style="background:rgba(249,186,98,0.19)"></i><i style="background:rgba(248,195,118,0.17)"></i><i style="background:rgba(243,181,90,0.42)"></i><i style="background:rgba(242,179,86,0.42)"></i><i style="background:rgba(242,180,85,0.42)"></i><i style="background:rgba(242,181,86,0.42)"></i><i style="background:rgba(242,182,86,0.42)"></i><i style="background:rgba(243,183,87,0.42)"></i><i style="background:rgba(244,186,90,0.42)"></i><i style="background:rgba(245,190,96,0.42)"></i><i style="background:rgba(243,190,95,0.42)"></i><i style="background:rgba(246,197,106,0.39)"></i><i style="background:rgba(244,195,104,0.42)"></i><i style="background:rgba(241,192,100,0.42)"></i><i style="background:rgba(243,194,100,0.42)"></i><i style="background:rgba(242,193,96,0.42)"></i><i style="background:rgba(244,198,104,0.42)"></i><i style="background:rgba(244,198,101,0.42)"></i><i style="background:rgba(243,197,99,0.42)"></i><i style="background:rgba(244,198,99,0.40)"></i><i style="background:rgba(244,198,96,0.42)"></i><i style="background:rgba(244,199,95,0.40)"></i><i style="background:rgba(245,203,106,0.33)"></i><i style="background:rgba(247,206,108,0.14)"></i><i style="background:rgba(244,201,94,0.42)"></i><i style="background:rgba(245,204,101,0.42)"></i><i style="background:rgba(245,204,100,0.42)"></i><i style="background:rgba(244,204,101,0.42)"></i><i style="background:rgba(245,205,98,0.42)"></i><i style="background:rgba(246,221,150,0.23)"></i><i style="background:rgba(246,214,120,0.42)"></i><i style="background:rgba(243,215,125,0.42)"></i><i style="background:rgba(238,210,114,0.34)"></i><i style="background:rgba(233,206,104,0.42)"></i><i style="background:rgba(228,203,96,0.42)"></i><i style="background:rgba(223,201,92,0.42)"></i><i style="background:rgba(221,202,95,0.42)"></i><i style="background:rgba(216,200,94,0.42)"></i><i style="background:rgba(213,199,91,0.34)"></i><i style="background:rgba(209,200,96,0.36)"></i><i style="background:rgba(203,196,91,0.34)"></i><i style="background:rgba(198,195,87,0.30)"></i><i style="background:rgba(196,196,90,0.42)"></i><i style="background:rgba(192,194,87,0.42)"></i><i style="background:rgba(195,200,98,0.42)"></i><i style="background:rgba(186,194,88,0.42)"></i><i style="background:rgba(185,195,93,0.20)"></i><i style="background:rgba(176,191,84,0.42)"></i><i style="background:rgba(172,189,83,0.42)"></i><i style="background:rgba(172,192,90,0.36)"></i><i style="background:rgba(162,186,80,0.42)"></i><i style="background:rgba(154,181,73,0.42)"></i><i style="background:rgba(145,176,65,0.42)"></i><i style="background:rgba(147,181,73,0.42)"></i><i style="background:rgba(146,181,76,0.42)"></i><i style="background:rgba(148,186,81,0.26)"></i><i style="background:rgba(137,180,72,0.30)"></i><i style="background:rgba(145,186,87,0.28)"></i><i style="background:rgba(145,186,96,0.15)"></i><i style="background:rgba(144,187,96,0.15)"></i><i></i><i style="background:rgba(137,190,93,0.12)"></i><i style="background:rgba(132,187,89,0.20)"></i><i></i><i></i><i></i><i style="background:rgba(115,180,86,0.15)"></i><i style="background:rgba(114,181,87,0.31)"></i><i style="background:rgba(120,185,98,0.26)"></i><i></i><i></i></div>
+<div class="dots-row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i style="background:rgba(245,181,90,0.38)"></i><i style="background:rgba(243,180,89,0.42)"></i><i style="background:rgba(244,183,92,0.42)"></i><i style="background:rgba(244,186,98,0.42)"></i><i style="background:rgba(245,189,101,0.42)"></i><i style="background:rgba(241,180,83,0.42)"></i><i style="background:rgba(241,181,84,0.42)"></i><i style="background:rgba(245,188,93,0.42)"></i><i style="background:rgba(242,185,88,0.42)"></i><i style="background:rgba(242,187,91,0.42)"></i><i style="background:rgba(244,191,95,0.42)"></i><i style="background:rgba(243,190,91,0.42)"></i><i style="background:rgba(244,193,98,0.42)"></i><i style="background:rgba(246,197,102,0.42)"></i><i style="background:rgba(245,196,101,0.42)"></i><i style="background:rgba(244,195,97,0.42)"></i><i style="background:rgba(244,197,98,0.42)"></i><i style="background:rgba(243,197,98,0.42)"></i><i style="background:rgba(244,198,100,0.42)"></i><i style="background:rgba(244,200,100,0.31)"></i><i style="background:rgba(241,195,90,0.42)"></i><i style="background:rgba(244,202,104,0.29)"></i><i style="background:rgba(244,200,96,0.42)"></i><i style="background:rgba(247,208,114,0.16)"></i><i style="background:rgba(244,204,101,0.42)"></i><i style="background:rgba(245,205,102,0.29)"></i><i style="background:rgba(247,214,126,0.26)"></i><i style="background:rgba(244,206,103,0.42)"></i><i style="background:rgba(247,215,121,0.42)"></i><i style="background:rgba(245,213,120,0.42)"></i><i style="background:rgba(243,217,132,0.42)"></i><i style="background:rgba(235,204,94,0.42)"></i><i style="background:rgba(237,214,126,0.42)"></i><i style="background:rgba(229,204,99,0.42)"></i><i style="background:rgba(228,210,114,0.13)"></i><i style="background:rgba(221,202,96,0.42)"></i><i style="background:rgba(221,205,99,0.26)"></i><i style="background:rgba(212,200,93,0.42)"></i><i style="background:rgba(211,201,96,0.39)"></i><i style="background:rgba(203,196,87,0.42)"></i><i style="background:rgba(204,200,98,0.42)"></i><i style="background:rgba(197,196,90,0.42)"></i><i style="background:rgba(193,196,92,0.40)"></i><i style="background:rgba(192,197,95,0.42)"></i><i style="background:rgba(188,196,92,0.42)"></i><i style="background:rgba(183,194,91,0.42)"></i><i style="background:rgba(183,197,98,0.42)"></i><i style="background:rgba(180,195,98,0.42)"></i><i style="background:rgba(170,191,87,0.42)"></i><i style="background:rgba(164,187,80,0.42)"></i><i style="background:rgba(158,185,79,0.42)"></i><i style="background:rgba(154,184,77,0.42)"></i><i style="background:rgba(151,185,77,0.42)"></i><i style="background:rgba(155,188,90,0.36)"></i><i style="background:rgba(153,188,89,0.14)"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="dots-row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i style="background:rgba(248,192,107,0.27)"></i><i style="background:rgba(246,188,99,0.36)"></i><i style="background:rgba(244,184,91,0.42)"></i><i style="background:rgba(242,182,85,0.42)"></i><i style="background:rgba(243,185,88,0.42)"></i><i style="background:rgba(244,189,95,0.42)"></i><i style="background:rgba(242,187,91,0.42)"></i><i style="background:rgba(240,184,83,0.42)"></i><i style="background:rgba(240,186,88,0.42)"></i><i style="background:rgba(244,194,98,0.42)"></i><i style="background:rgba(245,198,107,0.42)"></i><i style="background:rgba(245,198,105,0.42)"></i><i style="background:rgba(243,195,97,0.42)"></i><i style="background:rgba(246,199,103,0.42)"></i><i style="background:rgba(245,198,98,0.42)"></i><i style="background:rgba(245,199,100,0.40)"></i><i style="background:rgba(245,201,104,0.42)"></i><i style="background:rgba(247,203,103,0.42)"></i><i style="background:rgba(245,202,100,0.42)"></i><i style="background:rgba(245,202,99,0.42)"></i><i style="background:rgba(247,207,107,0.35)"></i><i style="background:rgba(245,206,105,0.28)"></i><i style="background:rgba(244,202,95,0.42)"></i><i style="background:rgba(245,209,112,0.42)"></i><i style="background:rgba(246,211,111,0.42)"></i><i style="background:rgba(246,214,124,0.37)"></i><i style="background:rgba(246,215,120,0.42)"></i><i style="background:rgba(243,214,121,0.42)"></i><i style="background:rgba(241,214,123,0.42)"></i><i style="background:rgba(238,213,119,0.42)"></i><i style="background:rgba(227,203,94,0.24)"></i><i style="background:rgba(224,202,94,0.42)"></i><i style="background:rgba(222,203,98,0.30)"></i><i style="background:rgba(222,210,123,0.14)"></i><i style="background:rgba(215,202,96,0.42)"></i><i style="background:rgba(210,200,95,0.42)"></i><i style="background:rgba(207,200,94,0.40)"></i><i style="background:rgba(200,196,90,0.42)"></i><i style="background:rgba(204,202,101,0.15)"></i><i style="background:rgba(194,197,92,0.42)"></i><i style="background:rgba(189,194,87,0.42)"></i><i style="background:rgba(182,191,84,0.42)"></i><i style="background:rgba(184,195,95,0.42)"></i><i style="background:rgba(180,194,92,0.42)"></i><i style="background:rgba(175,192,87,0.42)"></i><i style="background:rgba(165,186,79,0.42)"></i><i style="background:rgba(168,191,88,0.42)"></i><i style="background:rgba(159,187,80,0.42)"></i><i style="background:rgba(183,203,126,0.12)"></i><i style="background:rgba(158,187,93,0.13)"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="dots-row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i style="background:rgba(247,196,117,0.14)"></i><i style="background:rgba(245,193,108,0.22)"></i><i style="background:rgba(246,192,102,0.42)"></i><i style="background:rgba(247,194,104,0.42)"></i><i style="background:rgba(243,188,91,0.42)"></i><i style="background:rgba(242,189,92,0.42)"></i><i style="background:rgba(242,190,93,0.42)"></i><i style="background:rgba(244,194,99,0.42)"></i><i style="background:rgba(243,192,94,0.42)"></i><i style="background:rgba(242,190,89,0.42)"></i><i style="background:rgba(243,194,96,0.32)"></i><i style="background:rgba(245,196,95,0.42)"></i><i style="background:rgba(244,197,97,0.42)"></i><i></i><i style="background:rgba(243,196,91,0.42)"></i><i style="background:rgba(245,203,105,0.31)"></i><i style="background:rgba(245,202,103,0.42)"></i><i style="background:rgba(245,203,103,0.42)"></i><i style="background:rgba(245,204,103,0.22)"></i><i style="background:rgba(244,203,98,0.42)"></i><i style="background:rgba(244,202,96,0.42)"></i><i style="background:rgba(247,210,112,0.28)"></i><i style="background:rgba(241,200,91,0.42)"></i><i style="background:rgba(248,217,129,0.31)"></i><i style="background:rgba(247,218,133,0.38)"></i><i style="background:rgba(238,206,102,0.42)"></i><i style="background:rgba(232,201,91,0.42)"></i><i style="background:rgba(228,199,88,0.42)"></i><i></i><i style="background:rgba(221,200,88,0.42)"></i><i style="background:rgba(219,200,95,0.42)"></i><i style="background:rgba(215,199,90,0.42)"></i><i style="background:rgba(214,202,96,0.42)"></i><i style="background:rgba(209,200,95,0.42)"></i><i style="background:rgba(208,201,100,0.33)"></i><i style="background:rgba(199,195,88,0.41)"></i><i style="background:rgba(203,204,113,0.14)"></i><i style="background:rgba(192,194,86,0.42)"></i><i style="background:rgba(189,194,88,0.23)"></i><i style="background:rgba(179,188,79,0.42)"></i><i style="background:rgba(177,188,79,0.42)"></i><i style="background:rgba(175,190,82,0.42)"></i><i style="background:rgba(169,187,78,0.42)"></i><i style="background:rgba(167,187,81,0.42)"></i><i style="background:rgba(177,199,101,0.12)"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="dots-row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i style="background:rgba(245,189,96,0.37)"></i><i style="background:rgba(243,187,89,0.42)"></i><i style="background:rgba(246,195,106,0.42)"></i><i style="background:rgba(244,192,98,0.42)"></i><i style="background:rgba(242,191,97,0.42)"></i><i style="background:rgba(242,189,90,0.42)"></i><i style="background:rgba(242,191,93,0.42)"></i><i style="background:rgba(242,192,93,0.42)"></i><i style="background:rgba(244,194,93,0.42)"></i><i style="background:rgba(243,193,92,0.38)"></i><i style="background:rgba(244,196,95,0.42)"></i><i style="background:rgba(244,197,97,0.42)"></i><i style="background:rgba(245,197,93,0.42)"></i><i style="background:rgba(245,201,98,0.42)"></i><i style="background:rgba(245,202,101,0.41)"></i><i style="background:rgba(246,204,104,0.42)"></i><i style="background:rgba(244,201,96,0.42)"></i><i style="background:rgba(244,202,97,0.42)"></i><i style="background:rgba(244,204,102,0.42)"></i><i style="background:rgba(243,204,99,0.42)"></i><i style="background:rgba(241,202,94,0.42)"></i><i style="background:rgba(240,199,87,0.42)"></i><i style="background:rgba(239,200,89,0.42)"></i><i style="background:rgba(236,203,97,0.42)"></i><i style="background:rgba(236,206,100,0.42)"></i><i style="background:rgba(228,199,88,0.42)"></i><i style="background:rgba(230,207,106,0.42)"></i><i style="background:rgba(222,201,96,0.42)"></i><i style="background:rgba(215,196,87,0.42)"></i><i style="background:rgba(215,199,94,0.42)"></i><i style="background:rgba(214,202,100,0.42)"></i><i style="background:rgba(212,203,104,0.22)"></i><i style="background:rgba(206,200,92,0.42)"></i><i style="background:rgba(200,197,90,0.42)"></i><i style="background:rgba(195,194,86,0.42)"></i><i style="background:rgba(187,190,79,0.42)"></i><i style="background:rgba(181,187,76,0.42)"></i><i style="background:rgba(175,184,72,0.42)"></i><i style="background:rgba(175,187,79,0.42)"></i><i style="background:rgba(171,185,76,0.42)"></i><i style="background:rgba(177,194,93,0.40)"></i><i style="background:rgba(176,194,96,0.25)"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="dots-row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i style="background:rgba(246,199,114,0.19)"></i><i style="background:rgba(245,199,114,0.38)"></i><i style="background:rgba(246,198,106,0.37)"></i><i style="background:rgba(244,195,101,0.42)"></i><i style="background:rgba(240,188,87,0.42)"></i><i style="background:rgba(238,186,82,0.42)"></i><i style="background:rgba(239,189,86,0.42)"></i><i style="background:rgba(246,204,116,0.36)"></i><i style="background:rgba(245,203,112,0.39)"></i><i style="background:rgba(246,210,130,0.21)"></i><i style="background:rgba(244,200,100,0.42)"></i><i style="background:rgba(243,198,95,0.42)"></i><i style="background:rgba(244,201,97,0.42)"></i><i style="background:rgba(246,205,102,0.32)"></i><i style="background:rgba(247,219,145,0.18)"></i><i style="background:rgba(245,205,104,0.42)"></i><i style="background:rgba(243,205,102,0.42)"></i><i style="background:rgba(245,208,106,0.42)"></i><i style="background:rgba(244,205,97,0.42)"></i><i style="background:rgba(241,204,96,0.42)"></i><i style="background:rgba(239,208,111,0.42)"></i><i style="background:rgba(238,211,116,0.42)"></i><i style="background:rgba(232,204,100,0.42)"></i><i style="background:rgba(231,208,112,0.42)"></i><i style="background:rgba(218,195,85,0.42)"></i><i style="background:rgba(213,193,80,0.42)"></i><i style="background:rgba(208,192,79,0.42)"></i><i style="background:rgba(211,198,90,0.42)"></i><i style="background:rgba(206,196,89,0.42)"></i><i style="background:rgba(204,197,90,0.42)"></i><i style="background:rgba(198,195,89,0.36)"></i><i style="background:rgba(195,194,86,0.40)"></i><i style="background:rgba(186,189,80,0.42)"></i><i style="background:rgba(178,184,72,0.42)"></i><i style="background:rgba(179,188,79,0.42)"></i><i style="background:rgba(181,191,87,0.42)"></i><i style="background:rgba(170,185,76,0.42)"></i><i style="background:rgba(166,184,75,0.42)"></i><i style="background:rgba(180,197,103,0.42)"></i><i style="background:rgba(177,198,106,0.30)"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="dots-row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i style="background:rgba(246,204,131,0.22)"></i><i style="background:rgba(243,193,103,0.25)"></i><i style="background:rgba(247,204,121,0.24)"></i><i style="background:rgba(246,202,118,0.27)"></i><i style="background:rgba(239,185,83,0.42)"></i><i style="background:rgba(240,188,86,0.42)"></i><i style="background:rgba(243,194,94,0.42)"></i><i style="background:rgba(245,198,100,0.42)"></i><i style="background:rgba(245,206,121,0.42)"></i><i style="background:rgba(242,195,93,0.42)"></i><i style="background:rgba(244,199,99,0.42)"></i><i style="background:rgba(243,198,96,0.42)"></i><i style="background:rgba(245,202,101,0.38)"></i><i style="background:rgba(243,200,97,0.42)"></i><i style="background:rgba(243,202,103,0.42)"></i><i style="background:rgba(239,196,89,0.42)"></i><i style="background:rgba(243,204,105,0.42)"></i><i style="background:rgba(246,208,107,0.36)"></i><i style="background:rgba(242,204,100,0.42)"></i><i style="background:rgba(246,213,119,0.37)"></i><i style="background:rgba(248,215,113,0.42)"></i><i style="background:rgba(242,214,122,0.42)"></i><i style="background:rgba(237,206,103,0.42)"></i><i style="background:rgba(236,210,112,0.42)"></i><i style="background:rgba(233,214,128,0.28)"></i><i style="background:rgba(217,194,81,0.42)"></i><i style="background:rgba(216,196,86,0.42)"></i><i style="background:rgba(213,197,89,0.42)"></i><i style="background:rgba(210,197,90,0.42)"></i><i style="background:rgba(209,200,94,0.42)"></i><i style="background:rgba(205,199,93,0.42)"></i><i style="background:rgba(202,198,92,0.42)"></i><i style="background:rgba(196,195,90,0.42)"></i><i style="background:rgba(187,190,80,0.42)"></i><i style="background:rgba(184,190,80,0.42)"></i><i style="background:rgba(175,184,73,0.42)"></i><i style="background:rgba(170,182,70,0.42)"></i><i style="background:rgba(173,187,80,0.42)"></i><i style="background:rgba(179,195,97,0.39)"></i><i style="background:rgba(179,198,98,0.27)"></i><i></i><i style="background:rgba(171,196,100,0.25)"></i><i style="background:rgba(166,193,97,0.22)"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="dots-row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i style="background:rgba(246,195,113,0.12)"></i><i style="background:rgba(248,195,109,0.27)"></i><i style="background:rgba(248,204,128,0.25)"></i><i style="background:rgba(247,212,152,0.23)"></i><i></i><i></i><i></i><i style="background:rgba(244,193,95,0.24)"></i><i style="background:rgba(241,189,91,0.42)"></i><i style="background:rgba(241,190,89,0.42)"></i><i style="background:rgba(242,192,93,0.42)"></i><i style="background:rgba(245,203,115,0.31)"></i><i style="background:rgba(244,198,101,0.42)"></i><i style="background:rgba(244,200,103,0.42)"></i><i style="background:rgba(245,200,98,0.39)"></i><i style="background:rgba(247,203,100,0.42)"></i><i style="background:rgba(245,201,101,0.42)"></i><i style="background:rgba(244,202,102,0.42)"></i><i style="background:rgba(239,194,86,0.42)"></i><i style="background:rgba(238,194,84,0.42)"></i><i style="background:rgba(239,196,87,0.42)"></i><i style="background:rgba(247,217,139,0.31)"></i><i style="background:rgba(246,211,117,0.36)"></i><i style="background:rgba(246,212,115,0.42)"></i><i style="background:rgba(245,210,111,0.42)"></i><i style="background:rgba(242,211,110,0.42)"></i><i style="background:rgba(239,212,119,0.23)"></i><i style="background:rgba(235,211,118,0.31)"></i><i style="background:rgba(238,222,151,0.27)"></i><i style="background:rgba(221,199,91,0.42)"></i><i style="background:rgba(222,205,107,0.42)"></i><i style="background:rgba(218,204,104,0.42)"></i><i style="background:rgba(212,200,98,0.42)"></i><i style="background:rgba(211,202,103,0.37)"></i><i style="background:rgba(205,199,93,0.40)"></i><i style="background:rgba(208,204,117,0.13)"></i><i style="background:rgba(195,195,89,0.42)"></i><i style="background:rgba(186,189,79,0.42)"></i><i style="background:rgba(181,186,76,0.42)"></i><i style="background:rgba(181,190,83,0.42)"></i><i style="background:rgba(173,185,76,0.42)"></i><i style="background:rgba(170,184,75,0.42)"></i><i style="background:rgba(186,201,107,0.22)"></i><i style="background:rgba(196,211,140,0.12)"></i><i></i><i></i><i></i><i style="background:rgba(174,201,116,0.37)"></i><i style="background:rgba(159,191,95,0.40)"></i><i style="background:rgba(157,190,94,0.12)"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="dots-row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i style="background:rgba(247,195,113,0.38)"></i><i style="background:rgba(248,200,120,0.26)"></i><i></i><i></i><i></i><i></i><i></i><i></i><i style="background:rgba(244,195,98,0.32)"></i><i style="background:rgba(241,191,92,0.42)"></i><i style="background:rgba(245,198,102,0.41)"></i><i style="background:rgba(240,189,85,0.42)"></i><i style="background:rgba(243,195,96,0.42)"></i><i style="background:rgba(242,195,93,0.42)"></i><i style="background:rgba(245,204,113,0.12)"></i><i style="background:rgba(245,199,96,0.42)"></i><i style="background:rgba(243,200,100,0.42)"></i><i style="background:rgba(238,192,84,0.42)"></i><i style="background:rgba(241,197,90,0.42)"></i><i style="background:rgba(242,199,92,0.42)"></i><i style="background:rgba(241,199,92,0.42)"></i><i style="background:rgba(240,198,89,0.42)"></i><i style="background:rgba(245,211,120,0.27)"></i><i style="background:rgba(244,208,107,0.42)"></i><i style="background:rgba(242,205,96,0.42)"></i><i style="background:rgba(240,207,102,0.42)"></i><i style="background:rgba(237,207,101,0.42)"></i><i style="background:rgba(228,199,90,0.42)"></i><i style="background:rgba(224,199,91,0.42)"></i><i style="background:rgba(216,193,81,0.42)"></i><i style="background:rgba(212,193,80,0.42)"></i><i style="background:rgba(209,192,80,0.42)"></i><i style="background:rgba(217,206,112,0.39)"></i><i style="background:rgba(210,201,101,0.34)"></i><i style="background:rgba(203,197,91,0.42)"></i><i style="background:rgba(203,199,94,0.29)"></i><i style="background:rgba(194,193,85,0.42)"></i><i style="background:rgba(195,197,94,0.42)"></i><i style="background:rgba(185,191,83,0.42)"></i><i style="background:rgba(174,183,71,0.42)"></i><i style="background:rgba(182,192,90,0.37)"></i><i style="background:rgba(195,206,116,0.15)"></i><i></i><i></i><i></i><i></i><i></i><i></i><i style="background:rgba(161,192,100,0.23)"></i><i style="background:rgba(157,191,97,0.17)"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="dots-row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i style="background:rgba(245,195,97,0.27)"></i><i style="background:rgba(244,196,98,0.42)"></i><i style="background:rgba(238,187,82,0.42)"></i><i style="background:rgba(246,203,110,0.42)"></i><i style="background:rgba(243,198,98,0.42)"></i><i style="background:rgba(243,198,95,0.42)"></i><i style="background:rgba(243,198,95,0.42)"></i><i style="background:rgba(247,207,112,0.35)"></i><i style="background:rgba(243,201,100,0.42)"></i><i style="background:rgba(243,199,93,0.42)"></i><i style="background:rgba(242,200,94,0.42)"></i><i style="background:rgba(241,200,95,0.42)"></i><i style="background:rgba(243,204,101,0.42)"></i><i style="background:rgba(241,201,93,0.42)"></i><i style="background:rgba(241,202,92,0.42)"></i><i style="background:rgba(243,206,97,0.42)"></i><i style="background:rgba(241,210,110,0.42)"></i><i style="background:rgba(233,202,93,0.42)"></i><i style="background:rgba(225,195,83,0.42)"></i><i style="background:rgba(221,194,82,0.42)"></i><i style="background:rgba(218,195,85,0.42)"></i><i style="background:rgba(215,196,87,0.42)"></i><i style="background:rgba(212,197,90,0.42)"></i><i style="background:rgba(218,205,108,0.23)"></i><i style="background:rgba(219,211,127,0.19)"></i><i style="background:rgba(202,196,88,0.27)"></i><i style="background:rgba(200,196,89,0.42)"></i><i style="background:rgba(196,195,88,0.42)"></i><i style="background:rgba(195,198,93,0.42)"></i><i style="background:rgba(199,203,110,0.40)"></i><i style="background:rgba(182,192,85,0.32)"></i><i style="background:rgba(187,197,96,0.25)"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="dots-row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i style="background:rgba(243,195,97,0.42)"></i><i style="background:rgba(241,193,92,0.42)"></i><i style="background:rgba(244,198,102,0.42)"></i><i style="background:rgba(241,194,91,0.42)"></i><i style="background:rgba(240,193,90,0.42)"></i><i style="background:rgba(247,205,108,0.29)"></i><i style="background:rgba(241,195,90,0.42)"></i><i style="background:rgba(242,199,96,0.42)"></i><i style="background:rgba(240,196,90,0.42)"></i><i style="background:rgba(238,194,84,0.42)"></i><i style="background:rgba(240,197,87,0.42)"></i><i style="background:rgba(242,202,95,0.42)"></i><i style="background:rgba(242,202,94,0.42)"></i><i style="background:rgba(241,202,92,0.42)"></i><i style="background:rgba(244,209,109,0.42)"></i><i style="background:rgba(241,208,102,0.42)"></i><i style="background:rgba(229,197,83,0.42)"></i><i style="background:rgba(225,195,83,0.42)"></i><i style="background:rgba(225,199,89,0.42)"></i><i style="background:rgba(219,197,86,0.42)"></i><i style="background:rgba(216,197,86,0.42)"></i><i style="background:rgba(212,196,86,0.42)"></i><i style="background:rgba(211,198,95,0.42)"></i><i style="background:rgba(214,206,115,0.28)"></i><i></i><i style="background:rgba(207,206,117,0.13)"></i><i style="background:rgba(191,190,78,0.42)"></i><i style="background:rgba(197,200,98,0.39)"></i><i style="background:rgba(195,199,99,0.31)"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="dots-row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i style="background:rgba(247,204,113,0.27)"></i><i style="background:rgba(245,198,99,0.20)"></i><i style="background:rgba(241,194,90,0.42)"></i><i style="background:rgba(246,205,114,0.19)"></i><i style="background:rgba(242,200,101,0.42)"></i><i style="background:rgba(239,194,86,0.42)"></i><i style="background:rgba(238,194,84,0.42)"></i><i style="background:rgba(243,201,96,0.42)"></i><i style="background:rgba(245,205,101,0.42)"></i><i style="background:rgba(239,197,86,0.42)"></i><i style="background:rgba(238,197,85,0.42)"></i><i style="background:rgba(239,199,87,0.42)"></i><i style="background:rgba(242,207,105,0.42)"></i><i style="background:rgba(238,205,98,0.42)"></i><i style="background:rgba(237,207,102,0.42)"></i><i style="background:rgba(229,202,95,0.42)"></i><i style="background:rgba(222,196,84,0.42)"></i><i style="background:rgba(219,196,84,0.42)"></i><i style="background:rgba(216,196,86,0.42)"></i><i style="background:rgba(215,199,93,0.42)"></i><i style="background:rgba(207,194,84,0.42)"></i><i style="background:rgba(208,199,95,0.42)"></i><i style="background:rgba(201,194,84,0.39)"></i><i style="background:rgba(196,193,83,0.42)"></i><i style="background:rgba(192,191,81,0.42)"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="dots-row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i style="background:rgba(247,206,114,0.18)"></i><i style="background:rgba(247,205,112,0.31)"></i><i style="background:rgba(247,210,126,0.30)"></i><i style="background:rgba(243,201,103,0.42)"></i><i style="background:rgba(242,198,95,0.42)"></i><i style="background:rgba(244,202,100,0.42)"></i><i style="background:rgba(244,205,104,0.42)"></i><i style="background:rgba(244,205,103,0.42)"></i><i style="background:rgba(241,201,94,0.42)"></i><i style="background:rgba(242,202,94,0.42)"></i><i style="background:rgba(243,205,99,0.42)"></i><i style="background:rgba(237,198,86,0.42)"></i><i style="background:rgba(233,198,86,0.42)"></i><i style="background:rgba(235,203,93,0.42)"></i><i style="background:rgba(228,200,90,0.42)"></i><i style="background:rgba(226,201,93,0.42)"></i><i style="background:rgba(224,203,101,0.42)"></i><i style="background:rgba(218,200,95,0.42)"></i><i style="background:rgba(211,195,84,0.42)"></i><i style="background:rgba(219,209,116,0.24)"></i><i style="background:rgba(203,194,84,0.42)"></i><i style="background:rgba(198,191,80,0.42)"></i><i style="background:rgba(202,198,96,0.42)"></i><i style="background:rgba(205,205,113,0.23)"></i><i style="background:rgba(202,203,103,0.19)"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="dots-row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i style="background:rgba(247,206,118,0.31)"></i><i></i><i style="background:rgba(245,206,113,0.27)"></i><i style="background:rgba(244,200,98,0.42)"></i><i style="background:rgba(244,203,104,0.42)"></i><i style="background:rgba(244,203,103,0.42)"></i><i style="background:rgba(245,206,109,0.42)"></i><i style="background:rgba(243,204,105,0.42)"></i><i style="background:rgba(244,206,105,0.42)"></i><i style="background:rgba(240,200,91,0.42)"></i><i style="background:rgba(238,198,85,0.42)"></i><i style="background:rgba(240,201,91,0.42)"></i><i style="background:rgba(234,198,86,0.42)"></i><i style="background:rgba(234,203,95,0.42)"></i><i style="background:rgba(226,198,87,0.42)"></i><i style="background:rgba(225,200,91,0.42)"></i><i style="background:rgba(219,197,88,0.42)"></i><i style="background:rgba(217,198,89,0.42)"></i><i style="background:rgba(210,193,83,0.42)"></i><i></i><i></i><i></i><i style="background:rgba(205,202,104,0.25)"></i><i></i><i style="background:rgba(203,205,110,0.28)"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="dots-row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i style="background:rgba(249,206,115,0.31)"></i><i style="background:rgba(248,205,110,0.13)"></i><i></i><i style="background:rgba(246,209,130,0.11)"></i><i style="background:rgba(243,200,101,0.30)"></i><i style="background:rgba(241,196,90,0.42)"></i><i style="background:rgba(242,200,97,0.42)"></i><i style="background:rgba(241,200,97,0.42)"></i><i style="background:rgba(244,205,105,0.42)"></i><i style="background:rgba(244,206,104,0.42)"></i><i style="background:rgba(241,201,93,0.42)"></i><i style="background:rgba(240,201,93,0.42)"></i><i style="background:rgba(243,206,100,0.42)"></i><i style="background:rgba(239,207,103,0.42)"></i><i style="background:rgba(235,205,99,0.42)"></i><i style="background:rgba(231,203,97,0.42)"></i><i style="background:rgba(231,209,113,0.28)"></i><i style="background:rgba(219,196,86,0.42)"></i><i style="background:rgba(218,199,92,0.42)"></i><i style="background:rgba(210,194,83,0.42)"></i><i></i><i></i><i></i><i></i><i></i><i style="background:rgba(208,211,130,0.11)"></i><i style="background:rgba(210,213,141,0.24)"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="dots-row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i style="background:rgba(246,202,111,0.14)"></i><i style="background:rgba(246,202,110,0.35)"></i><i></i><i></i><i></i><i></i><i></i><i style="background:rgba(243,200,97,0.42)"></i><i style="background:rgba(243,200,95,0.42)"></i><i style="background:rgba(238,194,84,0.42)"></i><i style="background:rgba(240,197,87,0.42)"></i><i style="background:rgba(240,199,89,0.42)"></i><i style="background:rgba(242,202,94,0.42)"></i><i style="background:rgba(242,202,93,0.42)"></i><i style="background:rgba(243,207,101,0.42)"></i><i style="background:rgba(236,202,93,0.42)"></i><i style="background:rgba(233,201,92,0.42)"></i><i style="background:rgba(230,201,93,0.42)"></i><i style="background:rgba(227,202,96,0.42)"></i><i style="background:rgba(216,194,81,0.42)"></i><i style="background:rgba(218,199,91,0.42)"></i><i style="background:rgba(211,195,85,0.42)"></i><i></i><i></i><i></i><i></i><i></i><i></i><i style="background:rgba(194,201,99,0.21)"></i><i style="background:rgba(197,203,112,0.25)"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="dots-row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i style="background:rgba(246,201,112,0.14)"></i><i style="background:rgba(247,205,118,0.42)"></i><i style="background:rgba(247,205,117,0.22)"></i><i></i><i></i><i></i><i></i><i></i><i style="background:rgba(241,196,90,0.42)"></i><i style="background:rgba(241,198,91,0.42)"></i><i style="background:rgba(238,194,84,0.42)"></i><i style="background:rgba(243,201,95,0.42)"></i><i style="background:rgba(242,202,97,0.42)"></i><i style="background:rgba(239,197,86,0.42)"></i><i style="background:rgba(245,211,116,0.42)"></i><i style="background:rgba(243,207,103,0.42)"></i><i style="background:rgba(238,204,98,0.42)"></i><i style="background:rgba(231,200,89,0.42)"></i><i style="background:rgba(228,200,90,0.42)"></i><i style="background:rgba(223,197,87,0.42)"></i><i style="background:rgba(218,195,85,0.42)"></i><i style="background:rgba(217,198,88,0.42)"></i><i style="background:rgba(216,200,95,0.35)"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i style="background:rgba(197,204,110,0.19)"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="dots-row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i style="background:rgba(247,206,125,0.16)"></i><i style="background:rgba(250,205,112,0.16)"></i><i></i><i></i><i></i><i></i><i></i><i></i><i style="background:rgba(244,203,100,0.18)"></i><i style="background:rgba(244,203,102,0.42)"></i><i style="background:rgba(238,194,84,0.42)"></i><i style="background:rgba(243,203,99,0.42)"></i><i style="background:rgba(241,199,90,0.42)"></i><i style="background:rgba(241,201,92,0.42)"></i><i style="background:rgba(244,210,112,0.42)"></i><i style="background:rgba(239,200,87,0.42)"></i><i style="background:rgba(237,203,93,0.42)"></i><i style="background:rgba(238,210,113,0.34)"></i><i style="background:rgba(226,197,86,0.42)"></i><i style="background:rgba(223,197,86,0.42)"></i><i style="background:rgba(221,200,94,0.42)"></i><i style="background:rgba(221,203,98,0.42)"></i><i style="background:rgba(211,196,87,0.42)"></i><i style="background:rgba(210,196,88,0.42)"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="dots-row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i style="background:rgba(244,200,96,0.26)"></i><i style="background:rgba(246,219,153,0.13)"></i><i style="background:rgba(243,203,100,0.42)"></i><i style="background:rgba(242,203,99,0.42)"></i><i style="background:rgba(244,206,104,0.42)"></i><i style="background:rgba(246,216,136,0.23)"></i><i style="background:rgba(244,209,108,0.42)"></i><i style="background:rgba(241,203,95,0.42)"></i><i style="background:rgba(237,204,97,0.42)"></i><i style="background:rgba(233,201,93,0.42)"></i><i style="background:rgba(228,200,92,0.42)"></i><i style="background:rgba(225,199,91,0.42)"></i><i style="background:rgba(220,198,89,0.42)"></i><i style="background:rgba(217,198,89,0.42)"></i><i style="background:rgba(208,192,79,0.42)"></i><i style="background:rgba(205,191,79,0.42)"></i><i style="background:rgba(216,206,113,0.18)"></i><i style="background:rgba(206,199,96,0.38)"></i><i style="background:rgba(195,191,82,0.42)"></i><i style="background:rgba(199,197,90,0.25)"></i><i style="background:rgba(199,200,98,0.16)"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="dots-row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i style="background:rgba(244,201,99,0.35)"></i><i style="background:rgba(241,196,89,0.42)"></i><i style="background:rgba(240,196,88,0.42)"></i><i style="background:rgba(241,198,92,0.42)"></i><i style="background:rgba(239,196,86,0.42)"></i><i style="background:rgba(241,199,90,0.42)"></i><i style="background:rgba(243,205,102,0.42)"></i><i style="background:rgba(243,205,100,0.42)"></i><i style="background:rgba(242,205,97,0.42)"></i><i style="background:rgba(236,201,91,0.42)"></i><i style="background:rgba(233,202,92,0.42)"></i><i style="background:rgba(229,202,96,0.42)"></i><i style="background:rgba(225,200,92,0.42)"></i><i style="background:rgba(218,196,85,0.42)"></i><i style="background:rgba(213,193,81,0.42)"></i><i style="background:rgba(209,193,81,0.42)"></i><i style="background:rgba(206,193,83,0.42)"></i><i style="background:rgba(206,196,87,0.42)"></i><i style="background:rgba(199,193,82,0.42)"></i><i style="background:rgba(193,189,78,0.42)"></i><i style="background:rgba(195,195,89,0.42)"></i><i style="background:rgba(189,191,83,0.42)"></i><i style="background:rgba(193,197,93,0.20)"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="dots-row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i style="background:rgba(242,197,94,0.31)"></i><i style="background:rgba(242,197,93,0.42)"></i><i style="background:rgba(239,194,87,0.42)"></i><i style="background:rgba(241,197,89,0.42)"></i><i style="background:rgba(240,197,88,0.42)"></i><i style="background:rgba(243,202,96,0.42)"></i><i style="background:rgba(243,204,101,0.42)"></i><i style="background:rgba(242,202,94,0.42)"></i><i style="background:rgba(239,199,87,0.42)"></i><i style="background:rgba(239,200,89,0.42)"></i><i style="background:rgba(234,199,87,0.42)"></i><i style="background:rgba(233,202,92,0.42)"></i><i style="background:rgba(228,200,89,0.42)"></i><i style="background:rgba(222,196,84,0.42)"></i><i style="background:rgba(219,197,86,0.42)"></i><i style="background:rgba(215,196,85,0.42)"></i><i style="background:rgba(213,197,87,0.42)"></i><i style="background:rgba(212,199,94,0.42)"></i><i style="background:rgba(202,192,81,0.42)"></i><i style="background:rgba(202,195,86,0.42)"></i><i style="background:rgba(194,190,80,0.42)"></i><i style="background:rgba(190,189,78,0.42)"></i><i style="background:rgba(197,198,95,0.29)"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="dots-row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i style="background:rgba(244,201,105,0.24)"></i><i style="background:rgba(239,192,85,0.42)"></i><i style="background:rgba(241,197,94,0.42)"></i><i style="background:rgba(245,205,110,0.19)"></i><i style="background:rgba(244,202,99,0.41)"></i><i style="background:rgba(250,216,134,0.15)"></i><i style="background:rgba(246,216,137,0.13)"></i><i style="background:rgba(241,201,94,0.42)"></i><i style="background:rgba(242,202,94,0.42)"></i><i style="background:rgba(240,201,91,0.42)"></i><i style="background:rgba(240,202,91,0.42)"></i><i style="background:rgba(237,203,94,0.42)"></i><i style="background:rgba(231,199,87,0.42)"></i><i style="background:rgba(227,199,89,0.42)"></i><i style="background:rgba(226,201,91,0.42)"></i><i style="background:rgba(221,199,90,0.42)"></i><i style="background:rgba(212,192,80,0.42)"></i><i style="background:rgba(210,194,85,0.42)"></i><i style="background:rgba(205,192,79,0.42)"></i><i style="background:rgba(207,197,90,0.42)"></i><i style="background:rgba(203,196,90,0.42)"></i><i style="background:rgba(203,199,95,0.33)"></i><i style="background:rgba(195,195,90,0.42)"></i><i style="background:rgba(198,200,100,0.26)"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="dots-row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i style="background:rgba(246,205,113,0.29)"></i><i style="background:rgba(243,196,92,0.42)"></i><i style="background:rgba(244,201,105,0.27)"></i><i style="background:rgba(245,207,121,0.13)"></i><i style="background:rgba(242,198,93,0.42)"></i><i style="background:rgba(240,196,89,0.42)"></i><i style="background:rgba(240,197,89,0.42)"></i><i style="background:rgba(241,199,91,0.42)"></i><i style="background:rgba(243,204,99,0.33)"></i><i style="background:rgba(246,209,106,0.36)"></i><i style="background:rgba(244,208,107,0.38)"></i><i style="background:rgba(249,218,129,0.14)"></i><i style="background:rgba(241,210,112,0.24)"></i><i style="background:rgba(239,217,139,0.11)"></i><i style="background:rgba(230,203,97,0.42)"></i><i style="background:rgba(224,198,88,0.42)"></i><i style="background:rgba(220,198,89,0.42)"></i><i style="background:rgba(212,192,80,0.42)"></i><i style="background:rgba(208,192,80,0.42)"></i><i style="background:rgba(208,195,85,0.42)"></i><i style="background:rgba(205,195,85,0.42)"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="dots-row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i style="background:rgba(246,204,112,0.12)"></i><i style="background:rgba(250,214,134,0.14)"></i><i style="background:rgba(243,199,99,0.42)"></i><i style="background:rgba(242,197,94,0.36)"></i><i style="background:rgba(242,198,92,0.42)"></i><i style="background:rgba(241,197,90,0.42)"></i><i style="background:rgba(240,196,86,0.42)"></i><i style="background:rgba(242,200,91,0.42)"></i><i style="background:rgba(240,198,88,0.42)"></i><i style="background:rgba(240,199,89,0.42)"></i><i style="background:rgba(243,204,94,0.42)"></i><i style="background:rgba(241,203,93,0.42)"></i><i style="background:rgba(235,199,88,0.42)"></i><i style="background:rgba(241,212,115,0.35)"></i><i style="background:rgba(235,208,106,0.19)"></i><i style="background:rgba(228,205,99,0.23)"></i><i style="background:rgba(223,202,98,0.37)"></i><i style="background:rgba(220,202,101,0.42)"></i><i style="background:rgba(216,201,96,0.42)"></i><i style="background:rgba(212,199,93,0.42)"></i><i style="background:rgba(204,194,85,0.42)"></i><i style="background:rgba(206,199,95,0.42)"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="dots-row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i style="background:rgba(249,204,101,0.21)"></i><i style="background:rgba(243,199,97,0.31)"></i><i style="background:rgba(247,208,112,0.19)"></i><i style="background:rgba(246,210,122,0.14)"></i><i style="background:rgba(243,206,113,0.16)"></i><i style="background:rgba(246,215,133,0.19)"></i><i style="background:rgba(246,218,145,0.14)"></i><i style="background:rgba(243,207,106,0.42)"></i><i style="background:rgba(242,204,95,0.42)"></i><i style="background:rgba(243,206,99,0.42)"></i><i style="background:rgba(239,207,106,0.42)"></i><i style="background:rgba(236,206,106,0.42)"></i><i style="background:rgba(234,207,101,0.34)"></i><i></i><i style="background:rgba(235,219,141,0.14)"></i><i></i><i></i><i></i><i style="background:rgba(211,203,110,0.15)"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="dots-row"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i style="background:rgba(246,221,144,0.14)"></i><i style="background:rgba(244,216,128,0.14)"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+  </div>
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <a class="brand" href="#"><img src="../../assets/logo-mark.png" alt="Archangel Health mark"><span>Archangel Health</span></a>
+  <div class="foot-row">
+    <nav class="foot-links">
+      <a href="#products">Products</a>
+      <a href="#physicians">Physicians</a>
+      <a href="#mission">Mission</a>
+      <a href="#">Data contributors</a>
+    </nav>
+    <a class="link" href="#contact">Get data</a>
+  </div>
+  <div class="foot-meta">
+    <span>© 2026 Archangel Health, Inc. All rights reserved.</span>
+    <span>Berkeley, California · Backed by Y Combinator</span>
+  </div>
+</footer>
+
+
+
+</body></html>

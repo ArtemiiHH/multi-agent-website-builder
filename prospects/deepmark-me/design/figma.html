@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>DeepMark | Invisible, machine-readable identity for AI media</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* color */
+  --white:#ffffff;
+  --surface:#f6f8f8;
+  --surface-2:#eef3f3;
+  --ink:#151517;
+  --slate:#55595c;
+  --muted:#666b70;
+  --line:#e3e8e9;
+  --line-strong:#d3dadb;
+  --accent:#00838a;
+  --accent-ink:#006b71;
+  --accent-tint:#e3f4f4;
+  --accent-border:#b8dfe0;
+  --cyan:#03d3d7;
+  --cyan-bright:#1ff0f1;
+  --teal-deep:#073b45;
+  --dark:#062a30;
+  --dark-2:#0a353c;
+  --dark-line:#174a52;
+  --dark-muted:#8fb6ba;
+  --code-bg:#0b2226;
+  --ok:#0f7a4a;
+  --ok-tint:#e2f4ea;
+  /* spacing (4/8) */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px; --s14:56px; --s16:64px; --s20:80px; --s24:96px; --s30:120px;
+  /* type */
+  --f-head:'Space Grotesk', sans-serif;
+  --f-body:'Geist', sans-serif;
+  --f-mono:'Geist Mono', monospace;
+  --t-12:12px; --t-13:13px; --t-14:14px; --t-15:15px; --t-17:17px; --t-20:20px; --t-24:24px; --t-32:32px; --t-40:40px; --t-52:52px; --t-56:56px;
+  --r-sm:4px; --r-md:6px; --r-lg:8px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--white);color:var(--ink);font-family:var(--f-body);font-size:var(--t-17);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img,svg{display:block}
+
+/* blueprint frame */
+.band{width:100%;border-top:1px solid var(--line)}
+.band.surface{background:var(--surface)}
+.band.dark{background:var(--dark);border-top-color:var(--dark)}
+.frame{width:1264px;margin:0 auto;border-left:1px solid var(--line);border-right:1px solid var(--line);padding:0 var(--s4)}
+.dark .frame{border-left-color:var(--dark-line);border-right-color:var(--dark-line)}
+.block{padding:var(--s24) 0;display:flex;flex-direction:column;gap:var(--s12)}
+.rule{border-top:1px solid var(--line)}
+.dark .rule{border-top-color:var(--dark-line)}
+
+/* type */
+.h-hero{font-family:var(--f-head);font-weight:300;font-size:var(--t-52);line-height:1.1;letter-spacing:-0.02em;color:var(--ink)}
+.h2{font-family:var(--f-head);font-weight:300;font-size:var(--t-40);line-height:1.12;letter-spacing:-0.02em;color:var(--ink)}
+.h3{font-family:var(--f-head);font-weight:400;font-size:var(--t-24);line-height:1.2;letter-spacing:-0.01em;color:var(--ink)}
+.h4{font-family:var(--f-head);font-weight:500;font-size:var(--t-20);line-height:1.25;letter-spacing:-0.01em;color:var(--ink)}
+.mute{color:var(--slate)}
+.dark .h2{color:var(--white)}
+.dark .mute{color:var(--dark-muted)}
+.body{font-size:var(--t-17);line-height:1.55;color:var(--slate)}
+.small{font-size:var(--t-15);line-height:1.5;color:var(--slate)}
+.label{font-family:var(--f-mono);font-size:var(--t-12);line-height:1.4;letter-spacing:0.06em;color:var(--accent);font-weight:500}
+.mono{font-family:var(--f-mono)}
+.lead-w{max-width:880px}
+
+/* buttons */
+.btns{display:flex;gap:var(--s3);align-items:center}
+.btn{display:flex;align-items:center;gap:var(--s2);height:48px;padding:0 var(--s6);border-radius:var(--r-sm);font-size:var(--t-15);font-weight:500;line-height:1}
+.btn.primary{background:var(--accent);color:var(--white)}
+.btn.outline{background:var(--white);color:var(--accent-ink);border:1px solid var(--accent-border)}
+.btn.sm{height:40px;padding:0 var(--s4);font-size:var(--t-14)}
+.chev{font-size:var(--t-17);line-height:1}
+.link{color:var(--accent);font-weight:500;font-size:var(--t-15);display:flex;align-items:center;gap:var(--s1)}
+
+/* nav */
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:var(--s2)}
+.brand-name{font-family:var(--f-head);font-weight:500;font-size:var(--t-20);letter-spacing:-0.01em;color:var(--ink)}
+.nav-links{display:flex;gap:var(--s8);font-size:var(--t-15);color:var(--ink)}
+.nav-right{display:flex;align-items:center;gap:var(--s6)}
+.nav-signin{font-size:var(--t-15);color:var(--ink);font-weight:500}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 456px;gap:var(--s12);padding:var(--s16) 0 var(--s16);align-items:center}
+.hero-copy{display:flex;flex-direction:column;gap:var(--s10)}
+.eyebrow{display:flex;align-items:center;gap:var(--s3);font-size:var(--t-14);color:var(--slate)}
+.eyebrow b{color:var(--ink);font-weight:500}
+.eyebrow-sep{width:1px;height:16px;background:var(--line-strong)}
+.art{height:600px;border-radius:var(--r-lg);background:radial-gradient(circle at 18% 12%,rgba(255,255,255,0.85) 0%,rgba(255,255,255,0) 42%),linear-gradient(150deg,#c9fbfb 0%,#1ff0f1 30%,#03d3d7 52%,#0b7f8a 78%,#073b45 100%);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:var(--s8);gap:var(--s4)}
+.art-tag{align-self:flex-end;font-family:var(--f-mono);font-size:var(--t-12);color:var(--teal-deep);background:rgba(255,255,255,0.72);padding:var(--s1) var(--s2);border-radius:var(--r-sm);letter-spacing:0.04em}
+.vcard{width:376px;background:var(--white);border-radius:var(--r-lg);box-shadow:0 30px 45px -30px rgba(7,59,69,0.45),0 18px 36px -18px rgba(0,0,0,0.18);display:flex;flex-direction:column}
+.vcard-head{display:flex;align-items:center;justify-content:space-between;padding:var(--s4) var(--s5);border-bottom:1px solid var(--line)}
+.vcard-title{font-size:var(--t-13);color:var(--slate);font-weight:500}
+.live{display:flex;align-items:center;gap:6px;font-size:var(--t-12);color:var(--ok);font-family:var(--f-mono)}
+.dot{width:8px;height:8px;border-radius:4px;background:var(--ok)}
+.vcard-caller{display:flex;align-items:center;gap:var(--s3);padding:var(--s5) var(--s5) var(--s4)}
+.avatar{width:40px;height:40px;border-radius:20px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;color:var(--accent)}
+.caller-name{font-family:var(--f-head);font-size:var(--t-20);font-weight:500;color:var(--ink);line-height:1.2}
+.caller-num{font-size:var(--t-13);color:var(--muted)}
+.wave{display:flex;align-items:center;justify-content:space-between;gap:3px;height:48px;padding:0 var(--s5)}
+.wave i{display:block;width:4px;border-radius:2px;background:var(--cyan)}
+.wave i.m{background:var(--accent)}
+.verified{margin:var(--s4) var(--s5) 0;display:flex;align-items:center;gap:var(--s2);background:var(--ok-tint);color:var(--ok);border-radius:var(--r-md);padding:var(--s3) var(--s4);font-weight:600;font-size:var(--t-15)}
+.check{width:20px;height:20px;border-radius:10px;background:var(--ok);display:flex;align-items:center;justify-content:center}
+.kv{display:flex;flex-direction:column;padding:var(--s3) var(--s5) var(--s5)}
+.kv-row{display:flex;justify-content:space-between;align-items:center;padding:var(--s3) 0;border-bottom:1px dashed var(--line-strong);font-size:var(--t-14)}
+.kv-row:last-child{border-bottom:0}
+.kv-k{color:var(--muted)}
+.kv-v{font-family:var(--f-mono);color:var(--ink);font-size:var(--t-13)}
+
+/* logo strip */
+.logos{display:grid;grid-template-columns:200px 1fr 1fr 1fr;height:96px}
+.logos > div{display:flex;align-items:center;justify-content:center;border-left:1px solid var(--line)}
+.logos > div:first-child{border-left:0;justify-content:flex-start;font-size:var(--t-14);color:var(--slate)}
+.cited{display:flex;align-items:center;justify-content:space-between;height:52px;font-size:var(--t-14);color:var(--muted)}
+.cited b{font-weight:500;color:var(--slate)}
+
+/* bento */
+.bento{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4)}
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--r-md);display:flex;flex-direction:column;overflow:hidden}
+.card-top{padding:var(--s8) var(--s8) var(--s6);display:flex;flex-direction:column;gap:var(--s3)}
+.card-top-row{display:flex;justify-content:space-between;align-items:center;gap:var(--s4)}
+.chip{font-family:var(--f-mono);font-size:var(--t-12);color:var(--accent-ink);background:var(--accent-tint);border-radius:var(--r-sm);padding:var(--s1) var(--s2);letter-spacing:0.04em;white-space:nowrap}
+.wash{margin-top:auto;padding:var(--s8) var(--s8) 0;background:linear-gradient(160deg,#ffffff 0%,#dff9f9 40%,#9eeeef 100%);display:flex;flex-direction:column;align-items:stretch;height:340px}
+.mock{background:var(--white);border:1px solid var(--line);border-bottom:0;border-radius:var(--r-lg) var(--r-lg) 0 0;box-shadow:0 30px 45px -30px rgba(7,59,69,0.35),0 18px 36px -18px rgba(0,0,0,0.1);display:flex;flex-direction:column;flex:1}
+.mock-bar{display:flex;align-items:center;justify-content:space-between;padding:var(--s3) var(--s4);border-bottom:1px solid var(--line)}
+.dots{display:flex;gap:6px}
+.dots i{display:block;width:8px;height:8px;border-radius:4px;background:var(--line-strong)}
+.mock-title{font-size:var(--t-12);color:var(--muted);font-family:var(--f-mono)}
+.file{display:grid;grid-template-columns:28px 1fr 64px 92px;align-items:center;gap:var(--s3);padding:var(--s3) var(--s4);border-bottom:1px solid var(--line);font-size:var(--t-14)}
+.ftype{width:28px;height:28px;border-radius:var(--r-sm);background:var(--surface-2);display:flex;align-items:center;justify-content:center;font-family:var(--f-mono);font-size:10px;color:var(--accent-ink);font-weight:500}
+.fname{font-family:var(--f-mono);font-size:var(--t-13);color:var(--ink)}
+.fkind{font-size:var(--t-13);color:var(--muted)}
+.badge{display:flex;align-items:center;justify-content:center;gap:4px;font-size:var(--t-12);font-weight:600;color:var(--ok);background:var(--ok-tint);border-radius:var(--r-sm);padding:3px var(--s2)}
+.detect{display:flex;align-items:center;justify-content:space-between;padding:var(--s4);background:var(--surface);gap:var(--s4)}
+.detect-l{display:flex;flex-direction:column;gap:2px}
+.detect-k{font-size:var(--t-12);color:var(--muted);font-family:var(--f-mono)}
+.detect-v{font-size:var(--t-15);color:var(--ink);font-weight:500}
+.callmock{padding:var(--s5) var(--s5) var(--s4);display:flex;flex-direction:column;gap:var(--s4)}
+.callwave{display:flex;align-items:center;justify-content:space-between;gap:3px;height:72px}
+.callwave i{display:block;width:5px;flex-shrink:0;border-radius:2px;background:var(--cyan)}
+.idchip{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--accent-border);background:var(--accent-tint);border-radius:var(--r-md);padding:var(--s3) var(--s4)}
+.idchip-l{display:flex;align-items:center;gap:var(--s3)}
+.path{display:flex;align-items:center;gap:var(--s2);font-size:var(--t-12);font-family:var(--f-mono);color:var(--slate)}
+.path span.p{border:1px solid var(--line-strong);border-radius:var(--r-sm);padding:3px var(--s2);background:var(--white)}
+.path span.a{color:var(--muted)}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s4)}
+.mini{background:var(--white);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s3)}
+.icon-tile{width:40px;height:40px;border-radius:var(--r-sm);border:1px solid var(--accent-border);display:flex;align-items:center;justify-content:center;color:var(--accent);background:var(--white)}
+.mini b{font-weight:600;color:var(--ink)}
+
+/* metrics */
+.metrics-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--s4)}
+.metrics-head .h2{font-size:var(--t-52);line-height:1.08;max-width:900px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--dark-line);border-bottom:1px solid var(--dark-line)}
+.stat{padding:var(--s10) var(--s8);display:flex;flex-direction:column;gap:var(--s3);border-left:1px solid var(--dark-line)}
+.stat:first-child{border-left:0}
+.stat-rule{width:32px;height:2px;background:var(--cyan-bright)}
+.stat-n{font-family:var(--f-head);font-weight:300;font-size:var(--t-56);line-height:1;letter-spacing:-0.02em;color:var(--white);white-space:nowrap}
+.stat-n .u{font-size:var(--t-32);color:var(--dark-muted);letter-spacing:0}
+.stat-l{font-size:var(--t-15);line-height:1.45;color:var(--dark-muted)}
+.creds{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s4)}
+.cred{background:var(--dark-2);border:1px solid var(--dark-line);border-radius:var(--r-md);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s2)}
+.cred-k{font-family:var(--f-mono);font-size:var(--t-12);letter-spacing:0.06em;color:var(--cyan-bright)}
+.cred-t{font-family:var(--f-head);font-size:var(--t-20);font-weight:400;color:var(--white);line-height:1.3}
+.cred-d{font-size:var(--t-14);color:var(--dark-muted);line-height:1.5}
+.cred-d .mono{color:#cfeff0}
+
+/* developers */
+.split{display:grid;grid-template-columns:1fr 600px;gap:var(--s16);align-items:start}
+.dev-copy{display:flex;flex-direction:column;gap:var(--s8)}
+.devlist{display:flex;flex-direction:column}
+.devitem{display:grid;grid-template-columns:40px 1fr;gap:var(--s4);padding:var(--s5) 0;border-top:1px dashed var(--line-strong)}
+.devitem:last-child{border-bottom:1px dashed var(--line-strong)}
+.devitem b{display:block;font-weight:600;color:var(--ink);font-size:var(--t-15);margin-bottom:2px}
+.code{background:var(--code-bg);border-radius:var(--r-lg);display:flex;flex-direction:column;box-shadow:0 30px 45px -30px rgba(7,59,69,0.5),0 18px 36px -18px rgba(0,0,0,0.15)}
+.code-tabs{display:flex;align-items:center;justify-content:space-between;padding:0 var(--s4);height:44px;border-bottom:1px solid var(--dark-line)}
+.tabs{display:flex;gap:var(--s5);font-family:var(--f-mono);font-size:var(--t-12);color:var(--dark-muted);height:44px}
+.tabs span{display:flex;align-items:center}
+.tabs span.on{color:var(--white);border-bottom:2px solid var(--cyan-bright)}
+.code-note{font-family:var(--f-mono);font-size:var(--t-12);color:var(--dark-muted)}
+.code-body{padding:var(--s6);display:flex;flex-direction:column;font-family:var(--f-mono);font-size:var(--t-13);line-height:1.75;color:#d9eef0}
+.ln{white-space:pre;display:flex}
+.ln .n{width:28px;color:#6f979b;flex-shrink:0}
+.c-cmd{color:var(--cyan-bright)}
+.c-str{color:#b6f0c8}
+.c-flag{color:#8fc7ff}
+.c-com{color:#8db3b7}
+.c-key{color:#9fe7ea}
+.c-bool{color:#ffd28a}
+.code-sep{height:1px;background:var(--dark-line);margin:var(--s4) 0}
+
+.dev-right{display:flex;flex-direction:column;gap:var(--s4)}
+.formats{border:1px solid var(--line);border-radius:var(--r-md);display:flex;flex-direction:column}
+.fmt-row{display:grid;grid-template-columns:136px 1fr;align-items:center;gap:var(--s4);padding:var(--s4) var(--s6);border-top:1px solid var(--line)}
+.fmt-row:first-child{border-top:0}
+.fmt-k{font-family:var(--f-mono);font-size:var(--t-12);letter-spacing:0.06em;color:var(--muted)}
+.fmt-chips{display:flex;gap:var(--s2);flex-wrap:wrap}
+.fmt-chips span{font-size:var(--t-13);color:var(--ink);border:1px solid var(--line-strong);border-radius:var(--r-sm);padding:2px var(--s2);background:var(--white)}
+/* testimonials */
+.quotes{display:grid;grid-template-columns:1.45fr 1fr;gap:var(--s4)}
+.qfeat{background:var(--white);border:1px solid var(--line);border-radius:var(--r-md);display:flex;flex-direction:column;overflow:hidden}
+.qfeat-art{height:184px;background:radial-gradient(circle at 85% 20%,rgba(31,240,241,0.55) 0%,rgba(31,240,241,0) 55%),linear-gradient(120deg,#062a30 0%,#073b45 45%,#0b7f8a 100%);display:flex;align-items:flex-end;justify-content:space-between;padding:var(--s8) var(--s10)}
+.qfeat-art .chip{background:rgba(255,255,255,0.12);color:#cfeff0}
+.qfeat-top{padding:var(--s10);display:flex;flex-direction:column;justify-content:center;gap:var(--s8);flex:1}
+.qfeat-q{font-family:var(--f-head);font-weight:300;font-size:var(--t-32);line-height:1.25;letter-spacing:-0.015em;color:var(--ink)}
+.qfeat-foot{display:flex;align-items:center;justify-content:space-between;padding:var(--s6) var(--s10);border-top:1px solid var(--line);background:var(--surface)}
+.qstack{display:flex;flex-direction:column;gap:var(--s4)}
+.qcard{background:var(--white);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--s8);display:flex;flex-direction:column;gap:var(--s6);flex:1}
+.qcard-q{font-size:var(--t-17);line-height:1.55;color:var(--ink)}
+.person{display:flex;align-items:center;gap:var(--s3)}
+.person img{width:48px;height:48px;border-radius:24px;object-fit:cover}
+.person-n{font-weight:600;font-size:var(--t-15);color:var(--ink);line-height:1.3}
+.person-r{font-size:var(--t-14);color:var(--slate);line-height:1.3}
+.logo-tile{height:40px;display:flex;align-items:center}
+
+/* use cases */
+.ucgrid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.uc{padding:var(--s8);display:flex;flex-direction:column;gap:var(--s4);border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:248px}
+.uc-top{display:flex;justify-content:space-between;align-items:center}
+.uc-n{font-family:var(--f-mono);font-size:var(--t-12);color:var(--muted)}
+.uc-tag{font-family:var(--f-mono);font-size:var(--t-12);color:var(--accent-ink)}
+
+/* security */
+.sec{display:grid;grid-template-columns:1fr 480px;gap:var(--s16);align-items:start}
+.sec-copy{display:flex;flex-direction:column;gap:var(--s8)}
+.facts{display:flex;flex-direction:column}
+.fact{display:grid;grid-template-columns:40px 1fr;gap:var(--s4);padding:var(--s6) 0;border-top:1px solid var(--line)}
+.fact:last-child{border-bottom:1px solid var(--line)}
+.fact b{font-weight:600;color:var(--ink)}
+
+/* CTA */
+.cta{display:grid;grid-template-columns:1fr 520px;gap:var(--s16);padding:var(--s24) 0;align-items:start}
+.cta-l{display:flex;flex-direction:column;gap:var(--s10)}
+.cta-r{display:grid;grid-template-columns:1fr 1fr;gap:var(--s8)}
+.cta-col{display:flex;flex-direction:column;gap:var(--s3)}
+
+/* footer */
+.foot{display:grid;grid-template-columns:1.2fr 1.25fr 1fr 1fr 0.8fr;padding:var(--s16) 0 var(--s12)}
+.fcol{display:flex;flex-direction:column;gap:var(--s3);padding:0 var(--s6);border-left:1px dashed var(--line-strong)}
+.fcol:first-child{padding-left:0;border-left:0;gap:var(--s4)}
+.fhead{font-weight:600;font-size:var(--t-15);color:var(--ink);margin-bottom:var(--s1)}
+.fcol a{font-size:var(--t-15);color:var(--slate)}
+.fbottom{display:flex;justify-content:space-between;align-items:center;padding:var(--s6) 0;font-size:var(--t-14);color:var(--muted)}
+.supported{display:flex;align-items:center;gap:var(--s2);font-size:var(--t-14);color:var(--slate)}
+.ph{color:var(--muted)}
+</style>
+<style data-figma-pin>html,body{width:1440px;min-width:1440px;}</style></head>
+<body>
+
+<!-- NAV -->
+<header class="band" style="border-top:0" data-name="Nav">
+  <div class="frame">
+    <nav class="nav">
+      <a class="brand" href="https://www.deepmark.me/">
+        <svg data-name="DeepMark mark" role="img" aria-label="DeepMark mark" width="32" height="32" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M130 86.9586L309.135 179.69V259.014L130 166.655V86.9586Z" fill="#00838a"/>
+<path d="M236.821 135L381.355 210.786V135L236.821 54V135Z" fill="#00838a"/>
+<path d="M130 174.103L202.88 211.903V366.734L130 406.024V174.103Z" fill="#00838a"/>
+<path d="M309.135 266.834L381.355 304.821V358.448L209.102 459V369.714L309.135 316.086V266.834Z" fill="#00838a"/>
+</svg>
+        <span class="brand-name">DeepMark</span>
+      </a>
+      <div class="nav-links">
+        <a href="#products">Products</a>
+        <a href="#developers">Developers</a>
+        <a href="https://www.deepmark.me/company">Company</a>
+        <a href="https://www.deepmark.me/docs/vigil/overview">Docs</a>
+        <a href="https://www.deepmark.me/blog">Blog</a>
+      </div>
+      <div class="nav-right">
+        <a class="nav-signin" href="https://app.deepmark.me">Sign in</a>
+        <a class="btn primary sm" href="#request-demo">Request a demo <span class="chev">›</span></a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="band" data-name="Hero">
+  <div class="frame">
+    <div class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">
+          <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAwXzEwMDlfMjIwOCkiPgo8cGF0aCBkPSJNMjQgMEgwVjI0SDI0VjBaIiBmaWxsPSIjRkI2NTFFIi8+CjxwYXRoIGQ9Ik0xMS4xOTE3IDEzLjU2OTVMNy4wNzIyNyA1Ljg1MjU0SDguOTU0OUwxMS4zNzgxIDEwLjczNjJDMTEuNDE1NCAxMC44MjMyIDExLjQ1ODkgMTAuOTEzMyAxMS41MDg2IDExLjAwNjVDMTEuNTU4MyAxMS4wOTk3IDExLjYwMTggMTEuMTk2IDExLjYzOTEgMTEuMjk1NEMxMS42NjM5IDExLjMzMjcgMTEuNjgyNiAxMS4zNjY5IDExLjY5NSAxMS4zOTc5QzExLjcwNzQgMTEuNDI5IDExLjcxOTggMTEuNDU3IDExLjczMjMgMTEuNDgxOEMxMS43OTQ0IDExLjYwNjEgMTEuODUwMyAxMS43MjcyIDExLjkgMTEuODQ1M0MxMS45NDk3IDExLjk2MzQgMTEuOTkzMiAxMi4wNzIxIDEyLjAzMDUgMTIuMTcxNUMxMi4xMjk5IDExLjk2MDIgMTIuMjM4NyAxMS43MzM1IDEyLjM1NjcgMTEuNDkxMUMxMi40NzQ4IDExLjI0ODggMTIuNTk1OSAxMC45OTcyIDEyLjcyMDIgMTAuNzM2MkwxNS4xODA3IDUuODUyNTRIMTYuOTMyOEwxMi43NzYxIDEzLjY2MjdWMTguNjM5NkgxMS4xOTE3VjEzLjU2OTVaIiBmaWxsPSJ3aGl0ZSIvPgo8L2c+CjxkZWZzPgo8Y2xpcFBhdGggaWQ9ImNsaXAwXzEwMDlfMjIwOCI+CjxyZWN0IHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgZmlsbD0id2hpdGUiLz4KPC9jbGlwUGF0aD4KPC9kZWZzPgo8L3N2Zz4K" width="20" height="20" alt="Y Combinator">
+          <span><b>Backed by Y Combinator</b></span>
+          <span class="eyebrow-sep"></span>
+          <span>Registered on the C2PA Soft Binding Algorithm List</span>
+        </div>
+        <h1 class="h-hero">Invisible, machine-readable identity for AI media. <span class="mute">Mark AI audio, images and video for EU AI Act Article 50, and prove a live AI call comes from an authorized agent.</span></h1>
+        <div class="btns">
+          <a class="btn primary" href="#request-demo">Request a demo <span class="chev">›</span></a>
+          <a class="btn outline" href="https://www.deepmark.me/docs/vigil/overview">Read the docs</a>
+        </div>
+      </div>
+
+      <div class="art" data-name="Hero art / verification card">
+        <span class="art-tag">ILLUSTRATIVE</span>
+        <div class="vcard">
+          <div class="vcard-head">
+            <span class="vcard-title">Incoming call · AI agent</span>
+            <span class="live"><span class="dot"></span>LIVE 00:07</span>
+          </div>
+          <div class="vcard-caller">
+            <div class="avatar">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00838a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+            </div>
+            <div>
+              <div class="caller-name">Acme Support</div>
+              <div class="caller-num">+1 (555) 010-0199 · sample</div>
+            </div>
+          </div>
+          <div class="wave">
+            <i style="height:10px"></i><i style="height:18px"></i><i style="height:30px"></i><i style="height:22px"></i><i style="height:40px"></i><i style="height:28px"></i><i style="height:14px"></i><i style="height:34px"></i><i style="height:46px"></i><i style="height:26px"></i><i style="height:18px"></i><i style="height:36px"></i><i style="height:24px"></i><i style="height:12px"></i><i style="height:30px"></i><i style="height:42px"></i><i style="height:20px"></i><i style="height:32px"></i><i style="height:16px"></i><i style="height:26px"></i><i style="height:38px"></i><i style="height:22px"></i><i style="height:10px"></i><i style="height:18px"></i><i style="height:28px"></i><i style="height:14px"></i><i style="height:24px"></i><i style="height:34px"></i><i style="height:20px"></i><i style="height:12px"></i><i style="height:26px"></i><i style="height:16px"></i><i style="height:30px"></i><i style="height:22px"></i><i style="height:14px"></i><i style="height:20px"></i><i style="height:10px"></i><i style="height:16px"></i><i style="height:8px"></i><i style="height:12px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:6px"></i><i style="height:4px"></i><i style="height:4px"></i>
+          </div>
+          <div class="verified">
+            <span class="check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+            Verified by DeepMark
+          </div>
+          <div class="kv">
+            <div class="kv-row"><span class="kv-k">Agent ID</span><span class="kv-v">acme-support-01</span></div>
+            <div class="kv-row"><span class="kv-k">Payload</span><span class="kv-v">128-bit</span></div>
+            <div class="kv-row"><span class="kv-k">Result</span><span class="kv-v">In a few seconds of audio</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGO STRIP -->
+<section class="band" data-name="Customer logos">
+  <div class="frame">
+    <div class="logos">
+      <div>Working with</div>
+      <div><svg data-name="Deepgram" role="img" aria-label="Deepgram" width="136" height="26" viewBox="0 0 1430 273" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M0 201C36 193.5 43.2 179.1 43.2 139.5V82.5C43.2 42.9 36 28.5 0 21L6.6 0C34.2 5.99999 47.1 5.99999 60 5.99999C70.5 5.99999 81 4.79999 91.2 3.60001C101.4 2.4 111.6 1.2 122.4 1.2C184.5 1.2 231.6 47.4 231.6 111C231.6 174.6 184.5 220.8 122.4 220.8C111.6 220.8 101.4 219.6 91.2 218.4C81 217.2 70.5 216 60 216C47.1 216 34.2 216 6.6 222L0 201ZM122.4 197.1C164.1 197.1 188.4 165 188.4 111C188.4 57 164.1 24.9 122.4 24.9C96.6 24.9 80.4 39 80.4 82.5V139.5C80.4 183 96.6 197.1 122.4 197.1Z" fill="#151517"/>
+<path d="M320.482 220.8C276.982 220.8 247.282 188.1 247.282 140.4C247.282 87.3 277.582 55.8 321.082 55.8C358.882 55.8 387.382 81.6 389.482 124.5H280.432C282.382 157.8 301.882 182.4 333.982 182.4C351.982 182.4 369.082 175.5 378.382 156H388.582C380.782 198.9 356.482 220.8 320.482 220.8ZM345.607 106.2C342.082 86.4 330.082 75.9 313.582 75.9C296.482 75.9 284.782 86.925 281.332 106.2H345.607Z" fill="#151517"/>
+<path d="M475.462 220.8C431.962 220.8 402.263 188.1 402.263 140.4C402.263 87.3 432.562 55.8 476.062 55.8C513.863 55.8 542.363 81.6 544.463 124.5H435.413C437.363 157.8 456.862 182.4 488.962 182.4C506.962 182.4 524.062 175.5 533.362 156H543.562C535.763 198.9 511.462 220.8 475.462 220.8ZM500.587 106.2C497.062 86.4 485.062 75.9 468.562 75.9C451.463 75.9 439.763 86.925 436.312 106.2H500.587Z" fill="#151517"/>
+<path d="M665.843 220.8C640.943 220.8 620.543 209.1 609.743 187.05V232.5C609.743 239.1 612.143 241.5 623.843 243.6L640.343 246.6V268.2H554.543V246.6L564.443 243.6C571.943 241.2 574.343 239.4 574.343 232.8V105.6C574.343 99.9 571.943 97.8 564.443 95.7L552.143 92.4V76.8L598.943 56.1H609.743V89.55C620.543 67.5 640.943 55.8 665.843 55.8C705.743 55.8 735.743 90.9 735.743 138.3C735.743 185.7 705.743 220.8 665.843 220.8ZM609.743 138.3C609.743 171 629.843 192.3 655.343 192.3C680.843 192.3 700.943 171 700.943 138.3C700.943 105.6 680.843 84.3 655.343 84.3C629.843 84.3 609.743 105.6 609.743 138.3Z" fill="#151517"/>
+<path d="M823.045 273C796.495 273 772.945 265.8 757.045 253.2L768.895 226.2H774.895C785.845 236.85 802.795 243 823.045 243.15C856.42 243 874.045 226.725 874.195 195.075C862.57 211.425 844.27 220.8 822.895 220.8C780.295 220.8 750.595 185.7 750.595 138.3C750.595 90.9 780.295 55.8 822.895 55.8C845.395 55.8 863.995 65.7 875.695 84.3L888.295 60.6H909.595V192.9C909.595 242.925 878.695 273 823.045 273ZM785.395 138.3C785.395 171.3 805.495 192.6 829.795 192.6C854.095 192.6 874.195 171.3 874.195 138.3C874.195 105.6 854.095 84.3 829.795 84.3C805.495 84.3 785.395 105.6 785.395 138.3Z" fill="#151517"/>
+<path d="M933.771 90V60.6H991.971V89.1H1000.67C1002.77 69.6 1012.67 60.6 1031.27 60.6H1054.97V92.4H1032.47C1002.77 92.4 996.171 104.4 996.171 135V186.6H1032.77V216H933.771V186.6H960.771V90H933.771Z" fill="#151517"/>
+<path d="M1116.9 220.8C1086 220.8 1064.7 201 1064.7 172.5C1064.7 142.2 1086 124.2 1121.1 124.2H1161.6V110.4C1161.6 92.4 1151.4 82.2 1133.7 82.2C1114.2 82.2 1104 91.8 1103.1 110.4H1070.4C1071.6 77.1 1097.1 55.8 1136.1 55.8C1174.8 55.8 1197 76.2 1197 112.2V216H1167.9V192.6H1159.2C1152.9 211.575 1137.9 220.8 1116.9 220.8ZM1099.8 171C1099.8 185.7 1110 195 1126.5 195C1148.7 195 1161.6 179.7 1161.6 154.5V148.8H1120.5C1107.9 148.8 1099.8 157.8 1099.8 171Z" fill="#151517"/>
+<path d="M1226.25 216V60.6H1255.35V84.9H1264.35C1270.05 66.6 1283.55 55.8 1304.85 55.8C1321.05 55.8 1335.75 62.7 1340.55 84.9H1348.35C1354.05 66.6 1367.55 55.8 1388.85 55.8C1409.85 55.8 1429.05 65.7 1429.05 102.6V216H1393.65V111C1393.65 93.3 1386.15 87.6 1373.55 87.6C1354.95 87.6 1345.35 99.9 1345.35 118.8V216H1309.95V111C1309.95 93.3 1302.45 87.6 1289.85 87.6C1271.25 87.6 1261.65 99.9 1261.65 118.8V216H1226.25Z" fill="#151517"/>
+</svg></div>
+      <div><svg data-name="Confident Security" role="img" aria-label="Confident Security" width="162" height="28" viewBox="0 0 203 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M62.1451 25.6448H54.4849C54.0835 25.6448 53.7359 25.7917 53.4422 26.0854C53.1583 26.3693 53.0163 26.712 53.0163 27.1134C53.0163 27.5148 53.1583 27.8624 53.4422 28.1561C53.7359 28.44 54.0835 28.582 54.4849 28.582H59.9423C60.4905 28.582 60.985 28.7142 61.4255 28.9785C61.8661 29.2428 62.2186 29.6002 62.4829 30.0505C62.7472 30.4911 62.8794 30.9806 62.8794 31.5191C62.8794 32.0576 62.7472 32.552 62.4829 33.0024C62.2186 33.4429 61.8661 33.7954 61.4255 34.0597C60.985 34.324 60.4905 34.4562 59.9423 34.4562H51.5478V32.9877H59.9423C60.3535 32.9877 60.701 32.8457 60.9849 32.5618C61.2689 32.2681 61.4109 31.9205 61.4109 31.5191C61.4109 31.1177 61.2689 30.775 60.9849 30.4911C60.701 30.1974 60.3535 30.0505 59.9423 30.0505H54.4849C53.9464 30.0505 53.452 29.9184 53.0016 29.654C52.5611 29.3897 52.2086 29.0372 51.9443 28.5967C51.6799 28.1463 51.5478 27.6519 51.5478 27.1134C51.5478 26.5749 51.6799 26.0854 51.9443 25.6448C52.2086 25.1945 52.5611 24.8371 53.0016 24.5728C53.452 24.3085 53.9464 24.1763 54.4849 24.1763H62.1451V25.6448Z" fill="#151517"/>
+<path d="M77.3543 25.6448H68.7248V32.9877H77.3543V34.4562H67.2562V24.1763H77.3543V25.6448Z" fill="#151517"/>
+<path d="M91.8635 25.6448H85.7746C85.0991 25.6448 84.5165 25.8113 84.027 26.1441C83.5473 26.4672 83.1752 26.9078 82.9109 27.4659C82.6466 28.0239 82.5144 28.6407 82.5144 29.3163C82.5144 29.9918 82.6466 30.6086 82.9109 31.1667C83.1752 31.7149 83.5473 32.1555 84.027 32.4884C84.5165 32.8212 85.0991 32.9877 85.7746 32.9877H91.8635V34.4562H85.7746C85.0599 34.4562 84.4137 34.324 83.8361 34.0597C83.2584 33.7954 82.7591 33.4282 82.3382 32.9583C81.927 32.4883 81.6088 31.945 81.3836 31.3282C81.1584 30.7016 81.0458 30.031 81.0458 29.3163C81.0458 28.6114 81.1584 27.9505 81.3836 27.3337C81.6088 26.7071 81.927 26.1588 82.3382 25.6889C82.7591 25.2092 83.2585 24.8371 83.8361 24.5728C84.4137 24.3085 85.0599 24.1763 85.7746 24.1763H91.8635V25.6448Z" fill="#151517"/>
+<path d="M97.4281 29.3163C97.4281 29.9918 97.5896 30.6086 97.9127 31.1667C98.2456 31.7149 98.6911 32.1555 99.2491 32.4884C99.8072 32.8212 100.419 32.9877 101.085 32.9877H101.637C102.313 32.9877 102.925 32.8212 103.473 32.4884C104.031 32.1555 104.472 31.7149 104.795 31.1667C105.127 30.6086 105.294 29.9918 105.294 29.3163V24.1763H106.777L106.762 29.3163C106.762 30.031 106.63 30.7016 106.366 31.3282C106.102 31.945 105.734 32.4883 105.265 32.9583C104.795 33.4282 104.246 33.7954 103.62 34.0597C103.003 34.324 102.342 34.4562 101.637 34.4562H101.085C100.38 34.4562 99.7141 34.324 99.0875 34.0597C98.4708 33.7954 97.9274 33.4282 97.4575 32.9583C96.9875 32.4785 96.6204 31.9303 96.356 31.3135C96.0917 30.6869 95.9595 30.0212 95.9595 29.3163V24.1763H97.4281V29.3163Z" fill="#151517"/>
+<path d="M119.209 24.1763C119.884 24.1763 120.501 24.3427 121.059 24.6756C121.617 24.9987 122.058 25.4392 122.381 25.9973C122.714 26.5553 122.88 27.1722 122.88 27.8477C122.88 28.4547 122.743 29.0176 122.469 29.5365C122.205 30.0554 121.838 30.4862 121.368 30.8289C120.908 31.1617 120.384 31.3771 119.796 31.4751L122.88 34.4562H120.898L117.814 31.5191H113.84V30.0652H119.209C119.62 30.0652 119.992 29.9673 120.325 29.7715C120.658 29.5659 120.922 29.2967 121.118 28.9638C121.314 28.6211 121.412 28.2491 121.412 27.8477C121.412 27.4365 121.314 27.0645 121.118 26.7316C120.922 26.3987 120.658 26.1343 120.325 25.9385C119.992 25.7427 119.62 25.6448 119.209 25.6448H113.017V34.4562H111.549V24.1763H119.209Z" fill="#151517"/>
+<path d="M128.886 34.4562H127.417V24.1763H128.886V34.4562Z" fill="#151517"/>
+<path d="M143.989 25.6448H139.057V34.4562H137.588V25.6448H132.657V24.1763H143.989V25.6448Z" fill="#151517"/>
+<path d="M148.839 27.1134C148.839 27.5148 148.937 27.8869 149.133 28.2295C149.329 28.5624 149.593 28.8267 149.926 29.0225C150.269 29.2183 150.641 29.3163 151.042 29.3163H157.249V24.1763H158.717V31.5191C158.717 32.0576 158.551 32.552 158.218 33.0024C157.895 33.4429 157.454 33.7954 156.896 34.0597C156.338 34.324 155.721 34.4562 155.046 34.4562H147.371V32.9877H155.046C155.447 32.9877 155.814 32.924 156.147 32.7967C156.48 32.6597 156.744 32.4786 156.94 32.2534C157.146 32.0282 157.249 31.7834 157.249 31.5191V30.7848H151.042C150.367 30.7848 149.75 30.6184 149.192 30.2855C148.644 29.9526 148.203 29.5121 147.87 28.9638C147.537 28.4057 147.371 27.7889 147.371 27.1134V24.1763H148.839V27.1134Z" fill="#151517"/>
+<path d="M76.106 30.0505H69.4591V28.582H76.106V30.0505Z" fill="#151517"/>
+<path d="M90.8568 0.541237C91.9326 0.541237 93.0789 0.755626 94.2915 1.17095C95.5167 1.58592 96.7362 2.16933 97.9498 2.91785C99.167 3.66864 100.312 4.56541 101.384 5.60677C102.018 6.20691 102.601 6.84734 103.131 7.52795V0.541237H106.349V16.7429H103.131C103.131 16.7429 103.128 15.9585 103.078 15.4593C102.964 14.3243 102.887 13.74 102.399 12.6182L102.398 12.6142L102.396 12.6103C101.912 11.454 101.265 10.3923 100.452 9.42408L100.45 9.42249L100.449 9.42091C99.6268 8.4277 98.7125 7.55275 97.7059 6.7951L97.7024 6.79246L97.699 6.78978C96.6999 6.01391 95.6858 5.38737 94.6569 4.90718L94.6541 4.90584L94.6513 4.9045C93.8759 4.5323 93.1479 4.26591 92.4661 4.10012V16.7429H89.2475V0.541237H90.8568Z" fill="#151517"/>
+<path d="M168.509 0.541237C169.585 0.541237 170.731 0.755625 171.944 1.17095C173.169 1.58592 174.389 2.16933 175.602 2.91785C176.82 3.66864 177.964 4.56541 179.036 5.60677C179.671 6.20691 180.253 6.84735 180.783 7.52795V0.541237H184.002V16.7429H180.783C180.783 16.7429 180.78 15.9585 180.73 15.4593C180.616 14.3243 180.54 13.74 180.052 12.6182L180.05 12.6142L180.049 12.6103C179.565 11.454 178.917 10.3923 178.104 9.42408L178.103 9.42249L178.102 9.42091C177.279 8.4277 176.365 7.55275 175.358 6.7951L175.355 6.79246L175.351 6.78978C174.352 6.01392 173.338 5.38737 172.309 4.90718L172.307 4.90584L172.304 4.9045C171.528 4.5323 170.8 4.26591 170.119 4.10012V16.7429H166.9V0.541237H168.509Z" fill="#151517"/>
+<path d="M67.4392 3.88743H59.0457C58.1638 3.88743 57.4363 4.10309 56.836 4.5113L56.8349 4.51204L56.8338 4.51278C56.2301 4.91934 55.7565 5.47553 55.4142 6.19836C55.0703 6.92418 54.894 7.73437 54.894 8.63876C54.894 9.54235 55.0701 10.3519 55.4133 11.0772C55.7551 11.7854 56.2296 12.3448 56.8384 12.7678C57.4382 13.175 58.1649 13.3901 59.0457 13.3901H67.4392V16.7363H59.0457C57.9279 16.7363 56.8986 16.5292 55.9683 16.1035C55.0512 15.6838 54.2555 15.099 53.586 14.3516L53.5836 14.3489L53.5813 14.3463C52.9303 13.6023 52.4293 12.7447 52.0768 11.7792L52.0763 11.7777L52.0758 11.7763C51.7223 10.7926 51.5478 9.74527 51.5478 8.63876C51.5478 7.54614 51.7224 6.51255 52.0763 5.54264C52.4284 4.56342 52.9292 3.6979 53.5813 2.95267C54.2509 2.18961 55.0484 1.59503 55.9683 1.17405C56.8986 0.748339 57.9279 0.541237 59.0457 0.541237H67.4392V3.88743Z" fill="#151517"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M80.2286 0.541237C81.3335 0.541238 82.3554 0.74882 83.2846 1.17405C84.2038 1.5947 84.9939 2.18847 85.6498 2.95221C86.316 3.69718 86.8244 4.56302 87.1768 5.54324C87.5305 6.51298 87.7051 7.54636 87.7051 8.63876C87.7051 9.74527 87.5306 10.7926 87.1771 11.7763L87.1766 11.7777L87.176 11.7792C86.8229 12.7465 86.3137 13.605 85.6477 14.3491C84.9915 15.0983 84.2019 15.6837 83.2846 16.1035C82.3554 16.5287 81.3335 16.7363 80.2286 16.7363H76.0391C74.9212 16.7363 73.8919 16.5292 72.9616 16.1035C72.0445 15.6838 71.2489 15.099 70.5793 14.3516L70.577 14.3489L70.5747 14.3463C69.9237 13.6023 69.4227 12.7447 69.0702 11.7792L69.0697 11.7777L69.0691 11.7763C68.7156 10.7926 68.5411 9.74527 68.5411 8.63876C68.5411 7.54622 68.7157 6.5127 69.0696 5.54285C69.4217 4.56354 69.9225 3.69796 70.5747 2.95267C71.2443 2.18961 72.0417 1.59503 72.9616 1.17405C73.8919 0.748339 74.9212 0.541237 76.0391 0.541237H80.2286ZM76.0391 3.88743C75.1572 3.88743 74.4297 4.10309 73.8294 4.5113L73.8283 4.51204L73.8272 4.51278C73.2235 4.91934 72.7499 5.47553 72.4075 6.19836C72.0637 6.92418 71.8873 7.73437 71.8873 8.63876C71.8873 9.54235 72.0634 10.3519 72.4066 11.0772C72.7484 11.7854 73.2229 12.3448 73.8316 12.7678C74.4315 13.175 75.1583 13.3901 76.0391 13.3901H80.2286C81.1108 13.3901 81.8286 13.1744 82.4122 12.7695L82.4145 12.7678L82.4168 12.7663C83.0387 12.3434 83.5104 11.7863 83.8367 11.0834L83.8387 11.0792C84.1825 10.3533 84.3589 9.54314 84.3589 8.63876C84.3589 7.73437 84.1825 6.92418 83.8387 6.19836L83.8368 6.19445L83.835 6.19047C83.5085 5.47466 83.0388 4.92182 82.4238 4.51591L82.4179 4.51204L82.4122 4.50805C81.8286 4.10315 81.1108 3.88743 80.2286 3.88743H76.0391Z" fill="#151517"/>
+<path d="M123.917 3.88743H111.238V6.96568H122.075V10.3119H111.238V16.7363H107.892V0.541237H123.917V3.88743Z" fill="#151517"/>
+<path d="M128.806 16.7363H125.46V0.541237H128.806V16.7363Z" fill="#151517"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M140.836 0.541237C141.94 0.541237 142.962 0.748548 143.89 1.17321C144.823 1.59332 145.622 2.18697 146.279 2.95221C146.945 3.69699 147.453 4.5626 147.806 5.5425C148.16 6.51245 148.334 7.54608 148.334 8.63876C148.334 9.74527 148.16 10.7926 147.806 11.7763L147.806 11.7777L147.805 11.7792C147.452 12.7464 146.943 13.6048 146.277 14.3489C145.619 15.0997 144.821 15.6851 143.89 16.1043C142.962 16.529 141.94 16.7363 140.836 16.7363H130.348V0.541237H140.836ZM133.694 13.3901H140.836C141.718 13.3901 142.446 13.1745 143.046 12.7663C143.668 12.3434 144.139 11.7863 144.466 11.0834L144.467 11.0813L144.468 11.0792C144.812 10.3533 144.988 9.54314 144.988 8.63876C144.988 7.73437 144.812 6.92418 144.468 6.19836L144.466 6.19445L144.464 6.19047C144.138 5.47465 143.668 4.92182 143.053 4.51591L143.049 4.51362L143.046 4.5113C142.446 4.10309 141.718 3.88743 140.836 3.88743H133.694V13.3901Z" fill="#151517"/>
+<path d="M165.347 3.88743H153.223V6.96568H163.527V10.3119H153.223V13.3901H165.347V16.7363H149.876V0.541237H165.347V3.88743Z" fill="#151517"/>
+<path d="M202.803 3.88743H195.842V16.7363H192.495V3.88743H185.534V0.541237H202.803V3.88743Z" fill="#151517"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M51.5258 20.0983H158.884V20.82H51.5258V20.0983Z" fill="#151517"/>
+<path d="M30.0797 0.000317131C38.1665 0.0515332 44.7062 6.62287 44.7062 14.7216V16.3454H42.3969V14.7216C42.3969 7.86649 36.8397 2.30928 29.9845 2.30928H14.7216C7.86649 2.30928 2.30928 7.86649 2.30928 14.7216V20.2783C2.30928 27.1335 7.86649 32.6907 14.7216 32.6907H29.9845C36.8397 32.6907 42.3969 27.1335 42.3969 20.2783V18.6546H44.7062V20.2783C44.7062 28.4089 38.1151 35 29.9845 35H14.7216C6.62287 35 0.0515328 28.4603 0.000317131 20.3736L0 20.2783V14.7216C0 6.62287 6.53972 0.0515325 14.6264 0.000317131L14.7216 0H29.9845L30.0797 0.000317131ZM30.2732 5.7732C35.0559 5.7732 38.933 9.65032 38.933 14.433V16.3454H36.6237V14.433C36.6237 10.9257 33.7805 8.08247 30.2732 8.08247H14.3969C10.8896 8.08247 8.04639 10.9257 8.04639 14.433V20.567C8.04639 24.0743 10.8896 26.9175 14.3969 26.9175H30.2732C33.7805 26.9175 36.6237 24.0743 36.6237 20.567V18.6546H38.933V20.567C38.933 25.3497 35.0559 29.2268 30.2732 29.2268H14.3969L14.3409 29.2266C9.60266 29.1966 5.76729 25.3613 5.73729 20.623L5.73711 20.567V14.433C5.73711 9.66899 9.58401 5.80349 14.3409 5.77337L14.3969 5.7732H30.2732ZM28.8299 11.5464C31.2212 11.5464 33.1598 13.485 33.1598 15.8763V16.3454H30.8505V15.8763C30.8505 14.769 29.9599 13.8698 28.856 13.8558L28.8299 13.8557H15.8402C14.7242 13.8557 13.8196 14.7603 13.8196 15.8763V19.1237C13.8196 20.2397 14.7242 21.1443 15.8402 21.1443H28.8299C29.9459 21.1443 30.8505 20.2397 30.8505 19.1237V18.6546H33.1598V19.1237L33.1594 19.1797C33.1297 21.5266 31.2328 23.4235 28.8859 23.4533L28.8299 23.4536H15.8402L15.7843 23.4533C13.4373 23.4235 11.5404 21.5266 11.5107 19.1797L11.5103 19.1237V15.8763C11.5103 13.485 13.4489 11.5464 15.8402 11.5464H28.8299Z" fill="#151517"/>
+</svg></div>
+      <div><svg data-name="Pencil" role="img" aria-label="Pencil" width="75" height="30" viewBox="0 0 102 41" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M16.3465 7.30974C14.8943 6.57522 13.0514 6.20354 10.8666 6.20354C10.8666 6.20354 3.73913 6.20797 1.02582 6.21239L5.91066 11.0885V11.0796H10.5646C12.1144 11.0796 13.229 11.4071 13.8774 12.0531C14.5346 12.708 14.8544 13.6018 14.8544 14.7876C14.8544 15.9735 14.5346 16.8319 13.8774 17.4867C13.229 18.1327 12.1144 18.4602 10.5646 18.4602H5.91954V18.4513H5.91066V13.708L0 7.77876V32.5929H5.91954V23.3319H10.8666C13.1047 23.3319 14.9787 22.9381 16.4308 22.1637C17.8963 21.3805 18.9932 20.3274 19.6904 19.0265C20.3831 17.7434 20.7295 16.3142 20.7295 14.7832C20.7295 13.177 20.3654 11.7035 19.6504 10.4071C18.9266 9.09735 17.8119 8.0531 16.3465 7.30974Z" fill="#151517"/>
+<path d="M28.7051 12.5708C23.8825 14.0442 20.6407 18.9735 21.3779 24.2168C21.7775 27.0796 23.1408 29.4292 25.4856 31.1283C28.6652 33.4336 32.1378 33.9204 35.7926 32.3982C38.1107 31.4336 39.7493 29.6858 40.9483 27.5177C41.1437 27.1637 41.3169 26.7965 41.5167 26.3982H41.2281C39.3718 26.3982 37.5156 26.3982 35.6594 26.3982C35.4862 26.3982 35.3707 26.4425 35.2597 26.5841C34.4071 27.6637 33.3058 28.2478 31.9114 28.2478C30.3704 28.2478 29.0382 27.7832 28.0346 26.5708C27.5461 25.9779 27.2619 25.292 27.1509 24.5044H27.4351C32.2267 24.5044 37.0227 24.5044 41.8143 24.5044C41.9786 24.5044 42.0718 24.4779 42.0807 24.292C42.0852 24.146 42.1251 24.0044 42.1384 23.8628C42.2761 22.2876 42.0985 20.7478 41.5967 19.2522C39.6605 13.4867 33.7898 11.0221 28.7051 12.5752V12.5708ZM27.2264 20.4956C27.3685 19.8363 27.6438 19.2566 28.0612 18.7522C28.8694 17.7743 29.9352 17.2655 31.1831 17.146C32.5064 17.0221 33.7321 17.3142 34.7845 18.1593C35.5306 18.7566 36.0013 19.5354 36.2367 20.4956H27.2264Z" fill="#151517"/>
+<path d="M62.9123 16.9779C62.3839 15.2788 61.4113 13.885 59.746 13.031C57.8587 12.0619 55.8426 11.9027 53.7777 12.3628C52.3699 12.6726 51.2064 13.3584 50.4382 14.5708C50.4293 14.5841 50.4071 14.5929 50.3627 14.6239V13.6372C50.3627 13.6372 50.3627 13.5885 50.3627 13.4336V12.4602H44.1812V32.6062H50.3671C50.3671 32.4956 50.3671 32.4071 50.3671 32.3186C50.3671 28.7301 50.3627 25.1416 50.376 21.5487C50.376 21.0487 50.4338 20.5398 50.5403 20.0531C50.7579 19.0664 51.3175 18.3097 52.3433 17.9381C52.965 17.7124 53.6089 17.6726 54.2617 17.7257C55.4207 17.823 56.2689 18.3584 56.7396 19.3982C57.0505 20.0885 57.1571 20.8186 57.1571 21.5619C57.1615 25.1593 57.1571 28.7566 57.1571 32.3496C57.1571 32.4336 57.1571 32.5221 57.1571 32.6062H63.352C63.352 32.531 63.352 32.4734 63.352 32.4115C63.352 28.2301 63.352 24.0442 63.352 19.8628C63.352 18.885 63.2098 17.9248 62.9212 16.9823L62.9123 16.9779Z" fill="#151517"/>
+<path d="M72.1403 18.7522C72.9485 17.7743 74.0143 17.2655 75.2621 17.146C76.5855 17.0221 77.8111 17.3142 78.8636 18.1593C79.6096 18.7566 80.0804 19.5354 80.3157 20.4956H86.0221C85.9333 20.0752 85.8178 19.6593 85.6802 19.2478C83.744 13.4823 77.8733 11.0177 72.7886 12.5708C67.9659 14.0442 64.7242 18.9735 65.4614 24.2168C65.861 27.0796 67.2243 29.4292 69.5691 31.1283C72.7487 33.4336 76.2213 33.9204 79.8761 32.3982C82.1942 31.4336 83.8328 29.6858 85.0318 27.5177C85.2272 27.1637 85.4004 26.7965 85.6002 26.3982H85.3116C83.4553 26.3982 81.5991 26.3982 79.7429 26.3982C79.5697 26.3982 79.4542 26.4425 79.3432 26.5841C78.4906 27.6637 77.3893 28.2478 75.9949 28.2478C74.4539 28.2478 73.1217 27.7832 72.1181 26.5708C71.6296 25.9779 71.3809 25.2832 71.2344 24.5044C70.8702 22.5841 71.3098 20.5 71.3098 20.5C71.4519 19.8407 71.7273 19.2611 72.1447 18.7566L72.1403 18.7522Z" fill="#151517"/>
+<g>
+<path d="M93.0918 5.90265C91.9949 4.89381 90.232 4.82301 89.064 5.75221C88.3802 6.29646 88.016 7 88.0027 7.75221C88.0027 8.46018 88.1848 8.98673 88.54 9.45575C89.5747 10.8274 91.6574 11.0442 92.9941 9.92478C94.2642 8.86283 94.3086 7.0177 93.0918 5.90265Z" fill="#151517"/>
+<path d="M88.0382 17.3097V32.5929H93.9666V12.7965H88.0382V17.3097Z" fill="#151517"/>
+</g>
+<path d="M96.0804 6.20796V32.5929H102V6.20796H96.0804Z" fill="#151517"/>
+</svg></div>
+    </div>
+  </div>
+</section>
+<section class="band" data-name="Research citations">
+  <div class="frame">
+    <div class="cited">
+      <span><b>Research cited by Meta, Microsoft and Adobe.</b> Six years of peer-reviewed work on digital and neural watermarking.</span>
+      <a class="link" href="https://www.deepmark.me/company">About the team <span class="chev">›</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS BENTO -->
+<section class="band surface" id="products" data-name="Products">
+  <div class="frame">
+    <div class="block">
+      <h2 class="h2 lead-w">Two products. One invisible signal. <span class="mute">Built on six years of watermarking research, embedded once and verified anywhere.</span></h2>
+
+      <div class="bento">
+        <!-- Product A -->
+        <div class="card" data-name="Card / Content marking">
+          <div class="card-top">
+            <div class="card-top-row">
+              <span class="label">CONTENT MARKING &amp; DETECTION</span>
+              <span class="chip">ILLUSTRATIVE</span>
+            </div>
+            <h3 class="h3">Mark AI-generated audio, image and video.</h3>
+            <p class="small">An imperceptible, machine-readable signal, then detection on demand with clear results. Built to support EU AI Act Article 50 transparency obligations and the Code of Practice's multi-layer approach.</p>
+          </div>
+          <div class="wash">
+            <div class="mock">
+              <div class="mock-bar"><div class="dots"><i></i><i></i><i></i></div><span class="mock-title">app.deepmark.me / jobs</span><span class="mock-title">3 files</span></div>
+              <div class="file"><span class="ftype">WAV</span><span class="fname">sample_voiceover.wav</span><span class="fkind">Audio</span><span class="badge">✓ Marked</span></div>
+              <div class="file"><span class="ftype">PNG</span><span class="fname">sample_render.png</span><span class="fkind">Image</span><span class="badge">✓ Marked</span></div>
+              <div class="file"><span class="ftype">MP4</span><span class="fname">sample_teaser.mp4</span><span class="fkind">Video</span><span class="badge">✓ Marked</span></div>
+              <div class="detect">
+                <div class="detect-l"><span class="detect-k">DETECT · sample_voiceover.wav</span><span class="detect-v">AI-generated and marked</span></div>
+                <span class="badge">decision: true</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product B -->
+        <div class="card" data-name="Card / Voice agent authentication">
+          <div class="card-top">
+            <div class="card-top-row">
+              <span class="label">VOICE AGENT AUTHENTICATION</span>
+              <span class="chip">ILLUSTRATIVE</span>
+            </div>
+            <h3 class="h3">Prove a call comes from an authorized agent.</h3>
+            <p class="small">A verifiable identity embedded into live AI speech, so any receiver can confirm who is calling. It survives VoIP, codecs and the phone network, with no added latency in streaming mode.</p>
+          </div>
+          <div class="wash">
+            <div class="mock">
+              <div class="mock-bar"><div class="dots"><i></i><i></i><i></i></div><span class="mock-title">live call · streaming</span><span class="mock-title">80 ms chunks</span></div>
+              <div class="callmock">
+                <div class="callwave">
+                  <i style="height:14px"></i><i style="height:26px"></i><i style="height:44px"></i><i style="height:32px"></i><i style="height:58px"></i><i style="height:40px"></i><i style="height:20px"></i><i style="height:50px"></i><i style="height:66px"></i><i style="height:36px"></i><i style="height:24px"></i><i style="height:52px"></i><i style="height:34px"></i><i style="height:16px"></i><i style="height:42px"></i><i style="height:60px"></i><i style="height:28px"></i><i style="height:46px"></i><i style="height:22px"></i><i style="height:38px"></i><i style="height:54px"></i><i style="height:30px"></i><i style="height:14px"></i><i style="height:26px"></i><i style="height:40px"></i><i style="height:20px"></i><i style="height:34px"></i><i style="height:48px"></i><i style="height:28px"></i><i style="height:16px"></i><i style="height:36px"></i><i style="height:22px"></i><i style="height:44px"></i><i style="height:30px"></i><i style="height:18px"></i><i style="height:28px"></i><i style="height:14px"></i><i style="height:24px"></i><i style="height:38px"></i><i style="height:26px"></i><i style="height:12px"></i><i style="height:20px"></i><i style="height:32px"></i><i style="height:18px"></i><i style="height:10px"></i><i style="height:16px"></i><i style="height:8px"></i><i style="height:12px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:6px"></i><i style="height:4px"></i>
+                </div>
+                <div class="idchip">
+                  <div class="idchip-l">
+                    <span class="check"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                    <div class="detect-l"><span class="detect-k">AUTHORIZED AGENT</span><span class="detect-v">acme-support-01</span></div>
+                  </div>
+                  <span class="mono" style="font-size:12px;color:#006b71">verified</span>
+                </div>
+                <div class="path"><span class="p">AI agent</span><span class="a">→</span><span class="p">VoIP</span><span class="a">→</span><span class="p">Codec</span><span class="a">→</span><span class="p">Phone network</span><span class="a">→</span><span class="p">Receiver</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="trio">
+        <div class="mini">
+          <span class="icon-tile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00838a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="1"/><rect x="3" y="13" width="18" height="7" rx="1"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></span>
+          <p class="small"><b>Deploys in your infrastructure.</b> SDK, REST API, customer-cloud, or on-prem / VPC. For sensitive media, DeepMark runs inside your environment.</p>
+        </div>
+        <div class="mini">
+          <span class="icon-tile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00838a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>
+          <p class="small"><b>No added latency in streaming mode.</b> Fast enough for live calls, and designed to scale for GenAI workflows.</p>
+        </div>
+        <div class="mini">
+          <span class="icon-tile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00838a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>
+          <p class="small"><b>Detection you can rely on.</b> Clear pass/fail results from a few seconds of audio, even after compression, codecs and noisy phone channels.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METRICS (dark chapter) -->
+<section class="band dark" data-name="Metrics">
+  <div class="frame">
+    <div class="block" style="gap:64px">
+      <div class="metrics-head">
+        <span class="label" style="color:#1ff0f1">PERFORMANCE</span>
+        <h2 class="h2">Real-time watermarking has tradeoffs. <span class="mute">We balance them all.</span></h2>
+      </div>
+      <div class="stats">
+        <div class="stat"><span class="stat-rule"></span><span class="stat-n">128<span class="u">-bit</span></span><span class="stat-l">Payload capacity: enough for an agent ID, a model ID or a pointer to a signed certificate</span></div>
+        <div class="stat"><span class="stat-rule"></span><span class="stat-n">~30,000<span class="u"> s</span></span><span class="stat-l">Of audio per second of GPU time on an NVIDIA L40S</span></div>
+        <div class="stat"><span class="stat-rule"></span><span class="stat-n">6.4<span class="u">×</span></span><span class="stat-l">Higher embedding throughput than Meta AudioSeal in our L40S benchmark</span></div>
+        <div class="stat"><span class="stat-rule"></span><span class="stat-n">80<span class="u"> ms</span></span><span class="stat-l">Streaming chunks, with no added latency in streaming mode</span></div>
+      </div>
+      <div class="creds">
+        <div class="cred">
+          <span class="cred-k">ICLR 2025</span>
+          <span class="cred-t">Research accepted at ICLR</span>
+          <span class="cred-d">A framework for evaluating the robustness of audio watermarking, including a novel class of process-disruption attacks.</span>
+        </div>
+        <div class="cred">
+          <span class="cred-k">EEML 2026</span>
+          <span class="cred-t">Two Best Poster Awards</span>
+          <span class="cred-d">Awarded to two DeepMark researchers, including for AWARE, our open-source audio watermarking method.</span>
+        </div>
+        <div class="cred">
+          <span class="cred-k">C2PA</span>
+          <span class="cred-t">On the Soft Binding Algorithm List</span>
+          <span class="cred-d">Vigil is registered as <span class="mono">me.deepmark.audio.vigil.128</span>, reconnecting media to its Content Credentials.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEVELOPERS -->
+<section class="band" id="developers" data-name="Developers">
+  <div class="frame">
+    <div class="block">
+      <div class="split">
+        <div class="dev-copy">
+          <span class="label">FOR DEVELOPERS</span>
+          <h2 class="h2">Developer-first SDKs and a REST API. <span class="mute">One interface to every model.</span></h2>
+          <p class="body">Build marking, detection and verification directly into your product. Run it as an SDK, a REST API, or on-prem / VPC, with reference docs and code samples from embedding to verification.</p>
+          <div class="devlist">
+            <div class="devitem">
+              <span class="icon-tile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00838a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></span>
+              <p class="small"><b>Vigil SDK</b>A C/C++ library for real-time streaming embedding and detection, with a C API for Python, Rust and Unity.</p>
+            </div>
+            <div class="devitem">
+              <span class="icon-tile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00838a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/><circle cx="12" cy="12" r="9"/></svg></span>
+              <p class="small"><b>Client API</b>Embed and detect watermarks in audio, video and image files over HTTPS, with an API key from app.deepmark.me.</p>
+            </div>
+            <div class="devitem">
+              <span class="icon-tile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00838a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="8" r="2"/><path d="M6 8v8M18 10c0 4-6 3-11.5 6.5"/></svg></span>
+              <p class="small"><b>Open source, MIT licensed</b>AWARE, ANNI, phonesim and the C2PA soft-binding stack.</p>
+            </div>
+          </div>
+          <div class="btns" style="gap:32px">
+            <a class="link" href="https://www.deepmark.me/docs/api/key-guide">Read the API docs <span class="chev">›</span></a>
+            <a class="link" href="https://www.deepmark.me/docs/open-source/aware">Browse open source <span class="chev">›</span></a>
+          </div>
+        </div>
+
+        <div class="dev-right">
+        <div class="code" data-name="Code card">
+          <div class="code-tabs">
+            <div class="tabs"><span class="on">embed.sh</span><span>detect.sh</span><span>result.json</span></div>
+            <span class="code-note">Adapted from the API quickstart</span>
+          </div>
+          <div class="code-body">
+            <div class="ln"><span class="n">1</span><span class="c-com"># Embed a 32-bit watermark into a WAV file</span></div>
+            <div class="ln"><span class="n">2</span><span><span class="c-cmd">curl</span> -sS -X POST <span class="c-str">"https://app.deepmark.me/client/embed"</span> \</span></div>
+            <div class="ln"><span class="n">3</span><span>  <span class="c-flag">-H</span> <span class="c-str">"X-Client-Api-Key: $DEEPMARK_API_KEY"</span> \</span></div>
+            <div class="ln"><span class="n">4</span><span>  <span class="c-flag">-F</span> <span class="c-str">"file=@input.wav;type=audio/wav"</span> \</span></div>
+            <div class="ln"><span class="n">5</span><span>  <span class="c-flag">-F</span> <span class="c-str">"watermark=11001100110011001100110011001100"</span> \</span></div>
+            <div class="ln"><span class="n">6</span><span>  <span class="c-flag">-F</span> <span class="c-str">"model=$MODEL_ID"</span></span></div>
+            <div class="code-sep"></div>
+            <div class="ln"><span class="n">7</span><span class="c-com"># GET /client/inference-jobs/{job_id}/download</span></div>
+            <div class="ln"><span class="n">8</span><span>{</span></div>
+            <div class="ln"><span class="n">9</span><span>  <span class="c-key">"decision"</span>: <span class="c-bool">true</span>,</span></div>
+            <div class="ln"><span class="n">10</span><span>  <span class="c-key">"extracted_watermark"</span>: [1, 1, 0, 0, 1, 1, 0, 0, …],</span></div>
+            <div class="ln"><span class="n">11</span><span>  <span class="c-key">"error_message"</span>: <span class="c-bool">null</span></span></div>
+            <div class="ln"><span class="n">12</span><span>}</span></div>
+          </div>
+        </div>
+        <div class="formats" data-name="Formats card">
+          <div class="fmt-row">
+            <span class="fmt-k">AUDIO FORMATS</span>
+            <div class="fmt-chips"><span>WAV</span><span>MP3</span><span>FLAC</span><span>OGG</span><span>AIFF</span></div>
+          </div>
+          <div class="fmt-row">
+            <span class="fmt-k">MEDIA</span>
+            <div class="fmt-chips"><span>Audio</span><span>Image</span><span>Video</span><span>Live speech</span></div>
+          </div>
+          <div class="fmt-row">
+            <span class="fmt-k">DEPLOY</span>
+            <div class="fmt-chips"><span>SDK</span><span>REST API</span><span>Customer cloud</span><span>On-prem / VPC</span></div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="band surface" data-name="Testimonials">
+  <div class="frame">
+    <div class="block">
+      <h2 class="h2 lead-w">Licensed and used in production. <span class="mute">From marking generated media to verifying live AI calls.</span></h2>
+      <div class="quotes">
+        <div class="qfeat" data-name="Featured quote / Deepgram">
+          <div class="qfeat-art">
+            <div class="logo-tile"><svg data-name="Deepgram" role="img" aria-label="Deepgram" width="178" height="34" viewBox="0 0 1430 273" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M0 201C36 193.5 43.2 179.1 43.2 139.5V82.5C43.2 42.9 36 28.5 0 21L6.6 0C34.2 5.99999 47.1 5.99999 60 5.99999C70.5 5.99999 81 4.79999 91.2 3.60001C101.4 2.4 111.6 1.2 122.4 1.2C184.5 1.2 231.6 47.4 231.6 111C231.6 174.6 184.5 220.8 122.4 220.8C111.6 220.8 101.4 219.6 91.2 218.4C81 217.2 70.5 216 60 216C47.1 216 34.2 216 6.6 222L0 201ZM122.4 197.1C164.1 197.1 188.4 165 188.4 111C188.4 57 164.1 24.9 122.4 24.9C96.6 24.9 80.4 39 80.4 82.5V139.5C80.4 183 96.6 197.1 122.4 197.1Z" fill="#ffffff"/>
+<path d="M320.482 220.8C276.982 220.8 247.282 188.1 247.282 140.4C247.282 87.3 277.582 55.8 321.082 55.8C358.882 55.8 387.382 81.6 389.482 124.5H280.432C282.382 157.8 301.882 182.4 333.982 182.4C351.982 182.4 369.082 175.5 378.382 156H388.582C380.782 198.9 356.482 220.8 320.482 220.8ZM345.607 106.2C342.082 86.4 330.082 75.9 313.582 75.9C296.482 75.9 284.782 86.925 281.332 106.2H345.607Z" fill="#ffffff"/>
+<path d="M475.462 220.8C431.962 220.8 402.263 188.1 402.263 140.4C402.263 87.3 432.562 55.8 476.062 55.8C513.863 55.8 542.363 81.6 544.463 124.5H435.413C437.363 157.8 456.862 182.4 488.962 182.4C506.962 182.4 524.062 175.5 533.362 156H543.562C535.763 198.9 511.462 220.8 475.462 220.8ZM500.587 106.2C497.062 86.4 485.062 75.9 468.562 75.9C451.463 75.9 439.763 86.925 436.312 106.2H500.587Z" fill="#ffffff"/>
+<path d="M665.843 220.8C640.943 220.8 620.543 209.1 609.743 187.05V232.5C609.743 239.1 612.143 241.5 623.843 243.6L640.343 246.6V268.2H554.543V246.6L564.443 243.6C571.943 241.2 574.343 239.4 574.343 232.8V105.6C574.343 99.9 571.943 97.8 564.443 95.7L552.143 92.4V76.8L598.943 56.1H609.743V89.55C620.543 67.5 640.943 55.8 665.843 55.8C705.743 55.8 735.743 90.9 735.743 138.3C735.743 185.7 705.743 220.8 665.843 220.8ZM609.743 138.3C609.743 171 629.843 192.3 655.343 192.3C680.843 192.3 700.943 171 700.943 138.3C700.943 105.6 680.843 84.3 655.343 84.3C629.843 84.3 609.743 105.6 609.743 138.3Z" fill="#ffffff"/>
+<path d="M823.045 273C796.495 273 772.945 265.8 757.045 253.2L768.895 226.2H774.895C785.845 236.85 802.795 243 823.045 243.15C856.42 243 874.045 226.725 874.195 195.075C862.57 211.425 844.27 220.8 822.895 220.8C780.295 220.8 750.595 185.7 750.595 138.3C750.595 90.9 780.295 55.8 822.895 55.8C845.395 55.8 863.995 65.7 875.695 84.3L888.295 60.6H909.595V192.9C909.595 242.925 878.695 273 823.045 273ZM785.395 138.3C785.395 171.3 805.495 192.6 829.795 192.6C854.095 192.6 874.195 171.3 874.195 138.3C874.195 105.6 854.095 84.3 829.795 84.3C805.495 84.3 785.395 105.6 785.395 138.3Z" fill="#ffffff"/>
+<path d="M933.771 90V60.6H991.971V89.1H1000.67C1002.77 69.6 1012.67 60.6 1031.27 60.6H1054.97V92.4H1032.47C1002.77 92.4 996.171 104.4 996.171 135V186.6H1032.77V216H933.771V186.6H960.771V90H933.771Z" fill="#ffffff"/>
+<path d="M1116.9 220.8C1086 220.8 1064.7 201 1064.7 172.5C1064.7 142.2 1086 124.2 1121.1 124.2H1161.6V110.4C1161.6 92.4 1151.4 82.2 1133.7 82.2C1114.2 82.2 1104 91.8 1103.1 110.4H1070.4C1071.6 77.1 1097.1 55.8 1136.1 55.8C1174.8 55.8 1197 76.2 1197 112.2V216H1167.9V192.6H1159.2C1152.9 211.575 1137.9 220.8 1116.9 220.8ZM1099.8 171C1099.8 185.7 1110 195 1126.5 195C1148.7 195 1161.6 179.7 1161.6 154.5V148.8H1120.5C1107.9 148.8 1099.8 157.8 1099.8 171Z" fill="#ffffff"/>
+<path d="M1226.25 216V60.6H1255.35V84.9H1264.35C1270.05 66.6 1283.55 55.8 1304.85 55.8C1321.05 55.8 1335.75 62.7 1340.55 84.9H1348.35C1354.05 66.6 1367.55 55.8 1388.85 55.8C1409.85 55.8 1429.05 65.7 1429.05 102.6V216H1393.65V111C1393.65 93.3 1386.15 87.6 1373.55 87.6C1354.95 87.6 1345.35 99.9 1345.35 118.8V216H1309.95V111C1309.95 93.3 1302.45 87.6 1289.85 87.6C1271.25 87.6 1261.65 99.9 1261.65 118.8V216H1226.25Z" fill="#ffffff"/>
+</svg></div>
+            <span class="chip">VOICE AI</span>
+          </div>
+          <div class="qfeat-top">
+            <p class="qfeat-q">“As voice AI moves into real conversations at scale, knowing when you’re hearing AI-generated speech builds the trust that makes it all work. DeepMark brings serious research and practical engineering to building that trust, and they’ve been a dependable partner from early design work to production.”</p>
+          </div>
+          <div class="qfeat-foot">
+            <div class="person">
+              <img src="data:image/webp;base64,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" alt="Scott Stephenson">
+              <div><div class="person-n">Scott Stephenson</div><div class="person-r">CEO, Deepgram</div></div>
+            </div>
+            <span class="ph small">[Link to case study]</span>
+          </div>
+        </div>
+        <div class="qstack">
+          <div class="qcard" data-name="Quote / Confident Security">
+            <div class="logo-tile"><svg data-name="Confident Security" role="img" aria-label="Confident Security" width="139" height="24" viewBox="0 0 203 35" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M62.1451 25.6448H54.4849C54.0835 25.6448 53.7359 25.7917 53.4422 26.0854C53.1583 26.3693 53.0163 26.712 53.0163 27.1134C53.0163 27.5148 53.1583 27.8624 53.4422 28.1561C53.7359 28.44 54.0835 28.582 54.4849 28.582H59.9423C60.4905 28.582 60.985 28.7142 61.4255 28.9785C61.8661 29.2428 62.2186 29.6002 62.4829 30.0505C62.7472 30.4911 62.8794 30.9806 62.8794 31.5191C62.8794 32.0576 62.7472 32.552 62.4829 33.0024C62.2186 33.4429 61.8661 33.7954 61.4255 34.0597C60.985 34.324 60.4905 34.4562 59.9423 34.4562H51.5478V32.9877H59.9423C60.3535 32.9877 60.701 32.8457 60.9849 32.5618C61.2689 32.2681 61.4109 31.9205 61.4109 31.5191C61.4109 31.1177 61.2689 30.775 60.9849 30.4911C60.701 30.1974 60.3535 30.0505 59.9423 30.0505H54.4849C53.9464 30.0505 53.452 29.9184 53.0016 29.654C52.5611 29.3897 52.2086 29.0372 51.9443 28.5967C51.6799 28.1463 51.5478 27.6519 51.5478 27.1134C51.5478 26.5749 51.6799 26.0854 51.9443 25.6448C52.2086 25.1945 52.5611 24.8371 53.0016 24.5728C53.452 24.3085 53.9464 24.1763 54.4849 24.1763H62.1451V25.6448Z" fill="#151517"/>
+<path d="M77.3543 25.6448H68.7248V32.9877H77.3543V34.4562H67.2562V24.1763H77.3543V25.6448Z" fill="#151517"/>
+<path d="M91.8635 25.6448H85.7746C85.0991 25.6448 84.5165 25.8113 84.027 26.1441C83.5473 26.4672 83.1752 26.9078 82.9109 27.4659C82.6466 28.0239 82.5144 28.6407 82.5144 29.3163C82.5144 29.9918 82.6466 30.6086 82.9109 31.1667C83.1752 31.7149 83.5473 32.1555 84.027 32.4884C84.5165 32.8212 85.0991 32.9877 85.7746 32.9877H91.8635V34.4562H85.7746C85.0599 34.4562 84.4137 34.324 83.8361 34.0597C83.2584 33.7954 82.7591 33.4282 82.3382 32.9583C81.927 32.4883 81.6088 31.945 81.3836 31.3282C81.1584 30.7016 81.0458 30.031 81.0458 29.3163C81.0458 28.6114 81.1584 27.9505 81.3836 27.3337C81.6088 26.7071 81.927 26.1588 82.3382 25.6889C82.7591 25.2092 83.2585 24.8371 83.8361 24.5728C84.4137 24.3085 85.0599 24.1763 85.7746 24.1763H91.8635V25.6448Z" fill="#151517"/>
+<path d="M97.4281 29.3163C97.4281 29.9918 97.5896 30.6086 97.9127 31.1667C98.2456 31.7149 98.6911 32.1555 99.2491 32.4884C99.8072 32.8212 100.419 32.9877 101.085 32.9877H101.637C102.313 32.9877 102.925 32.8212 103.473 32.4884C104.031 32.1555 104.472 31.7149 104.795 31.1667C105.127 30.6086 105.294 29.9918 105.294 29.3163V24.1763H106.777L106.762 29.3163C106.762 30.031 106.63 30.7016 106.366 31.3282C106.102 31.945 105.734 32.4883 105.265 32.9583C104.795 33.4282 104.246 33.7954 103.62 34.0597C103.003 34.324 102.342 34.4562 101.637 34.4562H101.085C100.38 34.4562 99.7141 34.324 99.0875 34.0597C98.4708 33.7954 97.9274 33.4282 97.4575 32.9583C96.9875 32.4785 96.6204 31.9303 96.356 31.3135C96.0917 30.6869 95.9595 30.0212 95.9595 29.3163V24.1763H97.4281V29.3163Z" fill="#151517"/>
+<path d="M119.209 24.1763C119.884 24.1763 120.501 24.3427 121.059 24.6756C121.617 24.9987 122.058 25.4392 122.381 25.9973C122.714 26.5553 122.88 27.1722 122.88 27.8477C122.88 28.4547 122.743 29.0176 122.469 29.5365C122.205 30.0554 121.838 30.4862 121.368 30.8289C120.908 31.1617 120.384 31.3771 119.796 31.4751L122.88 34.4562H120.898L117.814 31.5191H113.84V30.0652H119.209C119.62 30.0652 119.992 29.9673 120.325 29.7715C120.658 29.5659 120.922 29.2967 121.118 28.9638C121.314 28.6211 121.412 28.2491 121.412 27.8477C121.412 27.4365 121.314 27.0645 121.118 26.7316C120.922 26.3987 120.658 26.1343 120.325 25.9385C119.992 25.7427 119.62 25.6448 119.209 25.6448H113.017V34.4562H111.549V24.1763H119.209Z" fill="#151517"/>
+<path d="M128.886 34.4562H127.417V24.1763H128.886V34.4562Z" fill="#151517"/>
+<path d="M143.989 25.6448H139.057V34.4562H137.588V25.6448H132.657V24.1763H143.989V25.6448Z" fill="#151517"/>
+<path d="M148.839 27.1134C148.839 27.5148 148.937 27.8869 149.133 28.2295C149.329 28.5624 149.593 28.8267 149.926 29.0225C150.269 29.2183 150.641 29.3163 151.042 29.3163H157.249V24.1763H158.717V31.5191C158.717 32.0576 158.551 32.552 158.218 33.0024C157.895 33.4429 157.454 33.7954 156.896 34.0597C156.338 34.324 155.721 34.4562 155.046 34.4562H147.371V32.9877H155.046C155.447 32.9877 155.814 32.924 156.147 32.7967C156.48 32.6597 156.744 32.4786 156.94 32.2534C157.146 32.0282 157.249 31.7834 157.249 31.5191V30.7848H151.042C150.367 30.7848 149.75 30.6184 149.192 30.2855C148.644 29.9526 148.203 29.5121 147.87 28.9638C147.537 28.4057 147.371 27.7889 147.371 27.1134V24.1763H148.839V27.1134Z" fill="#151517"/>
+<path d="M76.106 30.0505H69.4591V28.582H76.106V30.0505Z" fill="#151517"/>
+<path d="M90.8568 0.541237C91.9326 0.541237 93.0789 0.755626 94.2915 1.17095C95.5167 1.58592 96.7362 2.16933 97.9498 2.91785C99.167 3.66864 100.312 4.56541 101.384 5.60677C102.018 6.20691 102.601 6.84734 103.131 7.52795V0.541237H106.349V16.7429H103.131C103.131 16.7429 103.128 15.9585 103.078 15.4593C102.964 14.3243 102.887 13.74 102.399 12.6182L102.398 12.6142L102.396 12.6103C101.912 11.454 101.265 10.3923 100.452 9.42408L100.45 9.42249L100.449 9.42091C99.6268 8.4277 98.7125 7.55275 97.7059 6.7951L97.7024 6.79246L97.699 6.78978C96.6999 6.01391 95.6858 5.38737 94.6569 4.90718L94.6541 4.90584L94.6513 4.9045C93.8759 4.5323 93.1479 4.26591 92.4661 4.10012V16.7429H89.2475V0.541237H90.8568Z" fill="#151517"/>
+<path d="M168.509 0.541237C169.585 0.541237 170.731 0.755625 171.944 1.17095C173.169 1.58592 174.389 2.16933 175.602 2.91785C176.82 3.66864 177.964 4.56541 179.036 5.60677C179.671 6.20691 180.253 6.84735 180.783 7.52795V0.541237H184.002V16.7429H180.783C180.783 16.7429 180.78 15.9585 180.73 15.4593C180.616 14.3243 180.54 13.74 180.052 12.6182L180.05 12.6142L180.049 12.6103C179.565 11.454 178.917 10.3923 178.104 9.42408L178.103 9.42249L178.102 9.42091C177.279 8.4277 176.365 7.55275 175.358 6.7951L175.355 6.79246L175.351 6.78978C174.352 6.01392 173.338 5.38737 172.309 4.90718L172.307 4.90584L172.304 4.9045C171.528 4.5323 170.8 4.26591 170.119 4.10012V16.7429H166.9V0.541237H168.509Z" fill="#151517"/>
+<path d="M67.4392 3.88743H59.0457C58.1638 3.88743 57.4363 4.10309 56.836 4.5113L56.8349 4.51204L56.8338 4.51278C56.2301 4.91934 55.7565 5.47553 55.4142 6.19836C55.0703 6.92418 54.894 7.73437 54.894 8.63876C54.894 9.54235 55.0701 10.3519 55.4133 11.0772C55.7551 11.7854 56.2296 12.3448 56.8384 12.7678C57.4382 13.175 58.1649 13.3901 59.0457 13.3901H67.4392V16.7363H59.0457C57.9279 16.7363 56.8986 16.5292 55.9683 16.1035C55.0512 15.6838 54.2555 15.099 53.586 14.3516L53.5836 14.3489L53.5813 14.3463C52.9303 13.6023 52.4293 12.7447 52.0768 11.7792L52.0763 11.7777L52.0758 11.7763C51.7223 10.7926 51.5478 9.74527 51.5478 8.63876C51.5478 7.54614 51.7224 6.51255 52.0763 5.54264C52.4284 4.56342 52.9292 3.6979 53.5813 2.95267C54.2509 2.18961 55.0484 1.59503 55.9683 1.17405C56.8986 0.748339 57.9279 0.541237 59.0457 0.541237H67.4392V3.88743Z" fill="#151517"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M80.2286 0.541237C81.3335 0.541238 82.3554 0.74882 83.2846 1.17405C84.2038 1.5947 84.9939 2.18847 85.6498 2.95221C86.316 3.69718 86.8244 4.56302 87.1768 5.54324C87.5305 6.51298 87.7051 7.54636 87.7051 8.63876C87.7051 9.74527 87.5306 10.7926 87.1771 11.7763L87.1766 11.7777L87.176 11.7792C86.8229 12.7465 86.3137 13.605 85.6477 14.3491C84.9915 15.0983 84.2019 15.6837 83.2846 16.1035C82.3554 16.5287 81.3335 16.7363 80.2286 16.7363H76.0391C74.9212 16.7363 73.8919 16.5292 72.9616 16.1035C72.0445 15.6838 71.2489 15.099 70.5793 14.3516L70.577 14.3489L70.5747 14.3463C69.9237 13.6023 69.4227 12.7447 69.0702 11.7792L69.0697 11.7777L69.0691 11.7763C68.7156 10.7926 68.5411 9.74527 68.5411 8.63876C68.5411 7.54622 68.7157 6.5127 69.0696 5.54285C69.4217 4.56354 69.9225 3.69796 70.5747 2.95267C71.2443 2.18961 72.0417 1.59503 72.9616 1.17405C73.8919 0.748339 74.9212 0.541237 76.0391 0.541237H80.2286ZM76.0391 3.88743C75.1572 3.88743 74.4297 4.10309 73.8294 4.5113L73.8283 4.51204L73.8272 4.51278C73.2235 4.91934 72.7499 5.47553 72.4075 6.19836C72.0637 6.92418 71.8873 7.73437 71.8873 8.63876C71.8873 9.54235 72.0634 10.3519 72.4066 11.0772C72.7484 11.7854 73.2229 12.3448 73.8316 12.7678C74.4315 13.175 75.1583 13.3901 76.0391 13.3901H80.2286C81.1108 13.3901 81.8286 13.1744 82.4122 12.7695L82.4145 12.7678L82.4168 12.7663C83.0387 12.3434 83.5104 11.7863 83.8367 11.0834L83.8387 11.0792C84.1825 10.3533 84.3589 9.54314 84.3589 8.63876C84.3589 7.73437 84.1825 6.92418 83.8387 6.19836L83.8368 6.19445L83.835 6.19047C83.5085 5.47466 83.0388 4.92182 82.4238 4.51591L82.4179 4.51204L82.4122 4.50805C81.8286 4.10315 81.1108 3.88743 80.2286 3.88743H76.0391Z" fill="#151517"/>
+<path d="M123.917 3.88743H111.238V6.96568H122.075V10.3119H111.238V16.7363H107.892V0.541237H123.917V3.88743Z" fill="#151517"/>
+<path d="M128.806 16.7363H125.46V0.541237H128.806V16.7363Z" fill="#151517"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M140.836 0.541237C141.94 0.541237 142.962 0.748548 143.89 1.17321C144.823 1.59332 145.622 2.18697 146.279 2.95221C146.945 3.69699 147.453 4.5626 147.806 5.5425C148.16 6.51245 148.334 7.54608 148.334 8.63876C148.334 9.74527 148.16 10.7926 147.806 11.7763L147.806 11.7777L147.805 11.7792C147.452 12.7464 146.943 13.6048 146.277 14.3489C145.619 15.0997 144.821 15.6851 143.89 16.1043C142.962 16.529 141.94 16.7363 140.836 16.7363H130.348V0.541237H140.836ZM133.694 13.3901H140.836C141.718 13.3901 142.446 13.1745 143.046 12.7663C143.668 12.3434 144.139 11.7863 144.466 11.0834L144.467 11.0813L144.468 11.0792C144.812 10.3533 144.988 9.54314 144.988 8.63876C144.988 7.73437 144.812 6.92418 144.468 6.19836L144.466 6.19445L144.464 6.19047C144.138 5.47465 143.668 4.92182 143.053 4.51591L143.049 4.51362L143.046 4.5113C142.446 4.10309 141.718 3.88743 140.836 3.88743H133.694V13.3901Z" fill="#151517"/>
+<path d="M165.347 3.88743H153.223V6.96568H163.527V10.3119H153.223V13.3901H165.347V16.7363H149.876V0.541237H165.347V3.88743Z" fill="#151517"/>
+<path d="M202.803 3.88743H195.842V16.7363H192.495V3.88743H185.534V0.541237H202.803V3.88743Z" fill="#151517"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M51.5258 20.0983H158.884V20.82H51.5258V20.0983Z" fill="#151517"/>
+<path d="M30.0797 0.000317131C38.1665 0.0515332 44.7062 6.62287 44.7062 14.7216V16.3454H42.3969V14.7216C42.3969 7.86649 36.8397 2.30928 29.9845 2.30928H14.7216C7.86649 2.30928 2.30928 7.86649 2.30928 14.7216V20.2783C2.30928 27.1335 7.86649 32.6907 14.7216 32.6907H29.9845C36.8397 32.6907 42.3969 27.1335 42.3969 20.2783V18.6546H44.7062V20.2783C44.7062 28.4089 38.1151 35 29.9845 35H14.7216C6.62287 35 0.0515328 28.4603 0.000317131 20.3736L0 20.2783V14.7216C0 6.62287 6.53972 0.0515325 14.6264 0.000317131L14.7216 0H29.9845L30.0797 0.000317131ZM30.2732 5.7732C35.0559 5.7732 38.933 9.65032 38.933 14.433V16.3454H36.6237V14.433C36.6237 10.9257 33.7805 8.08247 30.2732 8.08247H14.3969C10.8896 8.08247 8.04639 10.9257 8.04639 14.433V20.567C8.04639 24.0743 10.8896 26.9175 14.3969 26.9175H30.2732C33.7805 26.9175 36.6237 24.0743 36.6237 20.567V18.6546H38.933V20.567C38.933 25.3497 35.0559 29.2268 30.2732 29.2268H14.3969L14.3409 29.2266C9.60266 29.1966 5.76729 25.3613 5.73729 20.623L5.73711 20.567V14.433C5.73711 9.66899 9.58401 5.80349 14.3409 5.77337L14.3969 5.7732H30.2732ZM28.8299 11.5464C31.2212 11.5464 33.1598 13.485 33.1598 15.8763V16.3454H30.8505V15.8763C30.8505 14.769 29.9599 13.8698 28.856 13.8558L28.8299 13.8557H15.8402C14.7242 13.8557 13.8196 14.7603 13.8196 15.8763V19.1237C13.8196 20.2397 14.7242 21.1443 15.8402 21.1443H28.8299C29.9459 21.1443 30.8505 20.2397 30.8505 19.1237V18.6546H33.1598V19.1237L33.1594 19.1797C33.1297 21.5266 31.2328 23.4235 28.8859 23.4533L28.8299 23.4536H15.8402L15.7843 23.4533C13.4373 23.4235 11.5404 21.5266 11.5107 19.1797L11.5103 19.1237V15.8763C11.5103 13.485 13.4489 11.5464 15.8402 11.5464H28.8299Z" fill="#151517"/>
+</svg></div>
+            <p class="qcard-q">“DeepMark’s real-time audio watermarking delivered the robustness we needed without impacting audio quality. It runs with low latency and has remained reliable throughout integration, testing, production use, and real-world conditions.”</p>
+            <div class="person">
+              <img src="data:image/webp;base64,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" alt="Jonathan Mortensen">
+              <div><div class="person-n">Jonathan Mortensen, PhD</div><div class="person-r">CEO, Confident Security</div></div>
+            </div>
+          </div>
+          <div class="qcard" data-name="Quote / Pencil">
+            <div class="logo-tile"><svg data-name="Pencil" role="img" aria-label="Pencil" width="70" height="28" viewBox="0 0 102 41" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M16.3465 7.30974C14.8943 6.57522 13.0514 6.20354 10.8666 6.20354C10.8666 6.20354 3.73913 6.20797 1.02582 6.21239L5.91066 11.0885V11.0796H10.5646C12.1144 11.0796 13.229 11.4071 13.8774 12.0531C14.5346 12.708 14.8544 13.6018 14.8544 14.7876C14.8544 15.9735 14.5346 16.8319 13.8774 17.4867C13.229 18.1327 12.1144 18.4602 10.5646 18.4602H5.91954V18.4513H5.91066V13.708L0 7.77876V32.5929H5.91954V23.3319H10.8666C13.1047 23.3319 14.9787 22.9381 16.4308 22.1637C17.8963 21.3805 18.9932 20.3274 19.6904 19.0265C20.3831 17.7434 20.7295 16.3142 20.7295 14.7832C20.7295 13.177 20.3654 11.7035 19.6504 10.4071C18.9266 9.09735 17.8119 8.0531 16.3465 7.30974Z" fill="#151517"/>
+<path d="M28.7051 12.5708C23.8825 14.0442 20.6407 18.9735 21.3779 24.2168C21.7775 27.0796 23.1408 29.4292 25.4856 31.1283C28.6652 33.4336 32.1378 33.9204 35.7926 32.3982C38.1107 31.4336 39.7493 29.6858 40.9483 27.5177C41.1437 27.1637 41.3169 26.7965 41.5167 26.3982H41.2281C39.3718 26.3982 37.5156 26.3982 35.6594 26.3982C35.4862 26.3982 35.3707 26.4425 35.2597 26.5841C34.4071 27.6637 33.3058 28.2478 31.9114 28.2478C30.3704 28.2478 29.0382 27.7832 28.0346 26.5708C27.5461 25.9779 27.2619 25.292 27.1509 24.5044H27.4351C32.2267 24.5044 37.0227 24.5044 41.8143 24.5044C41.9786 24.5044 42.0718 24.4779 42.0807 24.292C42.0852 24.146 42.1251 24.0044 42.1384 23.8628C42.2761 22.2876 42.0985 20.7478 41.5967 19.2522C39.6605 13.4867 33.7898 11.0221 28.7051 12.5752V12.5708ZM27.2264 20.4956C27.3685 19.8363 27.6438 19.2566 28.0612 18.7522C28.8694 17.7743 29.9352 17.2655 31.1831 17.146C32.5064 17.0221 33.7321 17.3142 34.7845 18.1593C35.5306 18.7566 36.0013 19.5354 36.2367 20.4956H27.2264Z" fill="#151517"/>
+<path d="M62.9123 16.9779C62.3839 15.2788 61.4113 13.885 59.746 13.031C57.8587 12.0619 55.8426 11.9027 53.7777 12.3628C52.3699 12.6726 51.2064 13.3584 50.4382 14.5708C50.4293 14.5841 50.4071 14.5929 50.3627 14.6239V13.6372C50.3627 13.6372 50.3627 13.5885 50.3627 13.4336V12.4602H44.1812V32.6062H50.3671C50.3671 32.4956 50.3671 32.4071 50.3671 32.3186C50.3671 28.7301 50.3627 25.1416 50.376 21.5487C50.376 21.0487 50.4338 20.5398 50.5403 20.0531C50.7579 19.0664 51.3175 18.3097 52.3433 17.9381C52.965 17.7124 53.6089 17.6726 54.2617 17.7257C55.4207 17.823 56.2689 18.3584 56.7396 19.3982C57.0505 20.0885 57.1571 20.8186 57.1571 21.5619C57.1615 25.1593 57.1571 28.7566 57.1571 32.3496C57.1571 32.4336 57.1571 32.5221 57.1571 32.6062H63.352C63.352 32.531 63.352 32.4734 63.352 32.4115C63.352 28.2301 63.352 24.0442 63.352 19.8628C63.352 18.885 63.2098 17.9248 62.9212 16.9823L62.9123 16.9779Z" fill="#151517"/>
+<path d="M72.1403 18.7522C72.9485 17.7743 74.0143 17.2655 75.2621 17.146C76.5855 17.0221 77.8111 17.3142 78.8636 18.1593C79.6096 18.7566 80.0804 19.5354 80.3157 20.4956H86.0221C85.9333 20.0752 85.8178 19.6593 85.6802 19.2478C83.744 13.4823 77.8733 11.0177 72.7886 12.5708C67.9659 14.0442 64.7242 18.9735 65.4614 24.2168C65.861 27.0796 67.2243 29.4292 69.5691 31.1283C72.7487 33.4336 76.2213 33.9204 79.8761 32.3982C82.1942 31.4336 83.8328 29.6858 85.0318 27.5177C85.2272 27.1637 85.4004 26.7965 85.6002 26.3982H85.3116C83.4553 26.3982 81.5991 26.3982 79.7429 26.3982C79.5697 26.3982 79.4542 26.4425 79.3432 26.5841C78.4906 27.6637 77.3893 28.2478 75.9949 28.2478C74.4539 28.2478 73.1217 27.7832 72.1181 26.5708C71.6296 25.9779 71.3809 25.2832 71.2344 24.5044C70.8702 22.5841 71.3098 20.5 71.3098 20.5C71.4519 19.8407 71.7273 19.2611 72.1447 18.7566L72.1403 18.7522Z" fill="#151517"/>
+<g>
+<path d="M93.0918 5.90265C91.9949 4.89381 90.232 4.82301 89.064 5.75221C88.3802 6.29646 88.016 7 88.0027 7.75221C88.0027 8.46018 88.1848 8.98673 88.54 9.45575C89.5747 10.8274 91.6574 11.0442 92.9941 9.92478C94.2642 8.86283 94.3086 7.0177 93.0918 5.90265Z" fill="#151517"/>
+<path d="M88.0382 17.3097V32.5929H93.9666V12.7965H88.0382V17.3097Z" fill="#151517"/>
+</g>
+<path d="M96.0804 6.20796V32.5929H102V6.20796H96.0804Z" fill="#151517"/>
+</svg></div>
+            <p class="qcard-q">“DeepMark helps us give brands confidence in AI-generated content. Invisible watermarking, deployed privately in our own environment, with a team that's responsive, transparent, and moves at startup speed. Exactly the partner we wanted.”</p>
+            <div class="person">
+              <img src="data:image/webp;base64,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" alt="Arjun Gupta">
+              <div><div class="person-n">Arjun Gupta</div><div class="person-r">Product Manager, Pencil</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- USE CASES -->
+<section class="band" data-name="Use cases">
+  <div class="frame">
+    <div class="block">
+      <h2 class="h2 lead-w">Where verifiable media matters most. <span class="mute">The same embed-and-verify flow, applied where trust, or the law, makes it non-negotiable.</span></h2>
+      <div class="ucgrid">
+        <div class="uc">
+          <div class="uc-top"><span class="uc-n">01</span><span class="uc-tag">MARKING</span></div>
+          <h3 class="h4">Generative AI &amp; voice platforms</h3>
+          <p class="small">Imperceptible marking at generation, watermarks that link to certificates and provenance records, and detection that produces clear results.</p>
+        </div>
+        <div class="uc">
+          <div class="uc-top"><span class="uc-n">02</span><span class="uc-tag">AUTHENTICATION</span></div>
+          <h3 class="h4">Contact centers &amp; support</h3>
+          <p class="small">Verified agents on every inbound and outbound call, embedded once at the platform level and checked on the enterprise side.</p>
+        </div>
+        <div class="uc">
+          <div class="uc-top"><span class="uc-n">03</span><span class="uc-tag">AUTHENTICATION</span></div>
+          <h3 class="h4">Banks &amp; insurers</h3>
+          <p class="small">Fraud alerts, account servicing, collections, the calls scammers impersonate most. Verified calls give customers a reason to stay on the line.</p>
+        </div>
+        <div class="uc">
+          <div class="uc-top"><span class="uc-n">04</span><span class="uc-tag">AUTHENTICATION</span></div>
+          <h3 class="h4">Healthcare</h3>
+          <p class="small">Authorization proven in the audio, plus a forensic identity payload for after-the-fact audit.</p>
+        </div>
+        <div class="uc">
+          <div class="uc-top"><span class="uc-n">05</span><span class="uc-tag">AUTHENTICATION</span></div>
+          <h3 class="h4">Telecom platforms</h3>
+          <p class="small">An agent identity that survives VoIP, codecs and the phone network, and can be verified in the network itself.</p>
+        </div>
+        <div class="uc">
+          <div class="uc-top"><span class="uc-n">06</span><span class="uc-tag">PROVENANCE</span></div>
+          <h3 class="h4">Media production</h3>
+          <p class="small">Invisible audio and video tagging that persists through transcoding, format shifts and global distribution, so every version stays linked to its source.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECURITY & COMPLIANCE -->
+<section class="band" data-name="Security and compliance">
+  <div class="frame">
+    <div class="block">
+      <div class="sec">
+        <div class="sec-copy">
+          <span class="label">SECURITY &amp; COMPLIANCE</span>
+          <h2 class="h2">Your content never leaves your network. <span class="mute">Deploy DeepMark in your own infrastructure and meet EU AI Act Article 50 transparency obligations.</span></h2>
+          <a class="link" href="https://www.deepmark.me/blog/the-final-eu-ai-transparency-code-raises-the-bar-for-generative-audio">Read about the EU AI transparency code <span class="chev">›</span></a>
+        </div>
+        <div class="facts">
+          <div class="fact">
+            <span class="icon-tile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00838a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg></span>
+            <p class="small"><b>Inside your perimeter.</b> DeepMark ships as an SDK that runs on-prem or in your own cloud. Content is marked and verified where it already lives.</p>
+          </div>
+          <div class="fact">
+            <span class="icon-tile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00838a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="1"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
+            <p class="small"><b>Nothing sent, nothing retained.</b> Same models, same speed, on hardware you already run.</p>
+          </div>
+          <div class="fact">
+            <span class="icon-tile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00838a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="1"/></svg></span>
+            <p class="small"><b>Evidence for Article 50.</b> Machine-readable marking, the detection to prove it, and the evidence to back it up. DeepMark supports compliance; the legal obligation remains with the provider.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="band surface" id="request-demo" data-name="Final CTA">
+  <div class="frame">
+    <div class="cta">
+      <div class="cta-l">
+        <h2 class="h2">Make your AI media verifiable. <span class="mute">Talk to the team about marking, detection or voice authentication.</span></h2>
+        <div class="btns">
+          <a class="btn primary" href="#request-demo">Request a demo <span class="chev">›</span></a>
+          <a class="btn outline" href="https://www.deepmark.me/docs/vigil/overview">Read the docs</a>
+        </div>
+      </div>
+      <div class="cta-r">
+        <div class="cta-col">
+          <span class="icon-tile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00838a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>
+          <b class="person-n">Test it on your own media</b>
+          <p class="small">Request a demo and we’ll set up evaluation access, so you can test embedding and detection on your own audio, images and video.</p>
+        </div>
+        <div class="cta-col">
+          <span class="icon-tile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00838a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12l4 4v12H4z"/><path d="M8 12h8M8 16h5"/></svg></span>
+          <b class="person-n">Start with the docs</b>
+          <p class="small">The Vigil SDK guide, the Client API and our open-source tools, with code samples from embedding to verification.</p>
+          <a class="link" href="https://www.deepmark.me/docs/vigil/overview">View the docs <span class="chev">›</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="band surface" data-name="Footer">
+  <div class="frame">
+    <div class="foot">
+      <div class="fcol">
+        <a class="brand" href="https://www.deepmark.me/">
+          <svg data-name="DeepMark mark" role="img" aria-label="DeepMark mark" width="28" height="28" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M130 86.9586L309.135 179.69V259.014L130 166.655V86.9586Z" fill="#00838a"/>
+<path d="M236.821 135L381.355 210.786V135L236.821 54V135Z" fill="#00838a"/>
+<path d="M130 174.103L202.88 211.903V366.734L130 406.024V174.103Z" fill="#00838a"/>
+<path d="M309.135 266.834L381.355 304.821V358.448L209.102 459V369.714L309.135 316.086V266.834Z" fill="#00838a"/>
+</svg>
+          <span class="brand-name">DeepMark</span>
+        </a>
+        <p class="small" style="max-width:260px">Mark what you generate. Prove what you ship.</p>
+      </div>
+      <div class="fcol">
+        <span class="fhead">Products</span>
+        <a href="#products">Content marking &amp; detection</a>
+        <a href="#products">Voice agent authentication</a>
+        <a href="https://www.deepmark.me/docs/vigil/overview">Vigil SDK</a>
+      </div>
+      <div class="fcol">
+        <span class="fhead">Developers</span>
+        <a href="https://www.deepmark.me/docs/vigil/overview">Docs</a>
+        <a href="https://www.deepmark.me/docs/api/key-guide">API</a>
+        <a href="https://www.deepmark.me/docs/open-source/aware">Open source</a>
+        <a href="https://app.deepmark.me">Sign in</a>
+      </div>
+      <div class="fcol">
+        <span class="fhead">Company</span>
+        <a href="https://www.deepmark.me/company">About</a>
+        <a href="https://www.deepmark.me/blog">Blog</a>
+        <a href="https://www.deepmark.me/contact">Contact</a>
+      </div>
+      <div class="fcol">
+        <span class="fhead">Legal</span>
+        <a class="ph" href="#">[Privacy]</a>
+        <a class="ph" href="#">[Terms]</a>
+      </div>
+    </div>
+    <div class="rule"></div>
+    <div class="fbottom">
+      <span>© 2026 DeepMark Inc. All rights reserved.</span>
+      <span class="supported"><img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAwXzEwMDlfMjIwOCkiPgo8cGF0aCBkPSJNMjQgMEgwVjI0SDI0VjBaIiBmaWxsPSIjRkI2NTFFIi8+CjxwYXRoIGQ9Ik0xMS4xOTE3IDEzLjU2OTVMNy4wNzIyNyA1Ljg1MjU0SDguOTU0OUwxMS4zNzgxIDEwLjczNjJDMTEuNDE1NCAxMC44MjMyIDExLjQ1ODkgMTAuOTEzMyAxMS41MDg2IDExLjAwNjVDMTEuNTU4MyAxMS4wOTk3IDExLjYwMTggMTEuMTk2IDExLjYzOTEgMTEuMjk1NEMxMS42NjM5IDExLjMzMjcgMTEuNjgyNiAxMS4zNjY5IDExLjY5NSAxMS4zOTc5QzExLjcwNzQgMTEuNDI5IDExLjcxOTggMTEuNDU3IDExLjczMjMgMTEuNDgxOEMxMS43OTQ0IDExLjYwNjEgMTEuODUwMyAxMS43MjcyIDExLjkgMTEuODQ1M0MxMS45NDk3IDExLjk2MzQgMTEuOTkzMiAxMi4wNzIxIDEyLjAzMDUgMTIuMTcxNUMxMi4xMjk5IDExLjk2MDIgMTIuMjM4NyAxMS43MzM1IDEyLjM1NjcgMTEuNDkxMUMxMi40NzQ4IDExLjI0ODggMTIuNTk1OSAxMC45OTcyIDEyLjcyMDIgMTAuNzM2MkwxNS4xODA3IDUuODUyNTRIMTYuOTMyOEwxMi43NzYxIDEzLjY2MjdWMTguNjM5NkgxMS4xOTE3VjEzLjU2OTVaIiBmaWxsPSJ3aGl0ZSIvPgo8L2c+CjxkZWZzPgo8Y2xpcFBhdGggaWQ9ImNsaXAwXzEwMDlfMjIwOCI+CjxyZWN0IHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgZmlsbD0id2hpdGUiLz4KPC9jbGlwUGF0aD4KPC9kZWZzPgo8L3N2Zz4K" width="16" height="16" alt="Y Combinator">Supported by Y Combinator · Innovation Fund of Montenegro · Katapult Accelerator</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

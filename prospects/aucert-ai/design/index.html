@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>Aucert - Mobile app verification for every build</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* color */
+  --ink:#090b0c;
+  --muted:#46565a;
+  --soft:#6b797c;
+  --faint:#b9c2c4;
+  --surface:#f9fbfb;
+  --frame:#f1f3f3;
+  --line:#e3e7e7;
+  --white:#ffffff;
+  --green:#00782e;
+  --green-deep:#007026;
+  --green-bright:#00c950;
+  --green-tint:#f0fdf4;
+  --red:#b91c1c;
+  --red-tint:#fef2f2;
+  --amber:#b45309;
+  --amber-tint:#fffbeb;
+  --dark-muted:#8f9b9e;
+  --dark-line:#22282a;
+
+  /* spacing (4/8 based) */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px;
+  --s10:40px; --s12:48px; --s16:64px; --s20:80px; --s30:120px; --s40:160px; --s50:200px;
+
+  /* type scale */
+  --t12:12px; --t14:14px; --t16:16px; --t20:20px; --t24:24px; --t32:32px;
+  --t44:44px; --t60:60px; --t80:80px;
+
+  /* radii */
+  --r8:8px; --r12:12px; --r16:16px; --r24:24px; --r40:40px; --pill:9999px;
+
+  --col:1040px;
+  --wide:1120px;
+  --sans:'Inter',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);color:var(--ink);background:var(--white);font-size:var(--t16);line-height:1.5;-webkit-font-smoothing:antialiased;width:1440px}
+a{color:inherit;text-decoration:none}
+img{display:block}
+
+/* ---------- shared ---------- */
+.col{width:var(--col);display:flex;flex-direction:column}
+.wide{width:var(--wide);display:flex;flex-direction:column}
+.section{display:flex;flex-direction:column;align-items:center;padding:var(--s40) 0}
+.band{background:var(--surface)}
+.label{font-family:var(--mono);font-size:var(--t12);line-height:16px;font-weight:500;letter-spacing:0.04em;color:var(--muted)}
+.label-green{color:var(--green-deep)}
+.h2{font-size:var(--t44);line-height:1.1;font-weight:600;letter-spacing:-0.02em}
+.lead{font-size:var(--t20);line-height:1.5;color:var(--muted)}
+.body{font-size:var(--t16);line-height:1.5;color:var(--muted)}
+.grey{color:var(--soft)}
+.green{color:var(--green-deep)}
+.btn{display:inline-flex;align-items:center;gap:var(--s2);height:48px;padding:0 var(--s6);border-radius:var(--pill);font-size:var(--t16);font-weight:600;line-height:1;white-space:nowrap}
+.btn-primary{background:var(--green);color:var(--green-tint)}
+.btn-secondary{background:var(--frame);color:var(--ink)}
+.btn-white{background:var(--white);color:var(--ink)}
+.btn-sm{height:40px;padding:0 var(--s5);font-size:var(--t14)}
+.link{display:inline-flex;align-items:center;gap:var(--s2);color:var(--green);font-weight:600;font-size:var(--t16)}
+.frame{background:var(--frame);border-radius:var(--r40);padding:var(--s10);display:flex;flex-direction:column}
+.window{background:var(--white);border-radius:var(--r24);display:flex;flex-direction:column;overflow:hidden}
+.tag{white-space:nowrap;flex:none;display:inline-flex;align-items:center;height:24px;padding:0 var(--s2);border-radius:var(--r8);font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:0.04em;line-height:1}
+.tag-red{background:var(--red-tint);color:var(--red)}
+.tag-green{background:var(--green-tint);color:var(--green-deep)}
+.tag-grey{background:var(--frame);color:var(--muted)}
+.tag-amber{background:var(--amber-tint);color:var(--amber)}
+.illus{display:flex;justify-content:flex-end;padding-top:var(--s4)}
+.illus span{font-family:var(--mono);font-size:var(--t12);letter-spacing:0.04em;color:var(--muted);line-height:16px}
+.dot{width:8px;height:8px;border-radius:var(--pill);background:var(--green-bright);flex:none}
+
+/* ---------- nav ---------- */
+.nav{display:flex;justify-content:center;border-bottom:1px solid var(--line);background:var(--white)}
+.nav-in{width:var(--wide);height:72px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:var(--s3)}
+.brand img{width:32px;height:32px;border-radius:var(--r8)}
+.wordmark{font-size:var(--t20);font-weight:700;letter-spacing:-0.02em;line-height:1}
+.nav-links{display:flex;gap:var(--s8)}
+.nav-links a{font-size:var(--t16);font-weight:500;color:var(--muted)}
+.nav-right{display:flex;align-items:center;gap:var(--s6)}
+.nav-right .quiet{font-size:var(--t14);font-weight:500;color:var(--muted)}
+
+/* ---------- hero ---------- */
+.hero{display:flex;flex-direction:column;align-items:center;padding:var(--s30) 0 0}
+.pill-note{display:inline-flex;align-items:center;gap:var(--s3);height:36px;padding:0 var(--s4) 0 var(--s2);border-radius:var(--pill);background:var(--frame);font-size:var(--t14);font-weight:500;color:var(--muted)}
+.yc{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:5px;background:#f26522;color:var(--white);font-size:12px;font-weight:700;line-height:1}
+.pill-note b{color:var(--ink);font-weight:600}
+.pill-sep{width:1px;height:14px;background:var(--faint)}
+.h1{display:flex;flex-direction:column;align-items:center;gap:var(--s2);padding-top:var(--s8)}
+.h1-line{display:flex;align-items:center;gap:var(--s5);font-size:var(--t80);line-height:1;font-weight:600;letter-spacing:-0.025em;white-space:nowrap}
+.h1-tile{width:72px;height:72px;border-radius:var(--r16);overflow:hidden;flex:none}
+.h1-tile img{width:72px;height:72px;object-fit:cover}
+.h1-pair{display:flex;gap:var(--s2)}
+.hero-sub{width:760px;text-align:center;padding-top:var(--s8);font-size:var(--t20);line-height:1.5;color:var(--muted)}
+.hero-cta{display:flex;gap:var(--s3);padding-top:var(--s10)}
+.hero-frame{width:var(--wide);margin-top:var(--s20)}
+
+/* console mock */
+.console{display:flex;flex-direction:row}
+.c-side{width:208px;flex:none;background:var(--surface);border-right:1px solid var(--line);padding:var(--s5) var(--s4);display:flex;flex-direction:column;gap:var(--s5)}
+.c-app{display:flex;align-items:center;gap:var(--s3)}
+.c-app-icon{width:32px;height:32px;border-radius:var(--r8);background:#fde2e1;display:flex;align-items:center;justify-content:center;font-size:var(--t12);font-weight:700;color:#c2410c}
+.c-app-name{display:flex;flex-direction:column}
+.c-app-name b{font-size:13px;font-weight:600;line-height:16px}
+.c-app-name span{font-size:11px;color:var(--soft);line-height:14px}
+.c-group{display:flex;flex-direction:column;gap:2px}
+.c-group-title{font-size:11px;color:var(--soft);font-weight:500;padding:0 var(--s2) var(--s1)}
+.c-item{font-size:13px;color:var(--muted);padding:6px var(--s2);border-radius:var(--r8);line-height:16px;display:flex;justify-content:space-between;align-items:center}
+.c-item.on{background:var(--white);color:var(--ink);font-weight:600;border:1px solid var(--line)}
+.c-count{font-family:var(--mono);font-size:11px;color:var(--red);font-weight:600}
+.c-main{flex:1;display:flex;flex-direction:column;padding:var(--s6) var(--s8) var(--s8);gap:var(--s6)}
+.c-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:var(--s5);border-bottom:1px solid var(--line)}
+.c-title{display:flex;flex-direction:column;gap:var(--s1)}
+.c-title b{font-size:var(--t20);font-weight:600;letter-spacing:-0.01em;line-height:28px}
+.c-title span{font-size:13px;color:var(--soft);line-height:16px}
+.c-gate{display:flex;align-items:center;gap:var(--s3)}
+.gate{display:inline-flex;align-items:center;gap:var(--s2);height:32px;padding:0 var(--s3);border-radius:var(--pill);background:var(--red-tint);color:var(--red);font-family:var(--mono);font-size:var(--t12);font-weight:600;letter-spacing:0.04em}
+.gate-dot{width:8px;height:8px;border-radius:var(--pill);background:var(--red)}
+.c-progress{display:flex;flex-direction:column;gap:6px;width:160px}
+.c-progress span{font-size:11px;color:var(--soft);line-height:14px;text-align:right}
+.bar{height:6px;border-radius:var(--pill);background:var(--frame);display:flex}
+.bar i{display:block;height:6px;border-radius:var(--pill);background:var(--ink)}
+.c-body{display:flex;gap:var(--s6)}
+.c-left{flex:1;display:flex;flex-direction:column;gap:var(--s5)}
+.c-stats{display:flex;gap:var(--s3)}
+.c-stat{flex:1;border:1px solid var(--line);border-radius:var(--r12);padding:var(--s3) var(--s4);display:flex;flex-direction:column;gap:2px}
+.c-stat b{font-size:var(--t24);font-weight:600;letter-spacing:-0.02em;line-height:32px}
+.c-stat span{font-size:var(--t12);color:var(--muted);line-height:16px}
+.c-stat.pass b{color:var(--green-deep)}
+.c-stat.fail{background:var(--red-tint);border-color:#f7d4d4}
+.c-stat.fail b{color:var(--red)}
+.c-meta{display:flex;gap:var(--s5);font-size:var(--t12);color:var(--muted)}
+.c-meta b{color:var(--ink);font-weight:600}
+.table{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r12);overflow:hidden}
+.tr{display:flex;align-items:center;height:36px;padding:0 var(--s4);border-top:1px solid var(--line);font-size:13px}
+.tr:first-child{border-top:0;background:var(--surface);font-family:var(--mono);font-size:11px;letter-spacing:0.04em;color:var(--soft);font-weight:500}
+.tr .n{flex:1}
+.tr .v{width:72px;text-align:right;font-variant-numeric:tabular-nums}
+.tr .red{color:var(--red);font-weight:600}
+.c-bench{display:flex;align-items:center;justify-content:space-between;padding:var(--s3) var(--s4);background:var(--surface);border-radius:var(--r12)}
+.c-avs{display:flex;gap:6px}
+.c-avs img{width:28px;height:28px;border-radius:var(--r8)}
+.c-right{width:320px;flex:none;display:flex;flex-direction:column;gap:var(--s3)}
+.finding{border:1px solid #f2c9c9;border-radius:var(--r16);padding:var(--s5);display:flex;flex-direction:column;gap:var(--s3);background:var(--white)}
+.finding-top{display:flex;justify-content:space-between;align-items:center}
+.finding p{font-size:var(--t16);line-height:1.4;font-weight:600;letter-spacing:-0.01em}
+.who{display:flex;align-items:center;gap:var(--s2);font-size:var(--t12);color:var(--muted)}
+.who img{width:24px;height:24px;border-radius:6px}
+.decide{background:var(--surface);border-radius:var(--r16);padding:var(--s4);display:flex;flex-direction:column;gap:var(--s3)}
+.decide-label{font-size:var(--t12);color:var(--muted);font-weight:500}
+.decide-btns{display:flex;gap:var(--s2)}
+.mini{flex:1;height:36px;padding:0 var(--s3);border-radius:var(--pill);display:flex;align-items:center;justify-content:center;font-size:var(--t12);font-weight:600;white-space:nowrap}
+.mini-ghost{background:var(--white);border:1px solid var(--line);color:var(--ink)}
+.mini-ink{background:var(--ink);color:var(--white)}
+
+/* ---------- sample scan ---------- */
+.statement{font-size:var(--t44);line-height:1.15;font-weight:600;letter-spacing:-0.02em}
+.stats4{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s4);padding-top:var(--s16)}
+.stat-tile{background:var(--frame);border-radius:var(--r24);padding:var(--s8) var(--s6);display:flex;flex-direction:column;gap:var(--s10)}
+.stat-num{font-size:var(--t60);line-height:1;font-weight:600;letter-spacing:-0.03em}
+.stat-num small{font-size:var(--t32);letter-spacing:-0.02em}
+.stat-cap{display:flex;flex-direction:column;gap:var(--s1)}
+.stat-cap b{font-size:var(--t16);font-weight:600;line-height:1.4}
+.stat-cap span{font-size:var(--t14);color:var(--muted);line-height:1.4}
+.scan-foot{display:flex;justify-content:space-between;align-items:center;padding-top:var(--s8)}
+
+/* ---------- how it works ---------- */
+.sec-head{display:flex;flex-direction:column;gap:var(--s4);align-items:center;text-align:center}
+.sec-head .lead{width:600px}
+.steps{display:flex;flex-direction:column;gap:var(--s20);padding-top:var(--s20)}
+.step{display:flex;align-items:center;gap:var(--s12)}
+.step-copy{width:420px;flex:none;display:flex;flex-direction:column;gap:var(--s4)}
+.step-title{font-size:var(--t32);line-height:1.15;font-weight:600;letter-spacing:-0.02em}
+.step-vis{flex:1;min-width:0}
+.step-vis .frame{padding:var(--s8);border-radius:var(--r40)}
+.panel{background:var(--white);border-radius:var(--r24);padding:var(--s6);display:flex;flex-direction:column;gap:var(--s4)}
+.panel-head{display:flex;justify-content:space-between;align-items:center}
+.panel-head b{font-size:var(--t14);font-weight:600}
+.panel-head span{font-size:var(--t12);color:var(--soft)}
+.mono-s{font-family:var(--mono);font-size:var(--t12);color:var(--muted);letter-spacing:0.02em}
+.agent-now{display:flex;gap:var(--s4);align-items:flex-start;background:var(--surface);border-radius:var(--r16);padding:var(--s4)}
+.agent-now img{width:48px;height:48px;border-radius:var(--r12);flex:none}
+.agent-now div{display:flex;flex-direction:column;gap:2px}
+.agent-now b{font-size:var(--t14);font-weight:600}
+.agent-now .on{font-size:var(--t12);color:var(--green-deep);font-weight:500;display:flex;align-items:center;gap:6px}
+.agent-now p{font-size:var(--t14);color:var(--muted);line-height:1.45;padding-top:var(--s1)}
+.feed{display:flex;flex-direction:column}
+.feed-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line);font-size:var(--t14)}
+.feed-row:first-child{border-top:0}
+.feed-l{display:flex;align-items:center;gap:var(--s3)}
+.spark{width:20px;height:20px;border-radius:6px;background:var(--frame);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--muted);flex:none}
+.spark.g{background:var(--green-tint);color:var(--green-deep)}
+.ai{font-family:var(--mono);font-size:10px;font-weight:600;color:var(--soft);letter-spacing:0.04em}
+.exp{display:flex;flex-direction:column}
+.exp-row{display:flex;align-items:center;gap:var(--s3);padding:var(--s3) 0;border-top:1px solid var(--line)}
+.exp-row:first-child{border-top:0}
+.av{width:36px;height:36px;border-radius:var(--r12);flex:none;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;overflow:hidden}
+.av img{width:36px;height:36px;object-fit:cover}
+.av-ember{background:#ffedd5;color:#c2410c}
+.av-sec{background:#e0e7ff;color:#3730a3}
+.av-pol{background:var(--frame);color:var(--muted);font-size:var(--t16)}
+.av-jp{background:var(--ink);color:var(--white);font-size:var(--t12)}
+.exp-who{width:132px;flex:none;display:flex;flex-direction:column}
+.exp-who b{font-size:13px;font-weight:600;line-height:18px}
+.exp-who span{font-size:11px;color:var(--soft);line-height:14px}
+.exp-q{flex:1;font-size:13px;line-height:1.4;color:var(--ink)}
+.verdict{display:flex;gap:var(--s5)}
+.phone{width:150px;flex:none;background:var(--frame);border-radius:var(--r24);padding:var(--s2);display:flex;flex-direction:column;gap:var(--s2)}
+.phone-screen{background:var(--white);border-radius:18px;height:250px;padding:var(--s4) var(--s3);display:flex;flex-direction:column;gap:var(--s2)}
+.sk{height:8px;border-radius:var(--pill);background:var(--frame)}
+.sk-h{height:12px;width:70%;background:#e1e6e6}
+.sk-box{height:64px;border-radius:var(--r8);background:var(--frame)}
+.offscreen{border:1.5px dashed var(--red);border-radius:var(--r12);height:36px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:10px;font-weight:600;color:var(--red);letter-spacing:0.04em;background:var(--red-tint)}
+.verdict-r{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--s3)}
+.verdict-r p{font-size:var(--t16);font-weight:600;line-height:1.4;letter-spacing:-0.01em}
+.ev{display:flex;flex-direction:column;gap:6px;padding:var(--s3) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ev-row{display:flex;justify-content:space-between;font-size:var(--t12);color:var(--muted)}
+.ev-row b{color:var(--ink);font-weight:600}
+
+/* ---------- bench ---------- */
+.bench{display:grid;grid-template-columns:repeat(7,1fr);gap:var(--s4);padding-top:var(--s16)}
+.agent{display:flex;flex-direction:column;gap:var(--s3)}
+.agent img{width:100%;height:146px;object-fit:cover;border-radius:var(--r24)}
+.agent-meta{display:flex;flex-direction:column;gap:2px}
+.agent-name{font-family:var(--mono);font-size:var(--t14);font-weight:600;letter-spacing:0.06em;line-height:20px}
+.agent-role{font-size:var(--t14);font-weight:600;line-height:20px}
+.agent-line{font-size:var(--t14);color:var(--muted);line-height:20px}
+.bench-more{display:grid;grid-template-columns:1fr 1fr 1fr;gap:var(--s4);padding-top:var(--s10)}
+.more{background:var(--frame);border-radius:var(--r24);padding:var(--s5) var(--s6);display:flex;align-items:center;gap:var(--s4)}
+.more-ic{width:48px;height:48px;border-radius:var(--r16);background:var(--white);display:flex;align-items:center;justify-content:center;font-size:var(--t20);font-weight:600;color:var(--muted);flex:none}
+.more div{display:flex;flex-direction:column;gap:2px}
+.more-tag{margin-left:auto;background:var(--white)}
+.more b{font-size:var(--t16);font-weight:600;line-height:22px}
+.more span{font-size:var(--t14);color:var(--muted);line-height:20px}
+.runs{display:flex;justify-content:center;align-items:center;gap:var(--s6);padding-top:var(--s12);font-size:var(--t16);color:var(--muted)}
+.runs b{color:var(--ink);font-weight:600}
+.runs .sep{width:4px;height:4px;border-radius:var(--pill);background:var(--faint)}
+
+/* ---------- why ---------- */
+.why{font-size:var(--t44);line-height:1.2;font-weight:600;letter-spacing:-0.02em;padding-top:var(--s8)}
+
+/* ---------- team ---------- */
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s4);padding-top:var(--s16)}
+.card{background:var(--frame);border-radius:var(--r24);padding:var(--s10) var(--s8);display:flex;flex-direction:column;gap:var(--s4)}
+.card-title{font-size:var(--t24);line-height:1.25;font-weight:600;letter-spacing:-0.015em;padding-top:var(--s6)}
+.split-head{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s10)}
+.split-head .h2{width:620px}
+.split-head .body{width:340px}
+
+/* ---------- founders ---------- */
+.founders{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4);padding-top:var(--s16)}
+.founder{background:var(--frame);border-radius:var(--r40);padding:var(--s10);display:flex;flex-direction:column;gap:var(--s6)}
+.f-top{display:flex;gap:var(--s5);align-items:center}
+.f-top img{width:88px;height:88px;border-radius:var(--r24);object-fit:cover;flex:none}
+.f-id{display:flex;flex-direction:column;gap:var(--s1)}
+.f-name{font-size:var(--t24);font-weight:600;letter-spacing:-0.015em;line-height:30px}
+.f-role{font-size:var(--t14);color:var(--muted)}
+.f-list{background:var(--white);border-radius:var(--r24);padding:var(--s2) var(--s6);display:flex;flex-direction:column}
+.f-li{display:flex;gap:var(--s3);padding:var(--s4) 0;border-top:1px solid var(--line);font-size:var(--t16);line-height:1.45}
+.f-li:first-child{border-top:0}
+.f-li .k{font-family:var(--mono);font-size:var(--t12);color:var(--soft);width:24px;flex:none;padding-top:3px}
+.f-li strong{font-weight:600}
+.lived{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s10);padding-top:var(--s12)}
+.lived div{display:flex;flex-direction:column;gap:var(--s2)}
+.lived b{font-size:var(--t16);font-weight:600}
+.employers{display:flex;align-items:center;justify-content:center;gap:var(--s5);margin-top:var(--s12);padding-top:var(--s8);border-top:1px solid var(--line)}
+.employers .names{display:flex;gap:var(--s6);font-size:var(--t20);font-weight:600;color:var(--soft);letter-spacing:-0.01em}
+
+/* ---------- roi ---------- */
+.roi{display:flex;gap:var(--s10);align-items:stretch}
+.roi-copy{flex:1;display:flex;flex-direction:column;gap:var(--s4);justify-content:center}
+.roi-ex{width:420px;flex:none;background:var(--white);border-radius:var(--r24);padding:var(--s6) var(--s8);display:flex;flex-direction:column;gap:var(--s3)}
+.roi-row{display:flex;justify-content:space-between;font-size:var(--t14);color:var(--muted);padding:6px 0;border-top:1px solid var(--line)}
+.roi-row b{color:var(--ink);font-weight:600}
+.roi-out{display:flex;gap:var(--s6);padding-top:var(--s2)}
+.roi-out div{display:flex;flex-direction:column}
+.roi-out b{font-size:var(--t20);font-weight:600;letter-spacing:-0.01em}
+.roi-out span{font-size:var(--t12);color:var(--muted)}
+
+/* ---------- final cta + footer ---------- */
+.end{background:var(--ink);display:flex;flex-direction:column}
+.cta-block{background:var(--white);border-radius:0 0 var(--r40) var(--r40);display:flex;flex-direction:column;align-items:center;padding:var(--s40) 0 var(--s40)}
+.cta-h{font-size:var(--t60);line-height:1;font-weight:600;letter-spacing:-0.025em;text-align:center}
+.cta-tiles{display:flex;gap:var(--s2);padding-bottom:var(--s10)}
+.cta-tiles img{width:56px;height:56px;border-radius:var(--r16);object-fit:cover}
+.cta-sub{padding-top:var(--s6);font-size:var(--t20);color:var(--muted);text-align:center;width:680px}
+.cta-row{display:flex;align-items:center;gap:var(--s6);padding-top:var(--s10)}
+.cta-row a.q{font-size:var(--t16);font-weight:500;color:var(--muted)}
+.cta-row a.q u{text-decoration:underline;text-underline-offset:3px;color:var(--ink)}
+.footer{display:flex;justify-content:center;padding:var(--s30) 0 var(--s12)}
+.f-in{width:var(--wide);display:flex;flex-direction:column;gap:var(--s20)}
+.f-top-row{display:flex;justify-content:space-between}
+.f-brand{display:flex;flex-direction:column;gap:var(--s5);width:320px}
+.f-brand .wordmark{color:var(--white)}
+.f-brand p{font-size:var(--t14);color:var(--dark-muted);line-height:1.5}
+.f-yc{display:inline-flex;align-items:center;gap:var(--s2);font-size:var(--t14);color:var(--white);font-weight:500}
+.f-cols{display:flex;gap:var(--s10)}
+.f-col{display:flex;flex-direction:column;gap:var(--s3);width:200px}
+.f-col .label{color:var(--dark-muted);padding-bottom:var(--s1)}
+.f-col a{font-size:var(--t14);color:var(--white);line-height:20px}
+.f-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:var(--s6);border-top:1px solid var(--dark-line);font-size:var(--t14);color:var(--dark-muted)}
+.f-social{display:flex;gap:var(--s6)}
+</style>
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#">
+      <img src="../assets/logo-mark.png" alt="Aucert">
+      <span class="wordmark">aucert<span class="green">.ai</span></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#product">Product</a>
+      <a href="#sample">Sample scan</a>
+      <a href="#roi">ROI</a>
+      <a href="#team">Team</a>
+    </nav>
+    <div class="nav-right">
+      <a class="btn btn-primary btn-sm" href="#scan">Get your first scan →</a>
+    </div>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="product">
+  <div class="pill-note">
+    <span class="yc">Y</span>
+    <span><b>Backed by Y Combinator</b></span>
+    <span class="pill-sep"></span>
+    <span>Just launched</span>
+  </div>
+
+  <h1 class="h1">
+    <span class="h1-line"><span>Every build, checked by</span></span>
+    <span class="h1-line">
+      <span class="h1-tile"><img src="../assets/agent-iris.png" alt="Iris, accessibility expert"></span>
+      <span>experts</span>
+      <span class="h1-pair">
+        <span class="h1-tile"><img src="../assets/agent-genie.png" alt="Genie, design expert"></span>
+        <span class="h1-tile"><img src="../assets/agent-pax.png" alt="Pax, Google Play policy expert"></span>
+      </span>
+      <span>before</span>
+    </span>
+    <span class="h1-line"><span>it ships.</span></span>
+  </h1>
+
+  <p class="hero-sub">Aucert agents explore your app, test critical flows, and explain every result. For mobile-first teams shipping high-consequence apps.</p>
+
+  <div class="hero-cta">
+    <a class="btn btn-primary" href="#scan">Get your first scan →</a>
+    <a class="btn btn-secondary" href="#sample">See a sample scan</a>
+  </div>
+
+  <div class="hero-frame">
+    <div class="frame">
+      <div class="window console">
+        <aside class="c-side">
+          <div class="c-app">
+            <div class="c-app-icon">MR</div>
+            <div class="c-app-name"><b>Morrow Retail</b><span>Morrow · Sample app</span></div>
+          </div>
+          <div class="c-group">
+            <div class="c-item">Home</div>
+            <div class="c-item">Scans</div>
+          </div>
+          <div class="c-group">
+            <div class="c-group-title">Learn</div>
+            <div class="c-item">Blueprint</div>
+            <div class="c-item">Scan inputs</div>
+          </div>
+          <div class="c-group">
+            <div class="c-group-title">Define</div>
+            <div class="c-item">Expectations</div>
+            <div class="c-item">Policies</div>
+          </div>
+          <div class="c-group">
+            <div class="c-group-title">Validate</div>
+            <div class="c-item on">Builds</div>
+            <div class="c-item">Issues <span class="c-count">2</span></div>
+          </div>
+        </aside>
+        <div class="c-main">
+          <div class="c-head">
+            <div class="c-title">
+              <b>Status report · RC v2.14.0</b>
+              <span>31 expectations · 80 tests generated</span>
+            </div>
+            <div class="c-gate">
+              <div class="c-progress">
+                <span>78/80 done</span>
+                <div class="bar"><i style="width:156px"></i></div>
+              </div>
+              <span class="gate"><span class="gate-dot"></span>GATE: BLOCKED</span>
+            </div>
+          </div>
+          <div class="c-body">
+            <div class="c-left">
+              <div class="c-stats">
+                <div class="c-stat pass"><b>73</b><span>passed</span></div>
+                <div class="c-stat fail"><b>2</b><span>failed</span></div>
+                <div class="c-stat"><b>5</b><span>skipped</span></div>
+              </div>
+              <div class="table">
+                <div class="tr"><span class="n">SUITE</span><span class="v">PASSED</span><span class="v">FAILED</span><span class="v">SKIPPED</span></div>
+                <div class="tr"><span class="n">Smoke</span><span class="v">16</span><span class="v">0</span><span class="v">0</span></div>
+                <div class="tr"><span class="n">Regression</span><span class="v">15</span><span class="v">0</span><span class="v">1</span></div>
+                <div class="tr"><span class="n">Performance</span><span class="v">14</span><span class="v">0</span><span class="v">2</span></div>
+                <div class="tr"><span class="n">Security</span><span class="v">14</span><span class="v red">2</span><span class="v">0</span></div>
+                <div class="tr"><span class="n">Accessibility</span><span class="v">14</span><span class="v">0</span><span class="v">2</span></div>
+              </div>
+              <div class="c-bench">
+                <span class="decide-label">Checked by</span>
+                <div class="c-avs"><img src="../assets/agent-sage.png" alt=""><img src="../assets/agent-genie.png" alt=""><img src="../assets/agent-iris.png" alt=""><img src="../assets/agent-vera.png" alt=""><img src="../assets/agent-pax.png" alt=""><img src="../assets/agent-ash.png" alt=""><img src="../assets/agent-dax.png" alt=""></div>
+              </div>
+            </div>
+            <div class="c-right">
+              <div class="finding">
+                <div class="finding-top">
+                  <span class="tag tag-red">FAILED · SECURITY</span>
+                  <span class="tag tag-grey">BLOCKER</span>
+                </div>
+                <p>The 'T&amp;C' acceptance button is rendered off-screen. Compliance blocker.</p>
+                <div class="who">Security · Security Expert</div>
+              </div>
+              <div class="decide">
+                <span class="decide-label">Your call, always:</span>
+                <div class="decide-btns">
+                  <span class="mini mini-ghost">Override with reason</span>
+                  <span class="mini mini-ink">Hold the release</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="illus"><span>ILLUSTRATIVE · SAMPLE APP AND SAMPLE DATA</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SAMPLE SCAN ================= -->
+<section class="section" id="sample">
+  <div class="col">
+    <span class="label label-green">SAMPLE SCAN</span>
+    <p class="statement" style="padding-top:24px">We pointed Aucert at the Wikipedia Android app. <span class="grey">37 screens, 21 minutes, 36 confirmed issues: 14 break WCAG 2.2.</span></p>
+
+    <div class="stats4">
+      <div class="stat-tile">
+        <span class="stat-num">37</span>
+        <div class="stat-cap"><b>screens checked</b><span>Every screen the scan reached, reviewed by Iris, Genie and Pax.</span></div>
+      </div>
+      <div class="stat-tile">
+        <span class="stat-num">36</span>
+        <div class="stat-cap"><b>confirmed issues</b><span>Out of 104 findings. The other 68 were judgement calls.</span></div>
+      </div>
+      <div class="stat-tile">
+        <span class="stat-num">21<small> min</small></span>
+        <div class="stat-cap"><b>automated scan</b><span>One build, start to report. Nothing written by hand.</span></div>
+      </div>
+      <div class="stat-tile">
+        <span class="stat-num">14</span>
+        <div class="stat-cap"><b>WCAG 2.2 breaks</b><span>Level A or AA criteria, each with a fix to make first.</span></div>
+      </div>
+    </div>
+
+    <div class="scan-foot">
+      <span class="label">ILLUSTRATIVE PREVIEW · ONE BUILD, SCANNED 22 OCT 2026 · NOT A FULL AUDIT</span>
+      <a class="link" href="#">Read the sample report →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section class="section band">
+  <div class="col">
+    <div class="sec-head">
+      <span class="label label-green">HOW IT WORKS</span>
+      <h2 class="h2">Three steps. Every build.</h2>
+      <p class="lead">Aucert learns your product, learns your standards, then holds every build to them.</p>
+    </div>
+
+    <div class="steps">
+      <!-- 01 -->
+      <div class="step">
+        <div class="step-copy">
+          <span class="label">01 · PRODUCT INTELLIGENCE</span>
+          <h3 class="step-title">It learns your product.</h3>
+          <p class="body">Explores your app like a user would. Every screen and flow, mapped and kept current.</p>
+        </div>
+        <div class="step-vis">
+          <div class="frame">
+            <div class="panel">
+              <div class="panel-head"><span class="mono-s">InitialOnboardingActivity</span><span class="tag tag-green">LIVE</span></div>
+              <div class="agent-now">
+                <img src="../assets/agent-iris.png" alt="Iris">
+                <div>
+                  <b>Iris · Accessibility</b>
+                  <span class="on"><span class="dot"></span>On this screen now</span>
+                  <p>Taking a pass for accessibility before we move on. Confirming touch targets and contrast on the onboarding CTA…</p>
+                </div>
+              </div>
+              <div class="feed">
+                <div class="feed-row"><span class="feed-l"><span class="spark">›</span>Scanning InitialOnboarding…</span></div>
+                <div class="feed-row"><span class="feed-l"><span class="spark">›</span>Captured 8 components</span></div>
+                <div class="feed-row"><span class="feed-l"><span class="spark g">✦</span>Reasoning about the “Get started” CTA…</span><span class="ai">AI</span></div>
+                <div class="feed-row"><span class="feed-l"><span class="spark g">✦</span>Checking touch-target size on “Skip”…</span><span class="ai">AI</span></div>
+                <div class="feed-row"><span class="feed-l"><span class="spark g">✦</span>Learning: onboarding / welcome screen</span><span class="ai">AI</span></div>
+              </div>
+            </div>
+            <div class="illus"><span>ILLUSTRATIVE</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 02 -->
+      <div class="step">
+        <div class="step-vis">
+          <div class="frame">
+            <div class="panel">
+              <div class="panel-head"><b>Expectations</b><span>8 across 7 sources</span></div>
+              <div class="exp">
+                <div class="exp-row">
+                  <div class="av av-ember">E</div>
+                  <div class="exp-who"><b>Ember</b><span>Product Manager</span></div>
+                  <span class="exp-q">“Checkout completes in ≤ 3 steps from cart.”</span>
+                  <span class="tag tag-green">AGENT</span>
+                </div>
+                <div class="exp-row">
+                  <div class="av"><img src="../assets/agent-genie.png" alt="Genie"></div>
+                  <div class="exp-who"><b>Genie</b><span>UI/UX Analyst</span></div>
+                  <span class="exp-q">“Primary CTA contrast ≥ 4.5:1 on every screen.”</span>
+                  <span class="tag tag-green">AGENT</span>
+                </div>
+                <div class="exp-row">
+                  <div class="av av-sec">S</div>
+                  <div class="exp-who"><b>Security</b><span>Security Expert</span></div>
+                  <span class="exp-q">“Password fields never expose plaintext.”</span>
+                  <span class="tag tag-green">AGENT</span>
+                </div>
+                <div class="exp-row">
+                  <div class="av av-pol">§</div>
+                  <div class="exp-who"><b>No PII in logs</b><span>Applies everywhere</span></div>
+                  <span class="exp-q">“Logs never contain emails or phone numbers.”</span>
+                  <span class="tag tag-amber">POLICY</span>
+                </div>
+                <div class="exp-row">
+                  <div class="av av-jp">JP</div>
+                  <div class="exp-who"><b>Jordan Park</b><span>Product lead</span></div>
+                  <span class="exp-q">“Refunds always require a confirmation step.”</span>
+                  <span class="tag tag-grey">HUMAN</span>
+                </div>
+              </div>
+            </div>
+            <div class="illus"><span>ILLUSTRATIVE · SAMPLE DATA</span></div>
+          </div>
+        </div>
+        <div class="step-copy">
+          <span class="label">02 · EXPECTATIONS</span>
+          <h3 class="step-title">It learns your standards.</h3>
+          <p class="body">Your standards, captured as expectations. The experts add what you didn’t write down. Nothing is enforced without your approval.</p>
+        </div>
+      </div>
+
+      <!-- 03 -->
+      <div class="step">
+        <div class="step-copy">
+          <span class="label">03 · VALIDATE &amp; ENFORCE</span>
+          <h3 class="step-title">It holds every build to them.</h3>
+          <p class="body">Every expectation, verified on every build. You get verdicts, evidence, and the release gate.</p>
+        </div>
+        <div class="step-vis">
+          <div class="frame">
+            <div class="panel">
+              <div class="panel-head"><b>Verdict · RC v2.14.0</b><span class="gate"><span class="gate-dot"></span>GATE: BLOCKED</span></div>
+              <div class="verdict">
+                <div class="phone">
+                  <div class="phone-screen">
+                    <div class="sk sk-h"></div>
+                    <div class="sk" style="width:90%"></div>
+                    <div class="sk" style="width:80%"></div>
+                    <div class="sk-box"></div>
+                    <div class="sk" style="width:85%"></div>
+                    <div class="sk" style="width:60%"></div>
+                    <div class="sk" style="width:75%"></div>
+                    <div class="sk" style="width:50%"></div>
+                  </div>
+                  <div class="offscreen">'T&amp;C' · OFF-SCREEN</div>
+                </div>
+                <div class="verdict-r">
+                  <span class="tag tag-red" style="align-self:flex-start">FAILED · SECURITY</span>
+                  <p>The 'T&amp;C' acceptance button is rendered off-screen. Compliance blocker.</p>
+                  <div class="ev">
+                    <div class="ev-row"><span>Results</span><b>73 passed · 2 failed · 5 skipped</b></div>
+                    <div class="ev-row"><span>Coverage</span><b>31 expectations · 80 tests</b></div>
+                  </div>
+                  <div class="decide" style="padding:12px">
+                    <span class="decide-label">Your call, always:</span>
+                    <div class="decide-btns">
+                      <span class="mini mini-ghost">Override with reason</span>
+                      <span class="mini mini-ink">Hold the release</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="illus"><span>ILLUSTRATIVE</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BENCH ================= -->
+<section class="section">
+  <div class="wide">
+    <div class="split-head">
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <span class="label label-green">THE BENCH</span>
+        <h2 class="h2" style="width:820px">Seven experts live today. <span class="grey">Each checks every build through its own lens.</span></h2>
+      </div>
+      <p class="body" style="width:300px">Each expert learns your product and your standards. Together they cover what no single reviewer can.</p>
+    </div>
+
+    <div class="bench">
+      <div class="agent"><img src="../assets/agent-sage.png" alt="Sage"><div class="agent-meta"><span class="agent-name">SAGE</span><span class="agent-role">Steward</span><span class="agent-line">runs the bench for you</span></div></div>
+      <div class="agent"><img src="../assets/agent-genie.png" alt="Genie"><div class="agent-meta"><span class="agent-name">GENIE</span><span class="agent-role">Design</span><span class="agent-line">your pickiest designer</span></div></div>
+      <div class="agent"><img src="../assets/agent-iris.png" alt="Iris"><div class="agent-meta"><span class="agent-name">IRIS</span><span class="agent-role">Accessibility</span><span class="agent-line">sees what users can’t</span></div></div>
+      <div class="agent"><img src="../assets/agent-vera.png" alt="Vera"><div class="agent-meta"><span class="agent-name">VERA</span><span class="agent-role">Validation</span><span class="agent-line">checks every promise</span></div></div>
+      <div class="agent"><img src="../assets/agent-pax.png" alt="Pax"><div class="agent-meta"><span class="agent-name">PAX</span><span class="agent-role">Google Play policy</span><span class="agent-line">knows every Play rule</span></div></div>
+      <div class="agent"><img src="../assets/agent-ash.png" alt="Ash"><div class="agent-meta"><span class="agent-name">ASH</span><span class="agent-role">Apple App Store policy</span><span class="agent-line">knows every Apple rule</span></div></div>
+      <div class="agent"><img src="../assets/agent-dax.png" alt="Dax"><div class="agent-meta"><span class="agent-name">DAX</span><span class="agent-role">Build Analyzer</span><span class="agent-line">inspects every build</span></div></div>
+    </div>
+
+    <div class="bench-more">
+      <div class="more"><div class="more-ic">E</div><div><b>Ember · Product</b><span>your sharpest PM</span></div><span class="tag tag-grey more-tag">COMING SOON</span></div>
+      <div class="more"><div class="more-ic">S</div><div><b>Security</b><span>your most paranoid eye</span></div><span class="tag tag-grey more-tag">COMING SOON</span></div>
+      <div class="more"><div class="more-ic">+</div><div><b>Create your own expert</b><span>Built for your product</span></div></div>
+    </div>
+
+    <div class="runs">
+      <span class="label">RUNS ON</span>
+      <b>Android</b><span class="sep"></span><b>iOS</b><span class="sep"></span><b>Kotlin Multiplatform</b><span class="sep"></span><b>React Native</b>
+      <span class="grey">Coming soon: Flutter, Web, macOS, Windows</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHY ================= -->
+<section class="section band">
+  <div class="col">
+    <span class="label label-green">WHY AUCERT</span>
+    <p class="why">Autonomous. We do the work, not a tool you run. <span class="grey">Expert. Judgment, not scripts.</span> Day one. Nothing to write, nothing to set up. <span class="grey">Everywhere. One standard for every agent, every teammate, the whole SDLC.</span></p>
+  </div>
+</section>
+
+<!-- ================= TEAM ================= -->
+<section class="section">
+  <div class="col">
+    <div class="split-head">
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <span class="label label-green">FOR YOUR WHOLE TEAM</span>
+        <h2 class="h2" style="width:900px">Everyone ships with more confidence.</h2>
+      </div>
+    </div>
+    <div class="cards3">
+      <div class="card">
+        <span class="label">DEVELOPERS</span>
+        <h3 class="card-title">Ship without the review queue.</h3>
+        <p class="body">Expert verdicts on every build, before anyone has to ask. Guardrails for your coding agents.</p>
+      </div>
+      <div class="card">
+        <span class="label">ENGINEERING LEADERS</span>
+        <h3 class="card-title">Know what is ready to ship.</h3>
+        <p class="body">Release readiness for every team in one place. Standards enforced, evidence on demand.</p>
+      </div>
+      <div class="card">
+        <span class="label">QA &amp; QUALITY</span>
+        <h3 class="card-title">Author the standard. Stop gatekeeping.</h3>
+        <p class="body">Full coverage on every release, growing with the product instead of headcount.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOUNDERS ================= -->
+<section class="section band" id="team">
+  <div class="col">
+    <div class="split-head">
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <span class="label label-green">THE FOUNDERS</span>
+        <h2 class="h2" style="width:600px">Built by people who shipped mobile at scale.</h2>
+      </div>
+      <a class="link" href="#">Meet the team →</a>
+    </div>
+
+    <div class="founders">
+      <div class="founder" style="background:var(--white)">
+        <div class="f-top">
+          <img src="../assets/team-vivek.png" alt="Vivek Soneja">
+          <div class="f-id"><span class="label">FOUNDER · CEO</span><span class="f-name">Vivek Soneja</span><span class="f-role">15+ years building mobile, since Android Cupcake (2009)</span></div>
+        </div>
+        <div class="f-list" style="background:var(--surface)">
+          <div class="f-li"><span class="k">01</span><span>Improved <strong>WhatsApp’s Android app</strong> for billions of users, at Meta</span></div>
+          <div class="f-li"><span class="k">02</span><span>Founding architect at <strong>PhonePe</strong>, first commit to 500M+ users</span></div>
+          <div class="f-li"><span class="k">03</span><span>Built <strong>Flipkart’s</strong> apps from scratch on the original app team</span></div>
+        </div>
+      </div>
+      <div class="founder" style="background:var(--white)">
+        <div class="f-top">
+          <img src="../assets/team-rajesh.jpg" alt="Rajesh Kumar">
+          <div class="f-id"><span class="label">FOUNDER · CTO</span><span class="f-name">Rajesh Kumar</span><span class="f-role">Holds a US patent for the exact QA problem Aucert solves</span></div>
+        </div>
+        <div class="f-list" style="background:var(--surface)">
+          <div class="f-li"><span class="k">01</span><span>A decade in <strong>PayPal’s</strong> core payments infrastructure</span></div>
+          <div class="f-li"><span class="k">02</span><span>Built <strong>Multiplier’s</strong> 0→1 global payroll across 80+ countries</span></div>
+          <div class="f-li"><span class="k">03</span><span>Shipped under finance-grade compliance, the policy layer Aucert now encodes</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lived">
+      <div><span class="label">01</span><b>Lived the bottleneck.</b><p class="body">Shipped at billions-scale through Apple &amp; Google review: every rejection, hotfix, and 3 AM production fire.</p></div>
+      <div><span class="label">02</span><b>Owned the pipeline.</b><p class="body">Built and patented the exact QA systems Aucert now automates.</p></div>
+      <div><span class="label">03</span><b>Building the platform.</b><p class="body">Watched AI codegen overwhelm that pipeline from the inside. Now building the layer that removes it.</p></div>
+    </div>
+
+    <div class="employers">
+      <span class="label">FOUNDERS PREVIOUSLY AT</span>
+      <div class="names"><span>WhatsApp</span><span>Meta</span><span>Flipkart</span><span>PhonePe</span><span>PayPal</span><span>Multiplier</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ROI ================= -->
+<section class="section" id="roi" style="padding:120px 0 40px">
+  <div class="col">
+    <div class="frame" style="padding:48px">
+      <div class="roi">
+        <div class="roi-copy">
+          <span class="label label-green">THE MATH</span>
+          <h2 class="h2" style="font-size:32px">What verification is costing you.</h2>
+          <p class="body" style="width:420px">Your team size, releases, validation hours, and blocking incidents in. The annual cost of checking by hand, out.</p>
+          <div style="padding-top:8px"><a class="btn btn-white" href="#">Open the ROI calculator →</a></div>
+        </div>
+        <div class="roi-ex">
+          <span class="label">WORKED EXAMPLE · ILLUSTRATIVE</span>
+          <div style="display:flex;flex-direction:column">
+            <div class="roi-row"><span>Mobile engineers</span><b>25</b></div>
+            <div class="roi-row"><span>Releases / month</span><b>4</b></div>
+            <div class="roi-row"><span>Validation hours / engineer / release</span><b>5</b></div>
+            <div class="roi-row"><span>Blocking incidents / quarter</span><b>3</b></div>
+          </div>
+          <div class="roi-out">
+            <div><b>450 days</b><span>engineering days reclaimed / yr</span></div>
+            <div><b>$934,615</b><span>annual value recovered</span></div>
+          </div>
+          <span class="body" style="font-size:12px">Illustrative only, not a customer result. Run your own numbers.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FINAL CTA + FOOTER ================= -->
+<div class="end">
+  <section class="cta-block" id="scan">
+    <div class="cta-tiles">
+      <img src="../assets/agent-sage.png" alt=""><img src="../assets/agent-genie.png" alt=""><img src="../assets/agent-iris.png" alt=""><img src="../assets/agent-vera.png" alt=""><img src="../assets/agent-pax.png" alt=""><img src="../assets/agent-ash.png" alt=""><img src="../assets/agent-dax.png" alt="">
+    </div>
+    <h2 class="cta-h">Get your first scan on us.</h2>
+    <p class="cta-sub">Point Aucert at your app. Get verdicts and evidence on every build.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#">Get your first scan →</a>
+      <a class="q" href="#">or <u>book time with the founders</u></a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="f-in">
+      <div class="f-top-row">
+        <div class="f-brand">
+          <a class="brand" href="#"><img src="../assets/logo-mark-dark-64.png" alt="Aucert"><span class="wordmark">aucert<span style="color:var(--green-bright)">.ai</span></span></a>
+          <p>(Au)tomated (Cert)ification Software. Autonomous testing for mobile apps.</p>
+          <span class="f-yc"><span class="yc">Y</span>Backed by Y Combinator</span>
+        </div>
+        <div class="f-cols">
+          <div class="f-col"><span class="label">SITEMAP</span><a href="#">Home</a><a href="#">Sample scan</a><a href="#">ROI calculator</a><a href="#">Team</a><a href="#">Contact</a></div>
+          <div class="f-col"><span class="label">LEGAL</span><a href="#">Terms of Service</a><a href="#">Privacy Policy</a><a href="#">Acceptable use</a><a href="#">Data processing agreement</a><a href="#">Subprocessors</a><a href="#">Security</a></div>
+          <div class="f-col"><span class="label">FOR AGENTS</span><a href="#">[Agent] index.md</a><a href="#">llms.txt</a><a href="#">llms-full.txt</a></div>
+        </div>
+      </div>
+      <div class="f-bottom">
+        <span>© 2026 Aucert Inc. All rights reserved. · contact@aucert.ai</span>
+        <div class="f-social"><a href="#">X</a><a href="#">LinkedIn</a><a href="#">YouTube</a></div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+</body>
+</html>

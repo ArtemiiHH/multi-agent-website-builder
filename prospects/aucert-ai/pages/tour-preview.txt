@@ -1,0 +1,53 @@
+URL: https://preview.aucert.ai/tour/projects/new-app.html?via=build&app=morrow&story=quiet
+TITLE: Aucert
+
+aucert.ai
+Morrow Retail
+Morrow · Sample app
+Home
+Scans
+Learn
+Blueprint
+Scan inputs
+Define
+Expectations
+Policies
+Validate
+Builds
+Issues
+Devices
+Agents
+Settings
+Projects
+Morrow Retail
+New app
+4
+VS
+New app
+
+Give me its build and I will set the app up.
+
+Upload a build
+Dax reads the rest
+Paste a store link
+Google Play or App Store
+Enter the details
+Type them yourself
+Drop a build here
+APK, AAB or IPA. Or press to choose a file.
+Project
+Morrow Retail
+Create app
+
+STEP 1 OF 15
+×
+
+See Aucert validate an app
+
+Two minutes on Morrow, a sample shopping app: add it to a project, scan it, and see what the agents find. Click the highlighted parts of the console, or press Next.
+
+Start
+Guided preview
+1 of 15
+Restart
+Get your first scan

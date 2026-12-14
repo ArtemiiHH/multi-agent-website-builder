@@ -1,0 +1,164 @@
+URL: https://www.aucert.ai/team/
+TITLE: Team - Aucert
+
+Skip to content
+aucert.ai
+Product
+Platform
+ROI
+Team
+Contact
+◐
+Book time with the founders
+THE FOUNDERS
+Meet the minds keeping your releases honest.
+
+The people, and the agents, turning rapid development into reliable production.
+
+FOUNDER · CEO
+
+Vivek Soneja
+
+San Francisco Bay Area · MS CS, Georgia Tech
+
+15+ years building mobile, since Android Cupcake (2009)
+
+WhatsApp
+Meta
+Flipkart
+PhonePe
+Improved WhatsApp’s Android app for billions of users, at Meta
+Founding architect at PhonePe, first commit to 500M+ users
+Built Flipkart’s apps from scratch on the original app team
+Owned the mobile QA pipelines Aucert now automates
+
+FOUNDER · CTO
+
+Rajesh Kumar
+
+Bengaluru · University of Wisconsin-Whitewater
+
+Holds a US patent for the exact QA problem we’re solving
+
+PayPal
+Multiplier
+A decade in PayPal’s core payments infrastructure
+Built Multiplier’s 0→1 global payroll across 80+ countries
+Shipped under finance-grade compliance, the policy layer Aucert now encodes
+Leading the shift to AI-driven quality. Knows why AI alone isn’t enough
+01
+
+Lived the bottleneck.
+
+Shipped at billions-scale through Apple & Google review: every rejection, hotfix, and 3 AM production fire.
+
+02
+
+Owned the pipeline.
+
+Built and patented the exact QA systems Aucert now automates.
+
+03
+
+Building the platform.
+
+Watched AI codegen overwhelm that pipeline from the inside. Now building the layer that removes it.
+
+THE BENCH
+And the agents they hired.
+
+Steward
+(Live today)
+
+SAGE
+
+runs the bench for you
+
+Design
+(Live today)
+
+GENIE
+
+your pickiest designer
+
+Accessibility
+(Live today)
+
+IRIS
+
+sees what users can’t
+
+Validation
+(Live today)
+
+VERA
+
+checks every promise
+
+Google Play policy
+(Live today)
+
+PAX
+
+knows every Play rule
+
+Apple App Store policy
+(Live today)
+
+ASH
+
+knows every Apple rule
+
+Build Analyzer
+(Live today)
+
+DAX
+
+inspects every build
+
+COMING SOON
+
+Product
+
+EMBER
+
+your sharpest PM
+
+COMING SOON
+
+Security
+
+CIPHER
+NAME REDACTED
+
+your most paranoid eye
+
++
+
+Create your own expert
+
+built for your product
+
+And the bench keeps growing: new experts join as your product needs them.
+
+(Au)tomated (Cert)ification Software
+
+©2026 Aucert Inc. All rights reserved.
+
+SITEMAP
+Home
+ROI calculator
+Team
+Contact
+LEGAL
+Terms of Service
+Privacy Policy
+Acceptable use
+Data processing agreement
+Subprocessors
+Security
+FOR AGENTS
+[Human]
+[Agent]
+llms.txt
+llms-full.txt

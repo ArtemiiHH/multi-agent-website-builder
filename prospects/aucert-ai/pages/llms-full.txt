@@ -1,0 +1,792 @@
+# Aucert
+
+> Autonomous testing for mobile apps. Aucert agents explore your app, test critical flows, and explain every result.
+
+(Au)tomated (Cert)ification.
+
+## Pages (markdown versions for agents)
+
+- [Home](https://www.aucert.ai/index.md): what Aucert does: the agent bench, product intelligence, expectations, enforcement, SDLC coverage, and who it is for
+- [Team](https://www.aucert.ai/team.md): founders (Vivek Soneja, Rajesh Kumar) and the agent bench
+- [ROI](https://www.aucert.ai/roi.md): the ROI calculator: inputs, outputs
+- [Contact](https://www.aucert.ai/contact.md): contact@aucert.ai
+
+## Legal (full text)
+
+- [Terms of Service](https://www.aucert.ai/legal/terms.md): The agreement that governs use of Aucert. Common Paper Cloud Service Standard Terms v2.1 plus Aucert's cover page, including account types and data-use rules.
+- [Privacy Policy](https://www.aucert.ai/legal/privacy.md): What personal data Aucert collects through its website and product, why, who it is shared with, where it is kept, and the rights you have over it.
+- [Acceptable Use Policy](https://www.aucert.ai/legal/aup.md): What you may and may not do with Aucert. Test only apps you are authorized to test, with credentials you control, on devices you own.
+- [Data Processing Agreement](https://www.aucert.ai/legal/dpa.md): Aucert's data processing agreement for customers, based on the Common Paper DPA v1.1 with the EU Standard Contractual Clauses and UK Addendum built in.
+- [Subprocessors](https://www.aucert.ai/legal/subprocessors.md): The third parties that process customer data for Aucert, what each receives, where it runs, and the data-use terms it operates under.
+- [Security](https://www.aucert.ai/security.md): How Aucert protects customer data: single-region AWS hosting, encryption, database-enforced tenant isolation, an encrypted credential vault, and SSO-only staff access.
+
+## Elsewhere
+
+- [X](https://x.com/aucert_official): Aucert's official account
+- [LinkedIn](https://www.linkedin.com/company/aucert/): Aucert's official account
+- [YouTube](https://www.youtube.com/channel/UCd_tnVKd2vJESmrxpayoe-Q): Aucert's official account
+
+## Optional
+
+- [Full content](https://www.aucert.ai/llms-full.txt): all page content in one file
+
+
+---
+
+<!--
+site: https://www.aucert.ai
+page: /
+default_mode: human (HTML)
+agent_mode: this file: structured site content for LLMs/agents
+purpose: What Aucert is, who it is for, and what the product offers
+refs: llms.txt=/llms.txt, full=/llms-full.txt, sitemap=/sitemap-index.xml
+-->
+
+# Aucert: Autonomous testing for mobile apps.
+
+Aucert agents explore your app, test critical flows, and explain every result.
+
+(Au)tomated (Cert)ification. Backed by Y Combinator.
+
+Built by founders who shipped mobile at WhatsApp, Meta, Flipkart, PhonePe, PayPal, Multiplier. [Meet the founders](/team.md)
+
+Just launched. [View our launch video](https://youtu.be/pd_mqx7HXNo)
+
+## A bench of experts.
+
+Each expert learns your product and your standards, then checks every build through its own lens. Together they cover what no single reviewer can.
+
+### Tour
+
+Click through a scan of Morrow, a sample shopping app: upload its build, watch the agents map it, and see what they find. Then get a scan of your own app.
+
+- Tour: https://preview.aucert.ai/tour/ (a click-through of the console on Morrow, a sample app)
+
+### Meet the experts
+
+- **Sage** (Steward): runs the bench for you
+- **Genie** (Design): your pickiest designer
+- **Iris** (Accessibility): sees what users can’t
+- **Vera** (Validation): checks every promise
+- **Pax** (Google Play policy): knows every Play rule
+- **Ash** (Apple App Store policy): knows every Apple rule
+- **Dax** (Build Analyzer): inspects every build
+- **Ember** (Product): your sharpest PM
+- **Security**: your most paranoid eye
+
+Live today: Sage, Genie, Iris, Vera, Pax, Ash, Dax. Coming soon: Ember, Security.
+
+Runs on: Android, iOS, Kotlin Multiplatform, React Native. Coming soon: Flutter, Web, macOS, Windows.
+
+## What makes Aucert different.
+
+- **Autonomous.** We do the work. Not a tool you run.
+- **Expert.** Judgment, not scripts.
+- **Day one.** Nothing to write. Nothing to set up.
+- **Everywhere.** One standard. Every agent, every teammate, the whole SDLC.
+
+## Three steps. Every build.
+
+Aucert learns your product, learns your standards, then holds every build to them.
+
+## 01 · Product intelligence: It learns your product.
+
+Explores your app like a user would. Every screen and flow, mapped and kept current.
+
+## 02 · Expectations: It learns your standards.
+
+Your standards, captured as expectations. The experts add what you didn’t write down. Nothing is enforced without your approval.
+
+## 03 · Validate & enforce: It holds every build to them.
+
+Every expectation, verified on every build. You get verdicts, evidence, and the release gate.
+
+Example verdicts (illustrative, representative of what the bench reports):
+- Security: "The 'T&C' acceptance button is rendered off-screen. Blocker for compliance."
+- Dax (Build Analyzer): "Certification Score: 68/100. Unsafe to ship. Crash rate stable, but 3 critical ANRs detected."
+- Ember (Product): "Checkout flow diverges from the approved spec. Gap caught before a line was written."
+- Genie (Design): "Primary CTA contrast is 2.7:1, below your brand standard. Flagged in review."
+
+## Everyone ships with more confidence.
+
+- **Developers**: Ship without the review queue. Expert verdicts on every build, before anyone has to ask. Guardrails for your coding agents.
+- **Engineering leaders**: Know what is ready to ship. Release readiness for every team in one place. Standards enforced, evidence on demand.
+- **QA & quality**: Author the standard. Stop gatekeeping. Full coverage on every release, growing with the product instead of headcount.
+
+## ROI
+
+Your team size, releases, validation hours, and blocking incidents in. The annual cost of checking by hand, out. Calculator: https://www.aucert.ai/roi
+
+A worked example. Inputs: Mobile engineers 25, Releases / month 4, Validation hours / engineer / release 5, Blocking incidents / quarter 3. Outputs: 450/ yr Engineering days reclaimed, $934,615 Annual value recovered. Illustrative only. Run your own numbers in the calculator.
+
+## Book a demo.
+
+Book 25 minutes with Aucert's founders on Google Meet, or leave your email and company. We will show you what the bench finds in your app.
+
+- Book a call: https://cal.com/vivek-soneja-aucert/25min (25 minutes with the founders on Google Meet)
+- Form and next steps: [Contact](/contact.md)
+
+## Get your first scan on us.
+
+Send us your app’s store link. Aucert’s agents scan it, and we email you the report.
+
+- Form: https://www.aucert.ai/#validate (two fields: App Store or Google Play link and work email for the report)
+- Sample report: https://www.aucert.ai/sample-scan/
+
+## Links
+
+- [Team](/team.md): founders and the agent bench
+- [ROI calculator](/roi.md)
+- [Contact](/contact.md): contact@aucert.ai
+- [Aucert on X](https://x.com/aucert_official)
+- [Aucert on LinkedIn](https://www.linkedin.com/company/aucert/)
+- [Aucert on YouTube](https://www.youtube.com/channel/UCd_tnVKd2vJESmrxpayoe-Q)
+
+
+---
+
+<!--
+site: https://www.aucert.ai
+page: /team
+default_mode: human (HTML)
+agent_mode: this file: structured site content for LLMs/agents
+purpose: Who builds Aucert: founders and the agent bench
+refs: llms.txt=/llms.txt, full=/llms-full.txt, sitemap=/sitemap-index.xml
+-->
+
+# Team: Meet the minds keeping your releases honest.
+
+The people, and the agents, turning rapid development into reliable production.
+
+## Founders: Operators who have lived this problem.
+
+### Vivek Soneja (Founder · CEO)
+
+San Francisco Bay Area · MS CS, Georgia Tech. 15+ years building mobile, since Android Cupcake (2009). Companies: WhatsApp, Meta, Flipkart, PhonePe.
+
+- Improved WhatsApp’s Android app for billions of users, at Meta
+- Founding architect at PhonePe, first commit to 500M+ users
+- Built Flipkart’s apps from scratch on the original app team
+- Owned the mobile QA pipelines Aucert now automates
+
+### Rajesh Kumar (Founder · CTO)
+
+Bengaluru · University of Wisconsin-Whitewater. Holds a US patent for the exact QA problem we’re solving. Companies: PayPal, Multiplier.
+
+- A decade in PayPal’s core payments infrastructure
+- Built Multiplier’s 0→1 global payroll across 80+ countries
+- Shipped under finance-grade compliance, the policy layer Aucert now encodes
+- Leading the shift to AI-driven quality. Knows why AI alone isn’t enough
+
+## Why this team
+
+01. **Lived the bottleneck.** Shipped at billions-scale through Apple & Google review: every rejection, hotfix, and 3 AM production fire.
+02. **Owned the pipeline.** Built and patented the exact QA systems Aucert now automates.
+03. **Building the platform.** Watched AI codegen overwhelm that pipeline from the inside. Now building the layer that removes it.
+
+## The agent bench
+
+- **Sage** (Steward): runs the bench for you
+- **Genie** (Design): your pickiest designer
+- **Iris** (Accessibility): sees what users can’t
+- **Vera** (Validation): checks every promise
+- **Pax** (Google Play policy): knows every Play rule
+- **Ash** (Apple App Store policy): knows every Apple rule
+- **Dax** (Build Analyzer): inspects every build
+- **Ember** (Product): your sharpest PM
+- **Security**: your most paranoid eye
+- Create your own expert: built for your product
+
+## Links
+
+- [Home](/index.md)
+- [Contact](/contact.md): contact@aucert.ai
+
+
+---
+
+<!--
+site: https://www.aucert.ai
+page: /roi
+default_mode: human (HTML)
+agent_mode: this file: structured site content for LLMs/agents
+purpose: ROI calculator: quantify what verification costs and what Aucert returns
+refs: llms.txt=/llms.txt, full=/llms-full.txt, sitemap=/sitemap-index.xml
+-->
+
+# ROI calculator
+
+What verification is costing you.
+
+Your team size, releases, validation hours, and blocking incidents in. The annual cost of checking by hand, out.
+
+Inputs (name: range, default):
+
+- Mobile engineers: 3–200, default 25
+- Releases per month: 1–12, default 4
+- Fully-loaded cost per engineer (yr): 60000–350000, default 150000
+- Validation hours per engineer, per release: 1–40, default 5
+- Release-blocking incidents per quarter: 0–12, default 3
+- Validation effort Aucert automates: 20–90, default 60%
+- Incidents caught before release: 30–95, default 75%
+- Cost per blocking incident: 10000–400000, default 75000
+
+Outputs: annual value recovered (dollars), engineering days reclaimed per year, blocking incidents prevented per year.
+
+At the default inputs the calculator returns **$934,615** recovered per year, **450** engineering days reclaimed, and **9** blocking incidents prevented.
+
+## How this is calculated
+
+- Hours saved = engineers × validation hours each per release × releases/yr × the share Aucert automates.
+- Hourly cost = fully-loaded salary ÷ 2,080 working hours.
+- Incident value = incidents/yr × the share caught pre-release × cost per incident.
+- Defaults are illustrative starting points. Replace every one with your own.
+
+Interactive version (requires a browser): https://www.aucert.ai/roi
+
+## Links
+
+- [Home](/index.md)
+- [Contact](/contact.md): contact@aucert.ai
+
+
+---
+
+<!--
+site: https://www.aucert.ai
+page: /contact
+default_mode: human (HTML)
+agent_mode: this file: structured site content for LLMs/agents
+purpose: How to reach Aucert
+refs: llms.txt=/llms.txt, full=/llms-full.txt, sitemap=/sitemap-index.xml
+-->
+
+# Contact
+
+Book a demo. Book 25 minutes with Aucert's founders on Google Meet, or leave your email and company. We will show you what the bench finds in your app.
+
+- Book a call: https://cal.com/vivek-soneja-aucert/25min (25 minutes with the founders on Google Meet)
+- Email: contact@aucert.ai
+- Form: https://www.aucert.ai/contact/ (your email and company)
+- Website: https://www.aucert.ai
+
+## What happens next
+
+01. **Tell us where it hurts**: Your platform, release cadence, and the checks that keep slipping.
+02. **We scan your app**: The bench explores a build and reports what it finds: screens, flows, and gaps.
+03. **You see real findings**: We walk the results together, against your standards, not a generic checklist.
+
+Helpful to include: Android or iOS (or both), Releases per month, Who signs off today, Your biggest release risk, Compliance or security requirements.
+
+## Links
+
+- [Home](/index.md)
+- [Team](/team.md)
+
+
+---
+
+<!--
+site: https://www.aucert.ai
+page: /legal/terms/
+default_mode: human (HTML)
+agent_mode: this file: the full text of this legal document
+version: 2026-10-19
+effective: 2026-10-19
+status: draft
+refs: llms.txt=/llms.txt, full=/llms-full.txt, sitemap=/sitemap-index.xml
+-->
+
+# Terms of Service
+
+> Draft. Under review by counsel and not yet in force.
+
+Version 2026-10-19 · Effective 19 October 2026
+
+These Terms of Service (the **Terms**) are the Cover Page to the [Common Paper Cloud Service Standard Terms, Version 2.1](https://commonpaper.com/standards/cloud-service-agreement/2.1/) (the **Standard Terms**), which are incorporated by reference. Together they form the agreement between you and Aucert Inc. If this Cover Page and the Standard Terms conflict, this Cover Page controls. Capitalized terms not defined here have the meaning given in the Standard Terms.
+
+If you and Aucert have signed an Order Form or a separate written agreement, that document controls where it conflicts with these Terms.
+
+## How you accept
+
+You accept these Terms by checking the box at sign-up, by signing an Order Form that references them, or by using the Product. If you accept on behalf of an organization, you confirm that you have authority to bind it, and "Customer" and "you" mean that organization.
+
+## Key terms
+
+| Variable | Value |
+|---|---|
+| **Provider** | Aucert Inc., a Delaware corporation ("Aucert", "we") |
+| **Customer** | The organization or person that accepts these Terms ("you") |
+| **Effective Date** | The date you first accept these Terms |
+| **Product** | The Aucert platform: the console at console.aucert.ai, the API, the command-line tool, the Aucert desktop application, the device relay, and the AI agents that run inside them, as described at [aucert.ai](https://www.aucert.ai) and in the documentation |
+| **Subscription Period** | Month to month, unless an Order Form states otherwise |
+| **Non-Renewal Notice Date** | At least 30 days before the end of the current Subscription Period |
+| **Fees** | The fees for your plan as published in the Product or stated in an Order Form |
+| **Payment Process** | Paid in advance by the payment method on your account, or as invoiced under an Order Form (due 30 days from invoice) |
+| **Use Limitations** | The limits of your plan (scans, devices, seats, storage) as shown in the Product or in an Order Form |
+| **Technical Support** | Email support at [support@aucert.ai](mailto:support@aucert.ai) during business hours (Pacific time). Enterprise support levels are set in the Order Form |
+| **Governing Law** | The laws of the State of Delaware, USA |
+| **Chosen Courts** | The state and federal courts located in Delaware |
+| **General Cap Amount** | The greater of the Fees you paid in the 12 months before the claim and US$100 |
+| **Increased Claims** | Breach of Section 3 (Privacy & Security) or Section 10 (Confidentiality) of the Standard Terms, and Aucert's indemnification obligations for Provider Covered Claims |
+| **Increased Cap Amount** | Two times the General Cap Amount |
+| **Unlimited Claims** | Your indemnification obligations for Customer Covered Claims, and your breach of Section 2 (Restrictions & Obligations) or the Acceptable Use Policy |
+| **Provider Covered Claims** | Claims that the Product, as provided by Aucert, infringes a third party's intellectual property rights |
+| **Customer Covered Claims** | Claims arising from Customer Content, the apps you submit for testing, your test credentials and test accounts, or your use of the Product in breach of these Terms |
+| **Additional Warranties** | None |
+| **Prohibited Data** | Payment card data regulated by PCI DSS, protected health information regulated by HIPAA, and government identification numbers, except synthetic or test values inside a non-production environment of your own app |
+| **Notice Address** | Aucert: [legal@aucert.ai](mailto:legal@aucert.ai). Customer: the email address on your account |
+
+## Modifications to the Standard Terms
+
+### A. Account types
+
+**A.1 Enterprise Customer.** You are an Enterprise Customer if you have signed an Order Form with Aucert or your organization is on an Enterprise plan. Aucert sets your organization's type to Enterprise when either happens, and the type is shown in your organization's settings. The commitments in Section B.1 and B.3(a) apply to you and cannot be switched off.
+
+**A.2 Individual Account.** Every other account is an Individual Account. Individual Accounts are for personal use and for evaluating the Product. If you use the Product in the course of your employment or on behalf of a company, you must do so through that company's Aucert organization. Aucert may ask you to move work use to a company organization and may suspend an Individual Account that is used for an employer's apps at scale.
+
+### B. Data use and AI (replaces Section 1.6 "Machine Learning" of the Standard Terms)
+
+**B.1 Enterprise Customers.** Aucert does not use Enterprise Customer Content to train, fine-tune, evaluate or improve any model, service or agent, and does not use it for any purpose other than providing the Product to you and meeting its obligations under this agreement. Nothing is aggregated, de-identified or retained for Aucert's own benefit. This commitment cannot be changed by a setting and applies to every person in your organization.
+
+**B.2 Individual Accounts.** You authorize Aucert to use your Usage Data and Customer Content to develop, train or improve the Product and the AI agents inside it, subject to all of the following: (a) Customer Content is aggregated with other customers' content before any such use; (b) Aucert uses commercially reasonable efforts, consistent with industry-standard technology, to de-identify it first; (c) screenshots, screen recordings, UI hierarchies and credentials are never reproduced, shared or shown to another customer as a result; (d) Aucert will not attempt to re-identify you, your users or your app from the result; and (e) you may withdraw this authorization at any time with the "Help improve Aucert's agents" setting in your organization's settings, after which Aucert stops the uses in this Section B.2 for content processed from that point on. Withdrawing does not affect Usage Data, which Aucert may use under Section 1.4 of the Standard Terms, or processing needed for security, abuse prevention or to provide the Product. Nothing in this Section reduces Aucert's obligations for Personal Data under Applicable Data Protection Laws.
+
+**B.3 AI providers.** The Product sends parts of Customer Content (screenshots, UI hierarchies, on-screen text, your expectations) to third-party AI providers to run the agents. (a) For Enterprise Customers, every AI provider that processes Enterprise Customer Content does so under a zero data retention agreement with Aucert and is contractually prohibited from using it to train models. (b) For Individual Accounts, every AI provider is contractually prohibited from using Customer Content to train models. The current providers, what each receives, and the terms each operates under are listed on the [Subprocessors](/legal/subprocessors/) page, which Aucert updates with at least 30 days' notice before adding a provider.
+
+**B.4 Learning inside your organization.** The Product builds knowledge about your app as it works: a graph of screens and flows, expectations, remembered paths and past verdicts. That knowledge is Customer Content. It belongs to you, is scoped to your organization, and is never shared with another customer.
+
+**B.5 Output.** Issues, flows, reports, test artifacts and other material the agents generate for you (**Output**) are Customer Content and are owned by you. Output is produced by AI and may be incomplete or wrong. It is not a substitute for human review, and you are responsible for the decisions you make from it, including whether to release an app. Aucert does not warrant that the Product will find every defect, and is not liable for any defect in your app or for its consequences, whether or not the Product tested the affected flow.
+
+### C. Your apps, credentials and devices (additions to Section 2 and Section 6 of the Standard Terms)
+
+**C.1 Authorization to test.** You represent that you own, or are authorized by its owner to test, every app, build and environment you submit to the Product, and that you have the right to supply every credential, test account and device you connect. You will not submit an app you do not have the right to test.
+
+**C.2 Test data.** You will use test or staging environments and test accounts wherever possible. The agents act inside your app the way a user would, including tapping buttons, filling forms and completing flows. You are responsible for the consequences of actions taken in environments you connect, including production environments.
+
+**C.3 Devices and the desktop application.** Devices, emulators and simulators run on hardware you control. Aucert grants you a limited, non-exclusive, non-transferable licence to install and run the Aucert desktop application on machines you own or control, solely to use the Product. You are responsible for the device, the other software on it, and for having the consent of the device's owner.
+
+**C.5 Real data on screen.** Screenshots, recordings and UI hierarchies capture whatever your app displays. Aucert stores them as Customer Content and sends parts of them to AI providers under Section B.3. Do not run the Product against real customer or end-user data. If you connect a real account or a production environment, any personal, financial or other sensitive data that appears on screen is captured because of your choice. You are responsible for having the right to submit it, and Aucert has no liability for its capture, storage or processing beyond its obligations under Section 3 of the Standard Terms and the Data Processing Agreement.
+
+**C.4 Acceptable Use Policy.** The [Acceptable Use Policy](/legal/aup/) is part of these Terms. A breach of it is a material breach of this agreement, and Aucert may suspend access under Section 5 of the Standard Terms while it remains uncured.
+
+### D. Privacy and data processing
+
+**D.1** The [Privacy Policy](/legal/privacy/) describes how Aucert processes personal data. Where Aucert processes Customer Personal Data on your behalf, the [Data Processing Agreement](/legal/dpa/) applies and is incorporated into these Terms. Enterprise Customers may request a countersigned copy.
+
+**D.2** The [Security](/security/) page describes the security measures Aucert maintains and is the Security Policy referred to in the Standard Terms and the Data Processing Agreement.
+
+### E. Publicity
+
+Aucert will not use your name or logo in marketing or customer lists without your prior written consent. This replaces any publicity right in the Standard Terms.
+
+### F. Beta features
+
+Features labelled beta, preview or early access are provided as is, may change or be withdrawn, and are excluded from any support or service level commitments. Everything else in these Terms, including Section B, applies to them.
+
+### G. Changes to these Terms
+
+Aucert may update these Terms. For material changes, Aucert gives at least 30 days' notice by email or in the Product before they take effect, and asks you to accept the new version at your next sign-in. For Enterprise Customers under an Order Form, changes take effect at the start of the next Subscription Period unless agreed otherwise in writing. Continued use after the effective date means you accept the new version. Every version is kept at its own address (this version: [/legal/terms/2026-10-19/](/legal/terms/2026-10-19/)) and is never edited after publication; the version you accepted is recorded on your account and stays readable at that address. Earlier versions are listed at the bottom of this page.
+
+## Attribution
+
+This agreement uses the Common Paper Cloud Service Agreement, Version 2.1, available under the [Creative Commons Attribution 4.0 licence](https://creativecommons.org/licenses/by/4.0/). The Standard Terms are reproduced unchanged at the link above; every change Aucert makes is on this Cover Page.
+
+## Versions
+
+- **2026-10-19**, version 1. First publication.
+
+
+---
+
+<!--
+site: https://www.aucert.ai
+page: /legal/privacy/
+default_mode: human (HTML)
+agent_mode: this file: the full text of this legal document
+version: 2026-10-19
+effective: 2026-10-19
+status: draft
+refs: llms.txt=/llms.txt, full=/llms-full.txt, sitemap=/sitemap-index.xml
+-->
+
+# Privacy Policy
+
+> Draft. Under review by counsel and not yet in force.
+
+Version 2026-10-19 · Effective 19 October 2026
+
+This policy explains how Aucert Inc. ("Aucert", "we") handles personal data on the website at aucert.ai (the **Website**) and in the Aucert platform (the **Product**). It applies to visitors, to people who hold an Aucert account, and to people whose data appears inside the apps our customers test.
+
+## 1. Two roles
+
+We act in two different roles, and your rights differ between them.
+
+- **For the Website and your account, Aucert is the controller.** We decide why and how to process the data you give us when you visit, contact us or sign up.
+- **For Customer Content, Aucert is a processor** (a "service provider" under US state laws). Customer Content is what a customer uploads or generates in the Product: app builds, screenshots, UI hierarchies, test credentials, expectations, issues, reports and the knowledge the agents build about the app. We process it only on the customer's instructions under the [Terms of Service](/legal/terms/) and the [Data Processing Agreement](/legal/dpa/). If your personal data appears inside an app a customer is testing, that customer is the controller, and requests about it should go to them. We help them respond.
+
+## 2. What we collect
+
+**Account data.** Name, email address, organization name, the sign-in method you use, and sign-in events. Sign-in is verified by our identity provider, Descope; Aucert then issues its own session.
+
+**Billing data.** When a plan is paid for, the payment is handled by a payment processor. We receive the plan, invoice history and the last digits and expiry of a card; we never receive or store full card numbers.
+
+**Customer Content.** Described in Section 1. It includes test credentials for your app, which are held in an encrypted vault and never shown in plain text without an audited, allow-listed reveal.
+
+**Usage Data.** How the Product is used: which features run, scan counts and durations, device types, errors, performance measurements and logs. Logs are redacted of tokens, credentials and AI prompt and response bodies before storage.
+
+**Website analytics.** Our analytics is self-hosted and cookieless. For each page view it records the page path, a random identifier that lives for one page load, time on page, scroll depth, coarse country and browser type. It does not record or store your IP address, and it does not identify you across visits.
+
+**Communications.** What you send us through the contact form (your email address and message), support email or other channels.
+
+**Call bookings.** The booking calendar on the Website is provided by Cal.com. When you book a call, you give Cal.com your name, your email address and anything you add to the booking; Cal.com creates the calendar invite and shares those details with us.
+
+We do not collect data from children. The Product is for people aged 18 and over.
+
+## 3. Why we use it and on what basis
+
+| Purpose | Data | Legal basis (GDPR / UK GDPR) |
+|---|---|---|
+| Provide the Product, run scans and agents, show results | Account data, Customer Content, Usage Data | Performance of a contract |
+| Create and secure your account, sign you in, prevent fraud and abuse | Account data, Usage Data | Performance of a contract; legitimate interest in security |
+| Bill for paid plans | Account data, billing data | Performance of a contract; legal obligation (tax, accounting) |
+| Support you and answer your messages | Communications, account data | Performance of a contract; legitimate interest |
+| Arrange and hold the calls you book | Call bookings | Steps taken at your request before a contract; legitimate interest |
+| Improve the Product and its agents | Usage Data; Customer Content from Individual Accounts only, aggregated and de-identified, unless you opt out (Terms, Section B.2) | Legitimate interest; your authorization under the Terms |
+| Understand how the Website is used | Website analytics (no identifiers) | Legitimate interest |
+| Send product and account notices | Account data | Performance of a contract |
+| Send marketing email | Email address | Consent (you can withdraw at any time) |
+| Comply with law and enforce our terms | Any of the above | Legal obligation; legitimate interest |
+
+We never use Enterprise Customer Content for any purpose other than providing the Product (Terms, Section B.1).
+
+## 4. Artificial intelligence
+
+The agents send parts of Customer Content to third-party AI providers: screenshots, UI hierarchies, on-screen text and the expectations you wrote. The current providers, what each receives and the terms it operates under are on the [Subprocessors](/legal/subprocessors/) page. Every provider is contractually prohibited from training on Customer Content. For Enterprise Customers, every provider also operates under a zero data retention agreement.
+
+Aucert itself trains no models today. The learning the Product does about your app (its screens, flows, expectations and past verdicts) stays inside your organization and is Customer Content. Individual Accounts additionally authorize aggregated, de-identified use to improve the agents, with an opt-out in settings; Enterprise Customers do not.
+
+Where you test an app that other people use, screenshots may incidentally contain their personal data. Use test environments and test accounts wherever you can; the Terms require it where possible.
+
+## 5. Who we share it with
+
+- **Subprocessors**, listed with their purpose and location on the [Subprocessors](/legal/subprocessors/) page. Each is bound by a written agreement limiting its use of data to serving Aucert.
+- **Your organization.** Administrators of the Aucert organization you belong to can see your name, email and activity inside it.
+- **Legal and safety.** Where required by law, to respond to lawful requests, to protect the rights, safety or property of Aucert, our customers or others, or to enforce our terms. We tell the affected customer unless the law prevents it.
+- **A successor.** If Aucert is acquired or merges, data may transfer to the successor under this policy.
+
+We do not sell personal data, we do not share it for cross-context behavioural advertising, and we use no advertising pixels or trackers on the Website or in the Product.
+
+## 6. Where it is kept and international transfers
+
+Aucert is based in the United States and hosts the Product on Amazon Web Services in the us-west-2 (Oregon) region, under a policy that prevents storage in any other region. If you are in the EEA, the UK or Switzerland, your data is transferred to the United States. For Customer Content, the transfer is governed by the Standard Contractual Clauses and UK Addendum incorporated in the [Data Processing Agreement](/legal/dpa/). For account and Website data, we rely on the same clauses with our subprocessors and on your contract with us.
+
+## 7. How long we keep it
+
+- **Customer Content** is kept for as long as your account is active. When an organization is closed or asks us to delete its content, we delete it within 60 days; backups expire within a further 35 days. Customers can also ask us to delete specific builds, scans or secrets at any time.
+- **Account data** is kept while the account exists and for up to 90 days after closure, except what we must keep for tax, accounting or legal reasons.
+- **Usage Data and logs** are kept for 30 days in identifiable form; aggregated statistics may be kept longer.
+- **Website analytics** carries no identifier and is kept as aggregate statistics.
+- **Communications and call bookings** are kept for as long as needed to handle the matter and for our records.
+
+## 8. Security
+
+Our security measures are described on the [Security](/security/) page: encryption in transit and at rest, tenant isolation enforced in the database, an encrypted vault for test credentials, single-sign-on-only access for staff, and audit trails. No system is perfectly secure; if we learn of a breach affecting your personal data, we notify you and, where required, the regulator, without undue delay.
+
+## 9. Your rights
+
+Depending on where you live you may have the right to access, correct, delete or receive a copy of your personal data, to object to or restrict certain processing, to withdraw consent, and to complain to a supervisory authority. Residents of California and other US states with privacy laws also have the right to know what we collect and to not be discriminated against for exercising their rights. We do not sell or share personal data, so there is nothing to opt out of on that front.
+
+To exercise a right, email [privacy@aucert.ai](mailto:privacy@aucert.ai) from the address on your account, or ask your organization's administrator. We respond within 30 days (45 days for US state law requests), and may ask you to verify your identity. You can use an authorized agent where the law allows. If you are in the EEA or UK and are unhappy with our response, you may complain to your local data protection authority.
+
+If your request concerns data inside an app a customer is testing, we will direct you to that customer and help them respond.
+
+## 10. Cookies
+
+The Website sets no cookies. The booking calendar on the Website is a frame served by Cal.com, loaded only when you reach it; any cookies or browser storage Cal.com uses inside that frame (for example, to hold the time you are booking) are Cal.com's, and Aucert cannot read them. The Product sets only the cookies and browser storage needed to keep you signed in and to remember your preferences; these are strictly necessary and are not used for tracking or advertising. Because we use no optional cookies, there is no cookie banner to accept.
+
+## 11. Changes
+
+We post changes here with a new effective date and version. For material changes we notify account holders by email or in the Product at least 30 days in advance. Earlier versions are listed below.
+
+## 12. Contact
+
+Aucert Inc.
+[privacy@aucert.ai](mailto:privacy@aucert.ai)
+[Registered address]
+
+## Versions
+
+- **2026-10-19**, version 1. First publication.
+
+
+---
+
+<!--
+site: https://www.aucert.ai
+page: /legal/aup/
+default_mode: human (HTML)
+agent_mode: this file: the full text of this legal document
+version: 2026-10-19
+effective: 2026-10-19
+status: draft
+refs: llms.txt=/llms.txt, full=/llms-full.txt, sitemap=/sitemap-index.xml
+-->
+
+# Acceptable Use Policy
+
+> Draft. Under review by counsel and not yet in force.
+
+Version 2026-10-19 · Effective 19 October 2026
+
+This Acceptable Use Policy is part of the [Terms of Service](/legal/terms/). It exists because Aucert's agents act inside real apps on real devices, the way a user would, so what you point them at matters.
+
+## You may
+
+- Test apps, builds and environments that you own or are authorized by their owner to test.
+- Supply test accounts and credentials that you created or are authorized to use for testing.
+- Connect devices, emulators and simulators that you own or control, with the consent of their owner.
+- Use the Output for your own quality engineering, release decisions and internal reporting.
+
+## You may not
+
+- **Test without authorization.** Submit an app, build or environment you do not own and are not authorized to test, or a third party's production service.
+- **Use credentials you do not control.** Supply an account, token or key that belongs to someone else, that was obtained without permission, or that you are not authorized to use for testing.
+- **Cause harm through the agents.** Direct the agents to make purchases, send messages, delete data or take other consequential actions in a production environment without the explicit intent to do so and the authority to bear the consequences.
+- **Attack or probe.** Use the Product to find or exploit vulnerabilities in systems you are not authorized to test, to overload a service, or to bypass security, rate limits or anti-bot controls of any service other than your own app.
+- **Scrape or automate for other ends.** Use the agents to collect data, interact with other people's services, or automate anything other than testing your own app.
+- **Submit prohibited content.** Upload malware, or content that is unlawful, infringing, or that you do not have the right to share.
+- **Submit Prohibited Data** as defined in the Terms (payment card data, protected health information, government identification numbers), except synthetic values inside a non-production environment of your own app.
+- **Resell or share access.** Resell, sublicense or share your account, or provide the Product to third parties as a service.
+- **Reverse engineer or compete.** Reverse engineer the Product, extract its models or prompts, or use the Product or its Output to build or train a competing product or model.
+- **Circumvent limits.** Evade plan limits, create accounts to avoid suspension, or interfere with the Product's operation.
+
+## Enforcement
+
+Aucert may suspend an account or a scan, remove content, or terminate the agreement for a breach of this policy, as set out in the Terms. Where practical, Aucert gives notice and a chance to fix the problem first. Aucert reports unlawful activity to the authorities where required.
+
+Report abuse to [abuse@aucert.ai](mailto:abuse@aucert.ai).
+
+## Versions
+
+- **2026-10-19**, version 1. First publication.
+
+
+---
+
+<!--
+site: https://www.aucert.ai
+page: /legal/dpa/
+default_mode: human (HTML)
+agent_mode: this file: the full text of this legal document
+version: 2026-10-19
+effective: 2026-10-19
+status: draft
+refs: llms.txt=/llms.txt, full=/llms-full.txt, sitemap=/sitemap-index.xml
+-->
+
+# Data Processing Agreement
+
+> Draft. Under review by counsel and not yet in force.
+
+Version 2026-10-19 · Effective 19 October 2026
+
+This Data Processing Agreement (the **DPA**) is the Cover Page to the [Common Paper Data Processing Agreement Standard Terms, Version 1.1](https://commonpaper.com/standards/data-processing-agreement/1.1/) (the **DPA Standard Terms**), which are incorporated by reference. It supplements the [Terms of Service](/legal/terms/) or the Order Form between the Customer and Aucert Inc. (the **Agreement**), and applies whenever Aucert processes Customer Personal Data on the Customer's behalf. If this Cover Page and the DPA Standard Terms conflict, this Cover Page controls. Capitalized terms not defined here have the meaning given in the DPA Standard Terms.
+
+Accepting the Terms of Service accepts this DPA. Enterprise Customers may request a countersigned copy from [legal@aucert.ai](mailto:legal@aucert.ai).
+
+## Key terms
+
+| Variable | Value |
+|---|---|
+| **Agreement** | The Aucert Terms of Service, or the Order Form that references them, in force between the parties |
+| **Provider** | Aucert Inc., a Delaware corporation, [Registered address] |
+| **Customer** | The organization that accepted the Agreement |
+| **Approved Subprocessors** | The list at [aucert.ai/legal/subprocessors](/legal/subprocessors/), as updated under the DPA Standard Terms with at least 30 days' notice |
+| **Provider Security Contact** | [security@aucert.ai](mailto:security@aucert.ai) |
+| **Security Policy** | The measures described at [aucert.ai/security](/security/), which is Annex II |
+| **Governing Member State** | Ireland, for the EEA Standard Contractual Clauses |
+| **UK transfers** | The UK International Data Transfer Addendum applies, as set out in the DPA Standard Terms |
+| **Swiss transfers** | Section 3.4 of the DPA Standard Terms applies |
+
+## Annex I(A): parties
+
+| | Data exporter | Data importer |
+|---|---|---|
+| **Name** | The Customer | Aucert Inc. |
+| **Role** | Controller (or processor on behalf of its own customers) | Processor |
+| **Contact** | The administrator email on the Customer's account | [privacy@aucert.ai](mailto:privacy@aucert.ai) |
+
+## Annex I(B): description of the processing
+
+| | |
+|---|---|
+| **Subject matter** | Automated quality engineering of the Customer's mobile apps: running the apps on devices, observing their screens and behaviour, and reporting issues |
+| **Nature and purpose** | Hosting, storing, analysing and displaying Customer Content; sending parts of it to AI providers to drive the agents; building a per-customer knowledge graph of the app; all to provide the Product under the Agreement |
+| **Categories of data subjects** | The Customer's staff who use the Product; and, incidentally, users of the Customer's app whose data appears on screens the agents capture (test accounts where the Customer follows the Terms) |
+| **Categories of personal data** | Staff: name, email, activity in the Product. App users, incidentally: whatever the app displays on screen, which may include names, contact details, account identifiers and content. Test credentials supplied by the Customer, held in the encrypted vault |
+| **Special category data** | None intended. The Customer agrees not to submit Prohibited Data (Terms, Key terms) and to use test environments and accounts wherever possible |
+| **Frequency** | Continuous, for the term of the Agreement |
+| **Duration** | The term of the Agreement plus the deletion period in Section 7 of the DPA Standard Terms (60 days, with backups expiring within a further 35 days) |
+| **Transfers to subprocessors** | As listed on the Subprocessors page, for the purposes stated there |
+
+## Annex I(C): competent supervisory authority
+
+The Data Protection Commission of Ireland for EEA transfers; the Information Commissioner's Office for UK transfers.
+
+## Annex II: technical and organisational measures
+
+The measures on the [Security](/security/) page form Annex II. In summary: hosting in a single AWS region under an organisation policy; encryption in transit on public networks and at rest, with customer-managed keys for the database and backups; tenant isolation enforced by row-level security in the database and verified on every schema change; test credentials in a dedicated encrypted vault with audited reveal; staff access by single sign-on only, production limited to a named group, no long-lived access keys; audit trails on every mutable record; redacted logs; daily backups retained 35 days; vulnerability reports to [security@aucert.ai](mailto:security@aucert.ai).
+
+## Additional terms
+
+**Section 5.2 (Security Reports) does not yet apply.** Aucert has not yet obtained a Report from an independent third-party auditor, as the [Security](/security/) page states under "Not yet in place". Until Aucert publishes there that a Report exists, Section 5.2 of the DPA Standard Terms is replaced by this sentence: Aucert demonstrates compliance under Section 5.1 (information and records) and Section 5.3 (written responses to reasonable security questionnaires, once a year, to the Provider Security Contact). When a Report exists, Section 5.2 applies as written from the date the Security page says so.
+
+**Enterprise Customers.** Section B.1 and B.3(a) of the Terms of Service (no use of Customer Content beyond providing the Product; zero data retention and no-training terms with every AI provider) are processing instructions under this DPA.
+
+**Individual Accounts.** The aggregated, de-identified use described in Section B.2 of the Terms of Service is a processing instruction of the Customer under this DPA for as long as the Customer has not opted out.
+
+## Attribution
+
+This DPA uses the Common Paper Data Processing Agreement, Version 1.1, available under the [Creative Commons Attribution 4.0 licence](https://creativecommons.org/licenses/by/4.0/). The DPA Standard Terms are reproduced unchanged at the link above; every change Aucert makes is on this Cover Page.
+
+## Versions
+
+- **2026-10-19**, version 1. First publication.
+
+
+---
+
+<!--
+site: https://www.aucert.ai
+page: /legal/subprocessors/
+default_mode: human (HTML)
+agent_mode: this file: the full text of this legal document
+version: 2026-10-19
+effective: 2026-10-19
+status: draft
+refs: llms.txt=/llms.txt, full=/llms-full.txt, sitemap=/sitemap-index.xml
+-->
+
+# Subprocessors
+
+> Draft. Under review by counsel and not yet in force.
+
+Version 2026-10-19 · Effective 19 October 2026
+
+Aucert uses the following third parties to provide the Product. Each is bound by a written agreement that limits its use of data to providing its service to Aucert. This page is the list of Approved Subprocessors referred to in the [Data Processing Agreement](/legal/dpa/) and the AI provider list referred to in Section B.3 of the [Terms of Service](/legal/terms/).
+
+## Infrastructure
+
+| Subprocessor | Purpose | Data | Location |
+|---|---|---|---|
+| Amazon Web Services, Inc. | Hosting: compute, database, object storage, secrets, backups | All Customer Content and account data | United States (us-west-2, Oregon). A single-region policy prevents data from being stored elsewhere |
+| Cloudflare, Inc. | DNS, edge network and tunnel in front of the console and API, static hosting of this website | Traffic in transit; no Customer Content is stored | Global edge network; data is not stored at the edge |
+| Descope Inc. | Sign-in and identity verification | Name, email address, sign-in events | United States |
+
+## AI providers
+
+The agents send parts of Customer Content to these providers to answer questions about the app under test: screenshots, UI hierarchies, on-screen text and your expectations. Aucert does not send your Aucert account data, the contents of the credential vault, or your billing data as inputs. A screenshot or UI hierarchy shows whatever your app displayed at that moment, which can include personal data of the app's users or values entered during the test; the [Terms](/legal/terms/) require test environments and test accounts wherever possible for that reason.
+
+| Provider | What it does for Aucert | Training on your content | Retention | Location |
+|---|---|---|---|---|
+| OpenAI, LLC | Vision and reasoning models that drive the agents | Prohibited under API terms | Zero data retention: in progress. Until signed, OpenAI's API default applies (up to 30 days for abuse monitoring, then deleted) | United States |
+| TypeSafe, Inc. (typesafe.ai) | Decision model for yes/no, choice and "where is X" questions about a screen | Prohibited by agreement | Zero data retention agreement in place | United States |
+| Amazon Web Services, Inc. (Amazon Bedrock) | Text embeddings for the knowledge graph | Not used for training by AWS | Not stored by AWS after the request | United States (cross-region inference profiles within the US) |
+| Microsoft Corporation (Microsoft Azure) | Planned: AI model hosting for the agents. Not yet processing Customer Content; this row is the advance notice required below | Prohibited under Azure OpenAI terms | Zero data retention: to be put in place before any Customer Content is sent | United States |
+
+A provider marked "planned" receives no Customer Content until its row says it does, at least 30 days after it is listed. Enterprise Customer Content is sent only to providers whose row reads "zero data retention agreement in place" (Terms, Section B.3(a)). Aucert does not sign an Enterprise Order Form, and does not activate an Enterprise plan, while any provider the agents use lacks one.
+
+## Business operations
+
+| Subprocessor | Purpose | Data | Location |
+|---|---|---|---|
+| Google LLC (Google Workspace) | Email and documents for support and contact | Email you send to Aucert | United States |
+| Cal.com, Inc. | Scheduling the calls booked on this website | Name, email address and booking notes of people who book a call | United States |
+| GitHub, Inc. | Source code hosting and continuous integration | No Customer Content | United States |
+
+## Changes
+
+Aucert updates this page at least 30 days before a new subprocessor begins processing Customer Content. Enterprise Customers may subscribe to change notices by emailing [privacy@aucert.ai](mailto:privacy@aucert.ai), and may object to a new subprocessor under the Data Processing Agreement.
+
+## Versions
+
+- **2026-10-19**, version 1. First publication.
+
+
+---
+
+<!--
+site: https://www.aucert.ai
+page: /security/
+default_mode: human (HTML)
+agent_mode: this file: the full text of this legal document
+version: 2026-10-19
+effective: 2026-10-19
+status: draft
+refs: llms.txt=/llms.txt, full=/llms-full.txt, sitemap=/sitemap-index.xml
+-->
+
+# Security
+
+> Draft. Under review by counsel and not yet in force.
+
+Version 2026-10-19 · Effective 19 October 2026
+
+Aucert runs your apps, sees their screens and holds your test credentials. This page says exactly how that data is protected today. Every statement here describes a control that exists now, not one that is planned. Where something is not yet in place, it says so.
+
+## Where your data lives
+
+- **One cloud, one region.** The Product runs on Amazon Web Services in us-west-2 (Oregon). An organisation-level policy denies every other region, so data cannot be created or stored elsewhere by mistake.
+- **Separate production account.** Production and development run in separate AWS accounts under one organisation. Nothing in production is shared with development.
+- **No public entry points.** The console, API and device relay are reached only through a Cloudflare tunnel. There is no public load balancer and no public IP address. The database is not reachable from the internet.
+- **Devices stay with you.** Emulators, simulators and physical phones run on hardware you control, driven by the Aucert desktop application. Live device video passes through the relay and is not stored.
+
+## Encryption
+
+- **In transit.** All traffic between you and the Product, and between the Product and its providers, is encrypted with TLS. Database connections require TLS.
+- **At rest.** The database, its backups and Kubernetes secrets are encrypted with a customer-managed AWS KMS key owned by Aucert. Object storage (builds, screenshots, scan evidence) is encrypted with AES-256. Public access to object storage is blocked at the account level.
+- **Test credentials.** Credentials you give us for your app are stored in AWS Secrets Manager under a dedicated, access-restricted path. The database holds only an opaque reference. A plain-text reveal requires an explicit per-person allow-list (empty by default) and writes an audit record. Payment-type secrets can never be revealed.
+
+## Tenant isolation
+
+- **Enforced by the database.** Every table that holds customer data has PostgreSQL row-level security enabled and forced. A query without the right tenant context returns nothing. The application's database role cannot bypass it.
+- **Checked on every change.** A conformance check runs on every schema change in our pipeline and fails the change if any tenant table lacks the policy.
+- **Your knowledge graph is yours.** The knowledge the agents build about your app is scoped to your organisation and never shared with another customer.
+
+## Access by Aucert staff
+
+- **Single sign-on only.** There are no IAM users and no long-lived access keys. Staff sign in through AWS Identity Center. Production access is limited to one named group; builders have development access only.
+- **Internal tools behind identity.** Logs, traces and admin tools sit behind Cloudflare Access, restricted to Aucert staff accounts.
+- **Automation without stored keys.** Continuous integration authenticates to AWS with short-lived OIDC tokens. No cloud credentials are stored in the repository.
+- **Guardrails.** Organisation policies prevent disabling audit logging or threat detection, acting as root, leaving the organisation, or using another region.
+
+## Logging and audit
+
+- **Audit trails.** Every table a person can change has a companion audit table holding the previous version of each row. Credential reveals write their own append-only audit record.
+- **No hard deletes.** The application cannot delete rows; deletion is a status change. Erasure on request is performed by an operator under a separate role.
+- **Redacted logs.** Authorization headers, cookies, API keys, tokens and AI prompt and response bodies are stripped before logs are stored. Our AI gateway does not log prompts or completions. Logs are kept for 30 days.
+
+## Backups and recovery
+
+- Automated database backups are kept for 30 days, with an independent daily copy kept for 35 days and encrypted with Aucert's key.
+- Deleted secrets remain recoverable for 30 days before they are destroyed.
+
+## AI providers
+
+The agents send screenshots, UI hierarchies and on-screen text to the AI providers listed on the [Subprocessors](/legal/subprocessors/) page, with the data-use terms each operates under. Your Aucert account data, the contents of the credential vault and your billing data are never inputs to these requests. A screenshot shows whatever the app displayed, so what reaches a provider is bounded by what you let the app show during a test; redaction of screen content before it leaves Aucert is not yet in place (see below). See Section B.3 of the [Terms of Service](/legal/terms/) for the commitments by account type.
+
+## Reporting a vulnerability
+
+Email [security@aucert.ai](mailto:security@aucert.ai). We acknowledge reports within two business days and keep you informed until the issue is resolved. Please do not test against other customers' data; use your own organisation.
+
+## Not yet in place
+
+- **Certifications.** Aucert does not yet hold SOC 2, ISO 27001 or any other certification, and has not yet commissioned an external penetration test. Both are planned; this page will say so when they exist.
+- **Encryption inside the cluster.** Traffic between services inside the production cluster is not yet mutually authenticated with TLS. Encryption in transit applies to every hop over a public network.
+- **Automatic retention.** Customer Content is kept until you delete it or close the organisation. Scheduled retention limits are planned.
+- **Screen-content redaction.** Screenshots and UI hierarchies are sent to AI providers as captured. Masking of personal data in screen content before it leaves Aucert is planned.
+- **Independent audit report.** No third-party audit Report exists yet, so Section 5.2 of the Data Processing Agreement is replaced by its Section 5.1 and 5.3 until one does.
+
+## Versions
+
+- **2026-10-19**, version 1. First publication.

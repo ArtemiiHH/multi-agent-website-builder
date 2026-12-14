@@ -1,0 +1,108 @@
+{
+  "company": "Archangel Health",
+  "tagline": "Physician-verified reinforcement learning environments",
+  "one_liner": "Archangel Health is an applied AI company focused on making models safe and reliable at medical tasks.",
+  "audience": "Frontier AI labs and other firms developing their own models (stated on site: \"We provide medical tasks, evals, and human data to frontier labs and other firms developing their own models.\")",
+  "primary_cta": { "label": "Contact us", "href": "#contact" },
+  "secondary_cta": null,
+  "nav": [
+    { "label": "Archangel Health (logo, home)", "href": "/" },
+    { "label": "Theme toggle (light/dark mode button)", "href": null }
+  ],
+  "sections": [
+    {
+      "type": "hero",
+      "heading": "About Us",
+      "body": "Archangel Health is an applied AI company focused on making models safe and reliable at medical tasks.",
+      "items": []
+    },
+    {
+      "type": "features",
+      "heading": "",
+      "body": "We build reinforcement learning environments that draw out the emerging capabilities of models, and physician demonstrations on real medical data that teach models what they cannot yet do.",
+      "items": [
+        "reinforcement learning environments (emphasised in italics on site)",
+        "physician demonstrations (emphasised in italics on site)"
+      ]
+    },
+    {
+      "type": "features",
+      "heading": "",
+      "body": "We provide medical tasks, evals, and human data to frontier labs and other firms developing their own models.",
+      "items": ["medical tasks", "evals", "human data"]
+    },
+    {
+      "type": "other",
+      "heading": "arch·an·gel /ˈärkˌānjəl/",
+      "body": "noun. A chief messenger. A guardian set to watch over others.",
+      "items": ["Set in monospace as a dictionary-entry brand note"]
+    },
+    {
+      "type": "social-proof",
+      "heading": "",
+      "body": "Backed by Y Combinator",
+      "items": ["Links to https://www.ycombinator.com/companies/archangel-health with YC orange square mark (#FF6600)"]
+    },
+    {
+      "type": "cta",
+      "heading": "Contact Us",
+      "body": "Tell us why you are reaching out.",
+      "items": [
+        "Form fields: Name, Email, Why are you reaching out?, Company website; button: Send",
+        "Below form: \"Or email tejpatel@berkeley.edu or aryaabhatia@berkeley.edu\"",
+        "Success state: \"Thank you\" / \"We will reply by email.\" / \"Back to home\"",
+        "Contact view replaces the About text in place (reached via the 'Contact us' link, #contact)"
+      ]
+    }
+  ],
+  "proof": {
+    "logos": ["Y Combinator (\"Backed by Y Combinator\")"],
+    "testimonials": [],
+    "metrics": []
+  },
+  "brand": {
+    "colors": [
+      "#0a0a0a",
+      "#f2f3f0",
+      "#a4a6a1",
+      "#141514",
+      "#6cc15b",
+      "#f6f6f3",
+      "#1a1b1a",
+      "#5a5c58",
+      "#4ca63c",
+      "#f0a848",
+      "#d8c048",
+      "#60a830",
+      "#ff6600"
+    ],
+    "color_notes": "From site CSS variables. Dark theme (default): bg #0a0a0a, ink #f2f3f0, ink-soft #a4a6a1, field #141514, accent #6cc15b (link underlines). Light theme: bg #f6f6f3, ink #1a1b1a, ink-soft #5a5c58, field #ffffff, accent #4ca63c. meta theme-color #eef0ef. Logo mark is an orange-to-yellow-to-green gradient (sampled from logo PNG: approx #f0a848 orange, #d8c048 yellow, #60a830 green). #ff6600 is only the YC badge, not Archangel brand.",
+    "fonts_detected": [
+      "Fraunces (serif, 400, used for the H1 'About Us'; Google Font)",
+      "Instrument Sans (sans, 400/500, body and logo wordmark; Google Font)",
+      "IBM Plex Mono (mono, dictionary entry; declared in CSS, Google Font)"
+    ],
+    "logo": "assets/logo.svg",
+    "logo_notes": "Logo is an illustrated winged archangel figure in an orange-yellow-green gradient, with a tiny script 'Archangel Health' inside the artwork; shown at 120x60 next to the text wordmark 'Archangel Health' (Instrument Sans 500, 20px). logo.svg is an SVG wrapper around an embedded raster (no vector paths); logo-mark.png (640x317, transparent) is the same mark as used on the site."
+  },
+  "images": [
+    { "path": "assets/logo.svg", "what": "Logo mark (winged archangel illustration), SVG wrapper with embedded raster, from /brand/mark.svg" },
+    { "path": "assets/logo-mark.png", "what": "Logo mark PNG 640x317 transparent, the exact file used in the site header (/brand/mark.png)" },
+    { "path": "assets/icon-512.png", "what": "Square app icon 512x512, logo mark on white (/icon-512.png)" },
+    { "path": "assets/og-image.png", "what": "Social share image 1200x630, large logo mark on white (/og-image.png)" }
+  ],
+  "footer": {
+    "links": [
+      { "label": "Backed by Y Combinator", "href": "https://www.ycombinator.com/companies/archangel-health" },
+      { "label": "Contact us", "href": "#contact" }
+    ],
+    "legal": "© 2026 Archangel Health, Inc. All rights reserved."
+  },
+  "meta": {
+    "title": "Archangel Health",
+    "description": "Physician-verified reinforcement learning environments",
+    "canonical_url": "https://www.archangelhealth.ai/",
+    "has_product_images": false,
+    "notes": "Site is a React SPA; the homepage is the entire public site (one About section plus an in-place contact form). The JS bundle contains routes like /products, /mission, /physicians, /for-health-systems, /data-contributors, /research, but none are linked from the homepage, so they were not used as content."
+  }
+}

@@ -1,0 +1,31 @@
+SOURCE: Wayback Machine snapshot of https://www.ratlog.space/ captured 2026-10-16
+(https://web.archive.org/web/20261016053803/https://www.ratlog.space/). The prospect's OWN earlier copy, same design.
+Differences vs live are marked [DIFF].
+
+NAV: [logo] [YC logo] | Problem | Solution | Team | [button] Book a call ↗   [DIFF: had a primary CTA button; no "Video" link]
+
+HERO: identical ("- Building Reusable Heavy-Lift Rockets -", "BACKED BY Y COMBINATOR / F26", "THE NEXT CHAPTER ↓")
+[DIFF: no YC launch video section]
+
+01 / YOUR PROBLEM — identical copy to live.
+
+02 / OUR SOLUTION
+A bus to space. / Built for heavy lift.
+We're building reusable heavy-lift rockets to make access to space more affordable and more available. Launch capacity sold by the kilogram, shaped around your mission.
+Let's talk about your launch plans ↗   (-> #booking)   [DIFF: inline CTA]
+- 10+ flights — Already booked.            [DIFF: replaced by "$400M+ in Launch Reservation Agreements" on live]
+- First fire — First successful hot-fire test completed.   [DIFF: live says "hot-fired"]
+- YC F26 — Backed by Y Combinator.
+
+03 / THE TEAM — identical to live (same 4 people, titles, LinkedIn, emails).
+
+04 / LET'S TALK   [DIFF: whole section removed on live]
+Your next mission.
+Let's talk.
+Let's discuss your launch plans with Charlie.
+[panel] [photo] Charlie Weise — Chief Executive Officer · RATLOG
+[button] Book a call with Charlie ↗
+  -> https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ3ij8Zkbmzkbp31q_uxcfwb2bLkduhz0jd_89KE1BwD-fKc8Dcv9IkyXGufKZMxcvEjXBTb894i
+  (Google Calendar booking link; status today unknown)
+
+FOOTER: [logo] Reusable heavy-lift. Backed by Y Combinator.   © RATLOG 2026

@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>RATLOG: Reusable heavy-lift rockets. Launch capacity by the kilogram.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* color */
+    --black: #000000;
+    --ink-900: #0b0b0b;
+    --ink-800: #111111;
+    --ink-700: #1a1a1a;
+    --line: #252525;
+    --line-strong: #3a3a3a;
+    --muted: #929292;
+    --muted-strong: #b4b4b4;
+    --white: #ffffff;
+    --paper: #f4f4f2;
+    --paper-2: #e9e9e6;
+    --paper-line: #c9c9c4;
+    --paper-text: #5e5e5a;
+    --ink-on-paper: #0d0d0d;
+    --orange: #ff7922;
+    --orange-deep: #d4570a;
+    --steel: #9fb3c8;
+    --glass: rgba(255,255,255,0.15);
+
+    /* spacing (4/8 based) */
+    --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px; --s-5: 20px;
+    --s-6: 24px; --s-8: 32px; --s-10: 40px; --s-12: 48px; --s-16: 64px;
+    --s-20: 80px; --s-24: 96px; --s-30: 120px; --s-40: 160px;
+
+    /* type */
+    --f-display: 'Archivo', 'Inter', sans-serif;
+    --f-body: 'Inter', sans-serif;
+    --f-mono: 'IBM Plex Mono', monospace;
+    --t-h1: 104px;
+    --t-h2: 64px;
+    --t-stat: 56px;
+    --t-h3: 28px;
+    --t-lead: 20px;
+    --t-lead-sm: 18px;
+    --t-h1-xl: 120px;
+    --t-h2-xl: 96px;
+    --t-h4: 36px;
+    --t-card-lg: 24px;
+    --t-card: 22px;
+    --t-body: 16px;
+    --t-small: 14px;
+    --t-nav: 13px;
+    --t-label: 12px;
+
+    --container: 1164px;
+    --radius-card: 16px;
+    --radius-pill: 1000px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--black); }
+  body { font-family: var(--f-body); font-size: var(--t-body); line-height: 1.55; color: var(--white); width: 1440px; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; }
+
+  .container { width: var(--container); margin: 0 auto; }
+
+  /* labels, buttons */
+  .label { font-family: var(--f-mono); font-size: var(--t-label); font-weight: 500; letter-spacing: 0.08em; line-height: 1.3; color: var(--muted); }
+  .label-orange { color: var(--orange); }
+  .btn { display: flex; align-items: center; gap: var(--s-2); height: 44px; padding: 0 var(--s-5); border-radius: var(--radius-pill); font-family: var(--f-body); font-size: var(--t-small); font-weight: 600; letter-spacing: 0.04em; line-height: 1; white-space: nowrap; }
+  .btn-primary { background: var(--orange); color: var(--black); }
+  .btn-glass { background: var(--glass); color: var(--white); }
+  .btn-dark { background: var(--ink-on-paper); color: var(--white); }
+  .btn-sm { height: 36px; padding: 0 var(--s-4); font-size: var(--t-nav); }
+  .btn-row { display: flex; gap: var(--s-2); }
+
+  .display { font-family: var(--f-display); font-weight: 700; text-transform: none; letter-spacing: -0.02em; }
+  .h2 { font-family: var(--f-display); font-weight: 700; font-size: var(--t-h2); line-height: 0.9; letter-spacing: -0.02em; }
+  .h3 { font-family: var(--f-display); font-weight: 700; font-size: var(--t-h3); line-height: 0.95; letter-spacing: -0.01em; }
+
+  .eyebrow { display: flex; align-items: center; gap: var(--s-2); height: 32px; padding: 0 var(--s-3) 0 var(--s-2); border-radius: var(--radius-pill); border: 1px solid var(--line-strong); background: var(--ink-800); }
+  .eyebrow-paper { border-color: var(--paper-line); background: var(--paper-2); }
+  .eyebrow-paper .label { color: var(--ink-on-paper); }
+
+  .dash-h { height: 0; border-top: 1px dashed var(--line-strong); }
+  .dash-v { width: 0; border-left: 1px dashed var(--line-strong); }
+
+  /* NAV */
+  .nav { height: 72px; padding: 0 var(--s-6); display: flex; align-items: center; justify-content: space-between; border-bottom: 1px dashed var(--line); }
+  .nav-left { width: 280px; display: flex; align-items: center; gap: var(--s-3); }
+  .nav-links { display: flex; align-items: center; gap: var(--s-1); height: 40px; padding: 0 var(--s-2); border: 1px solid var(--line-strong); border-radius: var(--radius-pill); background: var(--ink-800); }
+  .nav-links a { padding: 0 var(--s-4); font-size: var(--t-nav); font-weight: 500; letter-spacing: 0.06em; line-height: 40px; color: var(--white); }
+  .nav-right { width: 280px; display: flex; justify-content: flex-end; align-items: center; gap: var(--s-5); }
+  .nav-right .ghost { font-size: var(--t-nav); font-weight: 500; letter-spacing: 0.06em; color: var(--muted-strong); }
+
+  /* HERO */
+  .hero { padding: var(--s-30) 0 var(--s-20); display: flex; flex-direction: column; align-items: center; }
+  .hero-copy { display: flex; flex-direction: column; align-items: center; gap: var(--s-8); text-align: center; }
+  .hero h1 { font-family: var(--f-display); font-weight: 700; font-size: var(--t-h1); line-height: 0.86; letter-spacing: -0.03em; }
+  .hero h1 .steel { color: var(--steel); }
+  .hero-sub { width: 640px; font-size: var(--t-lead); line-height: 1.45; color: var(--muted); }
+  .hero-sub b, .two-tone b { font-weight: 500; color: var(--white); }
+
+  .film { width: var(--container); margin-top: var(--s-20); display: flex; flex-direction: column; }
+  .film-head { display: flex; justify-content: space-between; align-items: center; padding: var(--s-3) var(--s-4); border: 1px dashed var(--line-strong); border-bottom: none; }
+  .film-head-left { display: flex; align-items: center; gap: var(--s-3); }
+  .film-body { display: flex; gap: var(--s-3); padding: var(--s-3); border: 1px dashed var(--line-strong); }
+  .frame { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--s-3); }
+  .crop { width: 100%; height: 360px; overflow: hidden; border-radius: 8px; background: var(--ink-800); }
+  .crop img { max-width: none; }
+  .crop-1 img { width: 1667px; height: 938px; margin-top: -222px; margin-left: 0; }
+  .crop-2 img { width: 1807px; height: 1016px; margin-top: 0; margin-left: -1000px; }
+  .crop-3 img { width: 1728px; height: 972px; margin-top: -135px; margin-left: -1357px; }
+  .frame-cap { display: flex; justify-content: space-between; padding: 0 var(--s-1); }
+  .film-foot { display: flex; justify-content: space-between; align-items: center; padding: var(--s-3) var(--s-4); border: 1px dashed var(--line-strong); border-top: none; }
+
+  /* PROOF STRIP */
+  .proof { padding: 0 0 var(--s-30); }
+  .proof-row { display: flex; border-top: 1px dashed var(--line-strong); border-bottom: 1px dashed var(--line-strong); }
+  .stat { flex: 1; display: flex; flex-direction: column; gap: var(--s-4); padding: var(--s-10) var(--s-8); border-right: 1px dashed var(--line-strong); }
+  .stat:last-child { border-right: none; }
+  .stat-num { font-family: var(--f-display); font-weight: 700; font-size: var(--t-stat); line-height: 0.9; letter-spacing: -0.02em; color: var(--orange); white-space: nowrap; }
+  .stat-text { font-size: var(--t-body); color: var(--muted); }
+  .stat-text b { font-weight: 500; color: var(--white); }
+
+  /* PAPER CHAPTER */
+  .paper { background: var(--paper); color: var(--ink-on-paper); }
+  .connector { display: flex; flex-direction: column; align-items: center; }
+  .connector .dash-v { height: var(--s-24); }
+  .connector-paper .dash-v { border-left-color: var(--paper-line); }
+
+  .problem { padding: 0 0 var(--s-30); display: flex; flex-direction: column; align-items: center; }
+  .sec-head { display: flex; flex-direction: column; align-items: center; gap: var(--s-6); text-align: center; }
+  .sec-head-split { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--s-16); }
+  .problem .h2 { font-size: var(--t-h2-xl); line-height: 0.86; letter-spacing: -0.03em; }
+  .accent-paper { color: var(--orange-deep); }
+  .paper-lead { width: 560px; font-size: var(--t-lead); line-height: 1.45; color: var(--paper-text); }
+  .paper-lead b { font-weight: 500; color: var(--ink-on-paper); }
+
+  .grid3 { width: var(--container); margin-top: var(--s-20); display: flex; border-top: 1px dashed var(--paper-line); border-bottom: 1px dashed var(--paper-line); }
+  .cell { flex: 1; display: flex; flex-direction: column; gap: var(--s-5); padding: var(--s-10) var(--s-8) var(--s-12); border-right: 1px dashed var(--paper-line); }
+  .cell:last-child { border-right: none; }
+  .cell-top { display: flex; justify-content: space-between; align-items: center; }
+  .cell p { color: var(--paper-text); }
+  .label-paper { color: var(--paper-text); }
+
+  .solution { padding: var(--s-30) 0; border-top: 1px dashed var(--paper-line); }
+  .solution-head { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--s-16); }
+  .solution-head .left { display: flex; flex-direction: column; gap: var(--s-6); }
+  .solution-head .right { width: 380px; display: flex; flex-direction: column; gap: var(--s-6); }
+
+  .circuit { margin-top: var(--s-20); padding: var(--s-12) var(--s-10); border: 1px dashed var(--paper-line); border-radius: var(--radius-card); display: flex; flex-direction: column; gap: var(--s-8); background: var(--white); }
+  .circuit-top { display: flex; justify-content: space-between; }
+  .circuit-row { display: flex; align-items: flex-start; gap: var(--s-3); }
+  .node { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--s-4); }
+  .node-mark { display: flex; align-items: center; gap: var(--s-3); height: 16px; }
+  .node-mark .dash-h { flex: 1; border-top-color: var(--orange); }
+  .node-copy { display: flex; flex-direction: column; gap: var(--s-3); padding-right: var(--s-8); }
+  .node-title { font-family: var(--f-display); font-weight: 700; font-size: var(--t-card); line-height: 1; letter-spacing: -0.01em; }
+  .node-text { font-size: var(--t-small); line-height: 1.5; color: var(--paper-text); }
+  .wire { flex: 1; height: 16px; display: flex; align-items: center; padding: 0 var(--s-3); }
+  .wire .dash-h { flex: 1; border-top-color: var(--orange); }
+  .node-end .node-title { color: var(--orange-deep); }
+
+  .spec-wrap { margin-top: var(--s-6); display: flex; gap: var(--s-6); }
+  .spec { flex: 1; min-width: 0; padding: var(--s-8); border-radius: var(--radius-card); background: var(--ink-on-paper); color: var(--white); display: flex; flex-direction: column; gap: var(--s-6); }
+  .spec-top { display: flex; justify-content: space-between; align-items: center; }
+  .spec-fields { display: flex; gap: var(--s-3); }
+  .field { flex: 1; display: flex; flex-direction: column; gap: var(--s-2); }
+  .field-box { height: 52px; padding: 0 var(--s-4); border: 1px dashed var(--line-strong); border-radius: 8px; display: flex; align-items: center; justify-content: space-between; font-family: var(--f-mono); font-size: var(--t-small); color: var(--muted); background: var(--ink-800); }
+  .spec-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: var(--s-6); border-top: 1px dashed var(--line-strong); }
+  .spec-note { flex: 1; font-size: var(--t-small); color: var(--muted); }
+  .spec-bottom { gap: var(--s-8); }
+  .spec-side { width: 320px; flex: 0 0 320px; padding: var(--s-8); border-radius: var(--radius-card); border: 1px dashed var(--paper-line); display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-6); }
+  .spec-side .big { font-family: var(--f-display); font-weight: 700; font-size: var(--t-h4); line-height: 0.9; letter-spacing: -0.02em; }
+
+  /* TEAM */
+  .team { padding: var(--s-30) 0; }
+  .team-head { display: flex; justify-content: space-between; align-items: flex-end; }
+  .team-head .left { display: flex; flex-direction: column; gap: var(--s-6); }
+  .team-head .two-tone { width: 400px; font-size: var(--t-lead); line-height: 1.45; color: var(--muted); }
+  .team-head .h2 .steel { color: var(--steel); }
+  .team-grid { margin-top: var(--s-16); display: flex; gap: var(--s-4); }
+  .card { flex: 1; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--ink-900); overflow: hidden; }
+  .card img { width: 279px; height: 279px; object-fit: cover; }
+  .card-body { display: flex; flex-direction: column; gap: var(--s-2); padding: var(--s-5) var(--s-5) var(--s-6); border-top: 1px dashed var(--line); }
+  .card-name { font-family: var(--f-display); font-weight: 600; font-size: var(--t-card); line-height: 1.1; }
+  .card-role { font-size: var(--t-small); color: var(--muted); }
+  .card-link { margin-top: var(--s-3); display: flex; align-items: center; gap: var(--s-2); font-family: var(--f-mono); font-size: var(--t-label); letter-spacing: 0.08em; color: var(--white); }
+  .quote-slot { margin-top: var(--s-6); padding: var(--s-6) var(--s-8); border: 1px dashed var(--line-strong); border-radius: var(--radius-card); display: flex; justify-content: space-between; align-items: center; }
+  .quote-slot p { font-family: var(--f-display); font-weight: 500; font-size: var(--t-card-lg); line-height: 1.2; color: var(--muted); }
+
+  /* CTA */
+  .cta { padding: 0 0 var(--s-30); display: flex; flex-direction: column; align-items: center; border-top: 1px dashed var(--line); }
+  .cta-copy { display: flex; flex-direction: column; align-items: center; gap: var(--s-8); text-align: center; }
+  .cta h2 { font-family: var(--f-display); font-weight: 700; font-size: var(--t-h1-xl); line-height: 0.85; letter-spacing: -0.03em; }
+  .cta h2 .steel { color: var(--steel); }
+  .cta-sub { width: 560px; font-size: var(--t-lead); line-height: 1.45; color: var(--muted); }
+  .cta-sub b { font-weight: 500; color: var(--white); }
+
+  /* FOOTER */
+  .footer { border-top: 1px dashed var(--line); padding: var(--s-16) 0 var(--s-10); }
+  .footer-top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .footer-brand { display: flex; flex-direction: column; gap: var(--s-5); }
+  .footer-brand p { color: var(--muted); font-size: var(--t-small); }
+  .footer-links { display: flex; gap: var(--s-16); }
+  .footer-col { display: flex; flex-direction: column; gap: var(--s-3); }
+  .footer-col a { font-size: var(--t-small); color: var(--muted-strong); }
+  .footer-bottom { margin-top: var(--s-16); padding-top: var(--s-6); border-top: 1px dashed var(--line); display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav" id="home">
+  <div class="nav-left">
+    <a href="#home"><img src="../assets/ratlog-logo.png" alt="RATLOG" width="80" height="40"></a>
+  </div>
+  <nav class="nav-links">
+    <a href="#mission">MISSION</a>
+    <a href="#problem">PROBLEM</a>
+    <a href="#vehicle">VEHICLE</a>
+    <a href="#team">TEAM</a>
+  </nav>
+  <div class="nav-right">
+    <a class="ghost" href="https://www.youtube.com/watch?v=i-RuldD2YHU">WATCH ↗</a>
+    <a class="btn btn-primary btn-sm" href="mailto:charlie.weise@ratlog.space?subject=Launch%20capacity">BOOK A CALL ↗</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="mission">
+  <div class="hero-copy">
+    <a class="eyebrow" href="https://www.ycombinator.com/companies/ratlog">
+      <img src="../assets/y-combinator.svg" alt="Y Combinator" width="18" height="18">
+      <span class="label" style="color: var(--white);">BACKED BY Y COMBINATOR · F26</span>
+    </a>
+    <h1>REUSABLE<br>HEAVY-LIFT.<br><span class="steel">BY THE KILOGRAM.</span></h1>
+    <p class="hero-sub">We're building <b>reusable heavy-lift rockets</b> to make access to space more affordable and more available: <b>launch capacity sold by the kilogram, shaped around your mission.</b></p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="mailto:charlie.weise@ratlog.space?subject=Launch%20capacity">BOOK A CALL ↗</a>
+      <a class="btn btn-glass" href="https://www.youtube.com/watch?v=i-RuldD2YHU">WATCH THE HOT-FIRE ↗</a>
+    </div>
+  </div>
+
+  <a class="film" href="https://www.youtube.com/watch?v=i-RuldD2YHU">
+    <div class="film-head">
+      <div class="film-head-left">
+        <svg width="10" height="10" viewBox="0 0 10 10"><path d="M5 0L10 5L5 10L0 5Z" fill="#ff7922"/></svg>
+        <span class="label" style="color: var(--white);">01 / HOT-FIRE · THERMAL CAMERA</span>
+      </div>
+      <span class="label">FROM OUR YC LAUNCH VIDEO</span>
+    </div>
+    <div class="film-body">
+      <div class="frame">
+        <div class="crop crop-1"><img src="../assets/yc-launch-video-thumb.jpg" alt="Thermal view of the engine plume during the hot-fire test"></div>
+        <div class="frame-cap"><span class="label">A · PLUME</span><span class="label">IR</span></div>
+      </div>
+      <div class="frame">
+        <div class="crop crop-2"><img src="../assets/yc-launch-video-thumb.jpg" alt="Thermal view of the test stand"></div>
+        <div class="frame-cap"><span class="label">B · TEST STAND</span><span class="label">IR</span></div>
+      </div>
+      <div class="frame">
+        <div class="crop crop-3"><img src="../assets/yc-launch-video-thumb.jpg" alt="Thermal view of a crew member at the test site"></div>
+        <div class="frame-cap"><span class="label">C · GROUND CREW</span><span class="label">IR</span></div>
+      </div>
+    </div>
+    <div class="film-foot">
+      <span class="label label-orange">FIRST SUCCESSFUL HOT-FIRE TEST COMPLETED</span>
+      <span class="label" style="color: var(--white);">WATCH ON YOUTUBE ↗</span>
+    </div>
+  </a>
+</section>
+
+<!-- PROOF STRIP -->
+<section class="proof">
+  <div class="container">
+    <div class="proof-row">
+      <div class="stat">
+        <span class="label">LAUNCH DEMAND</span>
+        <span class="stat-num">$400M+</span>
+        <span class="stat-text"><b>in Launch Reservation Agreements.</b></span>
+      </div>
+      <div class="stat">
+        <span class="label">ENGINE</span>
+        <span class="stat-num">HOT-FIRED.</span>
+        <span class="stat-text"><b>First successful hot-fire test</b> completed.</span>
+      </div>
+      <div class="stat">
+        <span class="label">BACKING</span>
+        <span class="stat-num">YC F26</span>
+        <span class="stat-text"><b>Backed by Y Combinator.</b></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHITE CHAPTER -->
+<div class="paper">
+  <div class="connector connector-paper">
+    <div class="dash-v"></div>
+    <svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 0L12 6L6 12L0 6Z" fill="#d4570a"/></svg>
+  </div>
+
+  <!-- PROBLEM -->
+  <section class="problem" id="problem">
+    <div class="sec-head" style="margin-top: var(--s-10);">
+      <div class="eyebrow eyebrow-paper"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M5 0L10 5L5 10L0 5Z" fill="#d4570a"/></svg><span class="label">02 / YOUR PROBLEM</span></div>
+      <h2 class="h2">NO LAUNCH.<br><span class="accent-paper">NO REVENUE.</span></h2>
+      <p class="paper-lead"><b>Your satellite is ready. Your launch slot isn't.</b> Long waits, high prices and limited alternatives hold missions back.</p>
+    </div>
+    <div class="grid3">
+      <div class="cell">
+        <div class="cell-top"><span class="label label-paper">P.01</span><span class="label label-paper">SCHEDULE</span></div>
+        <h3 class="h3">YEARS ON THE GROUND.</h3>
+        <p>Waits can stretch into years. Every delay pushes back the start of operations and revenue.</p>
+      </div>
+      <div class="cell">
+        <div class="cell-top"><span class="label label-paper">P.02</span><span class="label label-paper">COST</span></div>
+        <h3 class="h3">HIGH LAUNCH COSTS.</h3>
+        <p>Getting to orbit takes a significant share of a mission's budget. Fewer options mean less room to negotiate.</p>
+      </div>
+      <div class="cell">
+        <div class="cell-top"><span class="label label-paper">P.03</span><span class="label label-paper">CONTROL</span></div>
+        <h3 class="h3">YOUR MISSION. THEIR TERMS.</h3>
+        <p>You build around the available launch: its schedule, orbit and payload constraints.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLUTION -->
+  <section class="solution" id="vehicle">
+    <div class="container">
+      <div class="solution-head">
+        <div class="left">
+          <div class="eyebrow eyebrow-paper" style="align-self: flex-start;"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M5 0L10 5L5 10L0 5Z" fill="#d4570a"/></svg><span class="label">03 / OUR SOLUTION</span></div>
+          <h2 class="h2">A BUS TO SPACE.<br><span class="accent-paper">BUILT FOR HEAVY LIFT.</span></h2>
+        </div>
+        <div class="right">
+          <p class="paper-lead" style="width: 380px; font-size: var(--t-lead-sm);">We're building <b>reusable heavy-lift rockets</b> to make access to space more affordable and more available. <b>Launch capacity sold by the kilogram, shaped around your mission.</b></p>
+        </div>
+      </div>
+
+      <div class="circuit">
+        <div class="circuit-top">
+          <span class="label label-paper">HOW A RATLOG LAUNCH WORKS</span>
+          <span class="label label-paper">PAYLOAD → ORBIT</span>
+        </div>
+        <div class="circuit-row">
+          <div class="node">
+            <div class="node-mark"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 0L16 8L8 16L0 8Z" fill="#ff7922"/></svg><div class="dash-h"></div></div>
+            <div class="node-copy"><span class="label label-paper">STEP 01</span>
+            <span class="node-title">YOUR PAYLOAD.</span>
+            <span class="node-text">Your satellite is ready. Start from what you need to fly.</span></div>
+          </div>
+                    <div class="node">
+            <div class="node-mark"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 0L16 8L8 16L0 8Z" fill="#ff7922"/></svg><div class="dash-h"></div></div>
+            <div class="node-copy"><span class="label label-paper">STEP 02</span>
+            <span class="node-title">PRICED PER KG.</span>
+            <span class="node-text">Launch capacity sold by the kilogram.</span></div>
+          </div>
+                    <div class="node">
+            <div class="node-mark"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 0L16 8L8 16L0 8Z" fill="#ff7922"/></svg><div class="dash-h"></div></div>
+            <div class="node-copy"><span class="label label-paper">STEP 03</span>
+            <span class="node-title">SHAPED AROUND YOUR MISSION.</span>
+            <span class="node-text">Not the other way round: you stop building around someone else's launch.</span></div>
+          </div>
+                    <div class="node node-end">
+            <div class="node-mark"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 0L16 8L8 16L0 8Z" fill="#d4570a"/></svg></div>
+            <div class="node-copy"><span class="label label-paper">STEP 04</span>
+            <span class="node-title">REUSABLE<br>HEAVY-LIFT.</span>
+            <span class="node-text">More affordable, more available access to space.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="spec-wrap">
+        <div class="spec">
+          <div class="spec-top">
+            <span class="label" style="color: var(--white);">MISSION SPEC</span>
+            <span class="label label-orange">ILLUSTRATIVE · TELL US YOUR MISSION</span>
+          </div>
+          <div class="spec-fields">
+            <div class="field">
+              <span class="label">PAYLOAD MASS</span>
+              <div class="field-box"><span>[kg]</span><span>KG</span></div>
+            </div>
+            <div class="field">
+              <span class="label">TARGET ORBIT</span>
+              <div class="field-box"><span>[orbit]</span><span>▾</span></div>
+            </div>
+            <div class="field">
+              <span class="label">EARLIEST LAUNCH WINDOW</span>
+              <div class="field-box"><span>[date]</span><span>▾</span></div>
+            </div>
+          </div>
+          <div class="spec-bottom">
+            <p class="spec-note">Share your payload, orbit and timing. We'll talk through how a RATLOG launch fits your mission.</p>
+            <a class="btn btn-primary" href="mailto:charlie.weise@ratlog.space?subject=Launch%20capacity">LET'S TALK LAUNCH PLANS ↗</a>
+          </div>
+        </div>
+        <div class="spec-side">
+          <span class="label label-paper">PRICING MODEL</span>
+          <span class="big">PAY FOR THE KILOGRAMS YOU FLY.</span>
+          <span class="node-text">Launch capacity sold by the kilogram, shaped around your mission.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- TEAM (back to black) -->
+<section class="team" id="team">
+  <div class="container">
+    <div class="team-head">
+      <div class="left">
+        <div class="eyebrow" style="align-self: flex-start;"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M5 0L10 5L5 10L0 5Z" fill="#ff7922"/></svg><span class="label" style="color: var(--white);">04 / THE TEAM</span></div>
+        <h2 class="h2">THE PEOPLE BEHIND<br><span class="steel">THE MISSION.</span></h2>
+      </div>
+      <p class="two-tone">From <b>propulsion and avionics</b> to business. <b>One team building the next path to orbit.</b></p>
+    </div>
+    <div class="team-grid">
+      <div class="card">
+        <img src="../assets/charlie-weise.png" alt="Charlie Weise">
+        <div class="card-body">
+          <span class="card-name">Charlie Weise</span>
+          <span class="card-role">Chief Executive Officer</span>
+          <a class="card-link" href="https://www.linkedin.com/in/charlieweise/">LINKEDIN ↗</a>
+        </div>
+      </div>
+      <div class="card">
+        <img src="../assets/paul-kunhart.png" alt="Paul Kunhart">
+        <div class="card-body">
+          <span class="card-name">Paul Kunhart</span>
+          <span class="card-role">Chief Technology Officer</span>
+          <a class="card-link" href="https://www.linkedin.com/in/paul-kunhart-577266392/">LINKEDIN ↗</a>
+        </div>
+      </div>
+      <div class="card">
+        <img src="../assets/felix-kelm.png" alt="Felix Kelm">
+        <div class="card-body">
+          <span class="card-name">Felix Kelm</span>
+          <span class="card-role">Chief Avionics Officer</span>
+          <a class="card-link" href="https://www.linkedin.com/in/felix-kelm-666a00407/">LINKEDIN ↗</a>
+        </div>
+      </div>
+      <div class="card">
+        <img src="../assets/matty-driesnack.png" alt="Matty Driesnack">
+        <div class="card-body">
+          <span class="card-name">Matty Driesnack</span>
+          <span class="card-role">Chief Operating Officer</span>
+          <a class="card-link" href="https://www.linkedin.com/in/matty-driesnack/">LINKEDIN ↗</a>
+        </div>
+      </div>
+    </div>
+    <div class="quote-slot">
+      <p>[Customer quote: a satellite operator with a Launch Reservation Agreement]</p>
+      <span class="label">[NAME, ROLE, COMPANY]</span>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="cta">
+  <div class="connector">
+    <div class="dash-v"></div>
+    <svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 0L12 6L6 12L0 6Z" fill="#ff7922"/></svg>
+  </div>
+  <div class="cta-copy" style="margin-top: var(--s-12);">
+    <span class="label">05 / LET'S TALK</span>
+    <h2>YOUR MISSION.<br><span class="steel">YOUR TERMS.</span></h2>
+    <p class="cta-sub">Tell us <b>your payload and the orbit you need.</b> We'll shape the launch around it.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="mailto:charlie.weise@ratlog.space?subject=Launch%20capacity">BOOK A CALL ↗</a>
+      <a class="btn btn-glass" href="mailto:charlie.weise@ratlog.space">EMAIL THE TEAM</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="../assets/ratlog-logo.png" alt="RATLOG" width="128" height="64">
+        <p>Reusable heavy-lift rockets. Backed by Y Combinator.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <span class="label">COMPANY</span>
+          <a href="#mission">Mission</a>
+          <a href="#problem">Problem</a>
+          <a href="#vehicle">Solution</a>
+          <a href="#team">Team</a>
+        </div>
+        <div class="footer-col">
+          <span class="label">ELSEWHERE</span>
+          <a href="https://www.youtube.com/watch?v=i-RuldD2YHU">YouTube ↗</a>
+          <a href="https://www.ycombinator.com/companies/ratlog">Y Combinator ↗</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="label">© RATLOG 2026</span>
+      <span class="label">BUILDING REUSABLE HEAVY-LIFT ROCKETS</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,43 @@
+SOURCE: https://www.ratlog.space/ (live, fetched 2026-12-13). Single static page; every other path returns this same page.
+<title> RATLOG — Reusable heavy-lift.
+<meta description> RATLOG is building reusable heavy-lift rockets. Meet the team behind the mission. Backed by Y Combinator, F26.
+
+NAV: [logo] [YC logo -> ycombinator.com/companies/ratlog] | Video | Problem | Solution | Team
+
+HERO
+[RATLOG logo, large]
+- Building Reusable Heavy-Lift Rockets -
+BACKED BY Y COMBINATOR / F26
+THE NEXT CHAPTER ↓
+
+01 / OUR YC LAUNCH VIDEO
+[YouTube embed i-RuldD2YHU, "RATLOG - Building reusable heavy-lift rockets"]
+Watch on YouTube ↗
+
+02 / YOUR PROBLEM
+No launch.
+No revenue.
+Your satellite is ready. Your launch slot isn't. Long waits, high prices and limited alternatives hold missions back.
+- Years on the ground. Waits can stretch into years. Every delay pushes back the start of operations and revenue.
+- High launch costs. Getting to orbit takes a significant share of a mission's budget. Fewer options mean less room to negotiate.
+- Your mission. Their terms. You build around the available launch: its schedule, orbit and payload constraints.
+
+03 / OUR SOLUTION
+A bus to space.
+Built for heavy lift.
+We're building reusable heavy-lift rockets to make access to space more affordable and more available. Launch capacity sold by the kilogram, shaped around your mission.
+- $400M+ — in Launch Reservation Agreements.
+- hot-fired — First successful hot-fire test completed.
+- YC F26 — Backed by Y Combinator.
+
+04 / THE TEAM
+The people
+behind the mission.
+From propulsion and avionics to business. One team building the next path to orbit.
+- Charlie Weise — Chief Executive Officer — linkedin.com/in/charlieweise — charlie.weise@ratlog.space
+- Paul Kunhart — Chief Technology Officer — linkedin.com/in/paul-kunhart-577266392 — paul.kunhart@ratlog.space
+- Felix Kelm — Chief Avionics Officer — linkedin.com/in/felix-kelm-666a00407 — felix.kelm@ratlog.space
+- Matty Driesnack — Chief Operating Officer — linkedin.com/in/matty-driesnack — matty.driesnack@ratlog.space
+
+FOOTER
+[logo] Reusable heavy-lift rockets. Backed by Y Combinator.   © RATLOG 2026

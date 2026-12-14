@@ -1,0 +1,14 @@
+URL: https://prototypes.fun/early-access/application  (NOT linked; found in JS bundle)
+
+Early access
+
+We'll reach out if we think you'll be a good fit for our early access pilot. If you've already applied, use the same email and it'll be linked to your original application.
+
+Form fields:
+- Work email
+- Role
+- X handle
+- Phone number
+- How excited are you? — Choose one
+- [checkbox] I followed @proto_ide on X (we do check 👀)   (links https://x.com/proto_ide)
+[Submit]

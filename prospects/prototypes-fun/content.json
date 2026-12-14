@@ -1,0 +1,191 @@
+{
+  "company": "Proto",
+  "tagline": "The Designer's Coding Agent",
+  "one_liner": "Proto is like Claude Code or Cursor, but with all the design features you wish they'd ship (like Midjourney's rapid ideation). It will unlock your full creative potential.",
+  "meta": {
+    "title": "Proto",
+    "description": "A prototyping tool for the idea phase of building.",
+    "og_description": "The Designer's IDE"
+  },
+  "audience": "Product designers and design leaders who want to build/prototype in code with an AI agent (form placeholder role: 'Product designer'; asks for work email).",
+  "primary_cta": {
+    "label": "Get early access",
+    "href": "/early-access"
+  },
+  "secondary_cta": {
+    "label": "See demo",
+    "href": "https://x.com/maayanalbert/status/2118872746415509578?a=lRrxwyq5rydNNlX-fTI&s=20"
+  },
+  "nav": [],
+  "sections": [
+    {
+      "type": "hero",
+      "heading": "The Designer's Coding Agent",
+      "body": "Proto is like Claude Code or Cursor, but with all the design features you wish they'd ship (like Midjourney's rapid ideation). It will unlock your full creative potential. See demo",
+      "items": [
+        "Pill CTA above headline: Get early access ->",
+        "Inline brand icons for Claude Code, Cursor and Midjourney inside the sentence",
+        "Background: interactive physics canvas of colourful wireframe polygons that fall and pile up"
+      ]
+    },
+    {
+      "type": "social-proof",
+      "heading": "Backed by [Y Combinator] and design & product legends like:",
+      "body": "Six draggable circular portraits; name and title on hover; each links to the person's X profile.",
+      "items": [
+        "Soleio — Design Morpheus",
+        "John Phamous — Head of Product Design, Vercel",
+        "Adrian Mato — Design Director, GitHub",
+        "David Hoang — VP of Design, Atlassian",
+        "Stephen Haney — CEO, Paper",
+        "Ari Weinstein — Product Leader, OpenAI"
+      ]
+    },
+    {
+      "type": "other",
+      "heading": "Early access (on /early-access)",
+      "body": "Proto is currently piloting a limited number of select users. We'll reach out if we think you might be a fit, or when we open up access.",
+      "items": [
+        "Work email",
+        "Role",
+        "Twitter handle",
+        "Phone number",
+        "How excited are you? (Very / Very very / Just email me already)",
+        "Submit"
+      ]
+    },
+    {
+      "type": "other",
+      "heading": "Download for macOS (unlinked /download page)",
+      "body": "Native desktop app, Proto-0.1.70-arm64.dmg.",
+      "items": []
+    }
+  ],
+  "proof": {
+    "logos": [
+      "Y Combinator (as backer, shown as small orange 'Y' tile)"
+    ],
+    "testimonials": [],
+    "backers": [
+      {
+        "name": "Soleio",
+        "title": "Design Morpheus",
+        "photo": "assets/backer-soleio.jpg",
+        "x": "https://x.com/soleio"
+      },
+      {
+        "name": "John Phamous",
+        "title": "Head of Product Design, Vercel",
+        "photo": "assets/backer-john-phamous.jpg",
+        "x": "https://x.com/JohnPhamous"
+      },
+      {
+        "name": "Adrian Mato",
+        "title": "Design Director, GitHub",
+        "photo": "assets/backer-adrian-mato.jpg",
+        "x": "https://x.com/adrianmg"
+      },
+      {
+        "name": "David Hoang",
+        "title": "VP of Design, Atlassian",
+        "photo": "assets/backer-david-hoang.png",
+        "x": "https://x.com/davidhoang"
+      },
+      {
+        "name": "Stephen Haney",
+        "title": "CEO, Paper",
+        "photo": "assets/backer-stephen-haney.jpg",
+        "x": "https://x.com/stephenhaney"
+      },
+      {
+        "name": "Ari Weinstein",
+        "title": "Product Leader, OpenAI",
+        "photo": "assets/backer-ari-weinstein.jpg",
+        "x": "https://x.com/AriX"
+      }
+    ],
+    "metrics": []
+  },
+  "brand": {
+    "colors": [
+      "#FF1378",
+      "#FFE3EF",
+      "#FC388C",
+      "#10C4E2",
+      "#FCC028",
+      "#0CD676",
+      "#7A30F4",
+      "#FFFFFF",
+      "#161616",
+      "#737373",
+      "#FB651E"
+    ],
+    "color_notes": "Computed: CTA text #FF1378 (CSS --primary #FF1A78; favicon #ff1378), CTA pill bg #FFE3EF, radius 14px, 15px/700. Text rgba(22,22,22,.92). Logo mark: pink #FC388C triangle, cyan #10C4E2 square, gold #FCC028 circle. Shape art 'electric-pop' palette: green rgb(12,214,118)=#0CD676, purple rgb(122,48,244)=#7A30F4 plus the three logo colors. Text ~#161616/#171717 on #FFFFFF; muted #737373. Dark theme bg #161616 with gold CTA. #FB651E = YC tile only. Also hidden themes: Terminal (#00FF41 on black), p5.js (all-pink shapes, e.g. #FF2E93 / #FF007B), Macintosh (1-bit B&W, Chicago font).",
+    "fonts_detected": [
+      "DM Sans (Google Font). H1 72px/700, letter-spacing -2.16px; body 16px/400; CTA 15px/700",
+      "Chicago (Macintosh theme only, not Google)"
+    ],
+    "logo": "assets/logo.svg",
+    "logo_notes": "No wordmark on the site. logo.svg is the ProtoLogoMark component from their JS bundle (triangle/square/circle). favicon.svg is just a pink #ff1378 dot. OG image shows the word 'Proto' in a bold geometric sans with shape art below."
+  },
+  "images": [
+    {
+      "path": "assets/logo.svg",
+      "what": "Proto logo mark (pink triangle, cyan square, gold circle), from site JS"
+    },
+    {
+      "path": "assets/favicon.svg",
+      "what": "Favicon: plain pink circle"
+    },
+    {
+      "path": "assets/apple-icon.png",
+      "what": "Apple touch icon 175x180"
+    },
+    {
+      "path": "assets/og-image.jpg",
+      "what": "Open Graph card: 'Proto' wordmark with five wireframe shapes (gold, purple, cyan, pink, green)"
+    },
+    {
+      "path": "assets/hero-settled-2x.png",
+      "what": "Full homepage at 2x (2880x1800) after shapes have settled: the signature polygon pile art, light theme"
+    },
+    {
+      "path": "assets/hero-dark-theme.png",
+      "what": "Homepage in dark theme (1440x900): neon shapes on #161616"
+    },
+    {
+      "path": "assets/backer-soleio.jpg",
+      "what": "Backer portrait 400x400"
+    },
+    {
+      "path": "assets/backer-john-phamous.jpg",
+      "what": "Backer portrait 400x400"
+    },
+    {
+      "path": "assets/backer-adrian-mato.jpg",
+      "what": "Backer portrait 400x400"
+    },
+    {
+      "path": "assets/backer-david-hoang.png",
+      "what": "Backer portrait 400x400"
+    },
+    {
+      "path": "assets/backer-stephen-haney.jpg",
+      "what": "Backer portrait 400x400"
+    },
+    {
+      "path": "assets/backer-ari-weinstein.jpg",
+      "what": "Backer portrait 400x400"
+    }
+  ],
+  "footer": {
+    "links": [],
+    "legal": ""
+  },
+  "other_facts": {
+    "x_handle": "@proto_ide",
+    "desktop_app": "macOS, Apple silicon .dmg v0.1.70 via /download (unlinked)",
+    "status": "Private pilot / early access waitlist",
+    "product_screenshots_on_site": "none"
+  }
+}
