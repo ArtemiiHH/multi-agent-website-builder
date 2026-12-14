@@ -14,6 +14,33 @@
         "rule": "overused-font",
         "value": "instrument sans",
         "createdAt": "2026-12-13T12:15:03.483Z"
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-14T19:10:39.298Z",
+        "reason": "project rule (CLAUDE.md): designs must use Inter, Geist or Manrope because Figma lacks Inter Tight; these faces are required for clean Figma import"
+      },
+      {
+        "rule": "overused-font",
+        "value": "geist",
+        "createdAt": "2026-12-14T19:10:39.310Z",
+        "reason": "project rule (CLAUDE.md): designs must use Inter, Geist or Manrope because Figma lacks Inter Tight; these faces are required for clean Figma import"
+      },
+      {
+        "rule": "overused-font",
+        "value": "geist mono",
+        "createdAt": "2026-12-14T19:10:39.323Z",
+        "reason": "project rule (CLAUDE.md): designs must use Inter, Geist or Manrope because Figma lacks Inter Tight; these faces are required for clean Figma import"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "prospects/decent-com/design/index.html"
+        ],
+        "createdAt": "2026-12-14T19:10:46.030Z",
+        "reason": "decent.com's real brand background #FBF6F0 (prospects/decent-com/research-handoff.md); redesigns must keep real brand colors"
       }
     ]
   }

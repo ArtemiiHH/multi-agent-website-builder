@@ -31,9 +31,5 @@ Build `prospects/<slug>/design/index.html`:
 
 Then:
 1. **Render:** `node scripts/render.mjs prospects/<slug>/design/index.html prospects/<slug>/renders/design.png`
-2. **Review (keep it cheap: images are the biggest token cost):**
-   - Never open the full-page render. Cut it into half-scale tiles: `node scripts/tiles.mjs prospects/<slug>/renders/design.png prospects/<slug>/renders/tiles` and read each tile once.
-   - Use the Impeccable critique rubric (`~/.claude/skills/impeccable/reference/critique-rubric.md`) for hierarchy, legibility, spacing and CTA prominence. Compare claims against research.
-   - Fix all findings in one batch, rerender, and re-check only the changed areas with `--from=<y> --to=<y>`. At most one re-check pass unless a defect remains.
-   - Before handing back, run `~/.claude/skills/impeccable/scripts/impeccable detect prospects/<slug>/design/index.html` and fix real findings (cramped padding, oversized headline and similar), so the coordinator never has to resume you.
-3. Save design-handoff.md in the prospect folder, **10 lines max**: render path and height, unresolved placeholders, import risks, items needing coordinator review. Record the design checkpoint as specified in the redesign workflow. Your final reply is just the handoff path plus one line per open item. Don't repeat the handoff or list what you fixed.
+2. **Review:** own the full-page visual review. Use the installed Impeccable critique rubric (`~/.claude/skills/impeccable/reference/critique-rubric.md`) to check hierarchy, legibility, spacing and CTA prominence against the actual render. Inspect all sections once at readable scale, fix concrete findings together, rerender, and recheck affected sections. Compare claims against research. Use additional passes only for outstanding defects.
+3. Save a short design-handoff.md in the prospect folder with the render path, unresolved placeholders, import risks and any area needing coordinator review. Return that path. Record the design checkpoint as specified in the redesign workflow.
