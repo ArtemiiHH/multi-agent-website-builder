@@ -1,0 +1,24 @@
+{
+  "input": [
+    {
+      "path": "prospects/hellotrepo-com/design-handoff.md",
+      "hash": "42f4da0515288ee9b730e8cb9064c33e8c8b7dc0000fd03424b43a839c2178d7"
+    },
+    {
+      "path": "prospects/hellotrepo-com/direction.md",
+      "hash": "1640da306a0a30493ee71e1b1a542bf5dc877b710c2f6724a9b9e7eaf65b1c9c"
+    },
+    {
+      "path": "prospects/hellotrepo-com/renders/compare-fold.png",
+      "hash": "27b0e77927521d34b0d51fc23d4973cd07d94c3d0abb7326141e1af5b552df2a"
+    }
+  ],
+  "values": [],
+  "outputs": [
+    {
+      "path": "prospects/hellotrepo-com/summary.md",
+      "hash": "af7a423901e6b9fd33852968544e0c15a84ee374f2fcc07aa1c5fd6c7454560e"
+    }
+  ],
+  "remote": {}
+}

@@ -1,0 +1,52 @@
+{
+  "input": [
+    {
+      "path": "prospects/hundred-systems/content.json",
+      "hash": "3e311fa78b70ddced529234285f459416337465608cf7e7f1caef9b04822f525"
+    },
+    {
+      "path": "prospects/hundred-systems/audit.md",
+      "hash": "7455d00dc71839af45d4000fddbde7d64edbe0d450e767d90fd000a9858227ef"
+    },
+    {
+      "path": "prospects/hundred-systems/research-handoff.md",
+      "hash": "b6b7f25fb52d2a6548ce35e6c94cf5a74a3b95b1b8178db7138b4e791b9bb796"
+    },
+    {
+      "path": "prospects/hundred-systems/assets",
+      "hash": "e1f48205e8b18b95380e812a6ff5a077bd96a58a200db7fce4f9908efcac3253"
+    },
+    {
+      "path": "references/chargeflow.io.md",
+      "hash": "9ad06257b811a90bbbaa1da327bfa282a94c9f376dc148e88d9918b506bf5d58"
+    },
+    {
+      "path": ".claude/agents/landing-designer.md",
+      "hash": "0e93ab1ae29936ffb6791da23d5609a28b5eef7654c8d7d876ce1bdcf641fed9"
+    },
+    {
+      "path": "CLAUDE.md",
+      "hash": "8b92be5daf8d1de6e709e3f3f099dd419d196296f39e5cca113ec7a22aadf302"
+    }
+  ],
+  "values": [],
+  "outputs": [
+    {
+      "path": "prospects/hundred-systems/design/index.html",
+      "hash": "95dd72c9d2cf2c26c3c1b756b38be910cf66db82180c1a270995d34e2fd057ba"
+    },
+    {
+      "path": "prospects/hundred-systems/direction.md",
+      "hash": "3b299ffceedbc9d12a3b84c47528a286d5264bc1a8b653c812083e3020aa486b"
+    },
+    {
+      "path": "prospects/hundred-systems/renders/design.png",
+      "hash": "220e59863056e30bcdf4a68ffaf93ee83cf8a6cd69ae0f3301ca8fc9558dff36"
+    },
+    {
+      "path": "prospects/hundred-systems/design-handoff.md",
+      "hash": "3a4d87e0f3e85e7831c1ff8f860eac4139c89a33c9422e65393570370dfd557f"
+    }
+  ],
+  "remote": {}
+}

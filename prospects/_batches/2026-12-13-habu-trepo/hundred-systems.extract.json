@@ -1,0 +1,18 @@
+{
+  "input": [
+    {
+      "path": "scripts/extract.mjs",
+      "hash": "6340538c11e29ed0fcd59d99d01cb8006566c4fedfb61f857de0b063642ca553"
+    }
+  ],
+  "values": [
+    "https://hundred.systems/"
+  ],
+  "outputs": [
+    {
+      "path": "prospects/hundred-systems/extraction",
+      "hash": "829448214d208c679baa485f91c584edabf1426d9053c365cf8ca7cb0f9b47b2"
+    }
+  ],
+  "remote": {}
+}

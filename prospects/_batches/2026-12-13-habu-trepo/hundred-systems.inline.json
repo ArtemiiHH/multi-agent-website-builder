@@ -1,0 +1,24 @@
+{
+  "input": [
+    {
+      "path": "prospects/hundred-systems/design/index.html",
+      "hash": "95dd72c9d2cf2c26c3c1b756b38be910cf66db82180c1a270995d34e2fd057ba"
+    },
+    {
+      "path": "prospects/hundred-systems/assets",
+      "hash": "e1f48205e8b18b95380e812a6ff5a077bd96a58a200db7fce4f9908efcac3253"
+    },
+    {
+      "path": "scripts/inline.mjs",
+      "hash": "7190db43a0f71f63e22b4f53d25513cee1da4676b38682510651332486c27c95"
+    }
+  ],
+  "values": [],
+  "outputs": [
+    {
+      "path": "prospects/hundred-systems/design/figma.html",
+      "hash": "0a402d0fd45d4c9813503521b3b1512b4b2f06c78254a60bbecfce2bd0694a37"
+    }
+  ],
+  "remote": {}
+}

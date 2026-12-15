@@ -1,0 +1,5 @@
+- The opening promise about keeping things in your head could describe an app. Identify the physical Kitchen Assistant and show the dial alongside the headline.
+- The homepage button says “Get Trepo” while the product page calls it a preorder. Let visitors see the purchase status before they click.
+- “Coming late December!” appears on the homepage. The order page specifies March 2027 device shipping. Identify the device shipping window beside the price.
+- The recipe, leftovers, and shopping examples sit in separate sequences. Group them around the household's daily cooking and shopping routine.
+- The subscription question lives in a collapsed FAQ. The free plan and optional Food Club trial affect purchase decisions and deserve visible space close to the CTA.

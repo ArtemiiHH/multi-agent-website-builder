@@ -1,0 +1,6 @@
+# Hundred design handoff
+- Render: prospects/hundred-systems/renders/design.png (1440 x ~3944). Source: prospects/hundred-systems/design/index.html. Direction: prospects/hundred-systems/direction.md.
+- Placeholders: none. The tray panel (parts 01-12, "Scratch, 0.11 mm", "Pit, 0.07 mm") is labelled ILLUSTRATIVE · SAMPLE DATA. It is a recreation, not real output.
+- Real proof used: the "Backed by Y Combinator" mark (assets/yc.svg), the ~15% human-inspection miss rate with the J. E. See / Sandia citation from the About page, and founder histories from the About page.
+- Import risks: the tray.webp illustration needs inline.mjs to convert it to a data URI. The YC and logo SVGs come in as vectors or images. Inter must be present in Figma (it is). The 12-cell tray is a CSS grid, which may import as a fixed frame and not as auto-layout. There is no absolute positioning, transforms or pseudo-elements.
+- Coordinator review: the ~15% figure is the prospect's own claim, attributed on their About page. Confirm you are comfortable featuring it as a headline figure. The hero headline is rewritten from "One golden sample. 100% of incoming parts inspected." to "One sample. Every part inspected." and keeps the same meaning.

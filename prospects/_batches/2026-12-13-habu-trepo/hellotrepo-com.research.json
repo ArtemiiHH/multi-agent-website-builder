@@ -1,0 +1,40 @@
+{
+  "input": [
+    {
+      "path": "prospects/hellotrepo-com/extraction/adf0502f7046.json",
+      "hash": "11375758b90fd82896bdf9a12f5bd01ef437448595ae1a053e477c50bf35e152"
+    },
+    {
+      "path": "prospects/hellotrepo-com/shots/before.png",
+      "hash": "1d74e9e1bff0e5601c87b1a16ab6cbb877ed00a0ade0bdd73228ae0d16bf4a5f"
+    },
+    {
+      "path": ".claude/agents/prospect-researcher.md",
+      "hash": "4f70a38308cc8f26a30c91e8dba076d171c084dac829e5befdda64d6684731f0"
+    }
+  ],
+  "values": [],
+  "outputs": [
+    {
+      "path": "prospects/hellotrepo-com/content.json",
+      "hash": "f8c4bbb93ec771b015665d4ea4b5b8a8eb9ed2d2a8638841c2c91a54e72e48ef"
+    },
+    {
+      "path": "prospects/hellotrepo-com/assets",
+      "hash": "58231238d042d75594dd2137a06ac7461299381e6a9061031b93991ab4723bbf"
+    },
+    {
+      "path": "prospects/hellotrepo-com/audit.md",
+      "hash": "e266f452d9b998dfa758c9c2bd6a13f8b7e1ee6887a4afeb9153a1e08bdb653e"
+    },
+    {
+      "path": "prospects/hellotrepo-com/pages",
+      "hash": "c44f9c4f30ae19c00fb8cb224f1b0a963d8c9312cd5949fe1764efed6d2484bf"
+    },
+    {
+      "path": "prospects/hellotrepo-com/research-handoff.md",
+      "hash": "2c3cdd3b1f0726b4181819b4a5787b61016fab98dc355cf65af7a3ae37d5bb21"
+    }
+  ],
+  "remote": {}
+}

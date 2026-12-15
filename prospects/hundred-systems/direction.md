@@ -1,0 +1,8 @@
+# The inspection sheet
+Reference: references/chargeflow.io.md. Borrowed patterns: a dark opening, oversized performance figures, split product chapters and a framed product panel. Applied here as an industrial inspection sheet. Hundred's technical drawing (assets/tray.webp) is the hero specimen.
+Sources: content.json, audit.md, research-handoff.md, pages/about.txt, pages/how-it-works.txt, pages/compare.txt, assets/ (logo.svg, tray.webp, yc.svg).
+Section plan: nav → dark hero (golden sample promise, founder CTA plus How it works link, FIG. 01 drawing) → spec strip (100% / <100 µm / <10 sec) → tray inspection (illustrative 12-part pass/fail panel) → navy "Why Hundred" (~15% missed by human inspection, cited, plus line-stopping defects and part revisions) → how it works A/B/C on sand → three detection methods → founders with YC mark → ink CTA "What defects escape today?" → footer.
+Type: Inter 400/500/600/700 from Google Fonts. Scale 12/14/16/18/21/23/28/44/60/96/120.
+Palette (from Hundred's CSS): ink #101d26, paper #f1f4f6, navy #0b3552, champagne #d7b27c (brand #c9a268, lifted for contrast on dark), steel #dce4e8, sand #f5f2eb.
+Audit fixes: the golden sample definition and the <10 s calibration move into the hero and spec strip. The tray result is now the first content section. The CTA reads "Talk to the founders". Former employers appear only inside founder histories. The three checks replace the repeated sampling argument.
+Claim restrictions: the <10 s figure applies only to scanning the golden sample. The ~15% figure is quoted from the About page with its Sandia citation. The tray data is illustrative sample data. There are no customers, logos or testimonials. YC backing is real (content.json proof).

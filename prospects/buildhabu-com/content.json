@@ -1,0 +1,81 @@
+{
+  "company": "HABU",
+  "tagline": "Invest in housing developments and make money",
+  "one_liner": "An AI-native real estate developer building apartments and townhomes.",
+  "audience": "Real estate LPs, family offices, institutional investors and private capital partners.",
+  "primary_cta": {
+    "label": "Discuss investing",
+    "href": "https://www.buildhabu.com/#work-with-us"
+  },
+  "secondary_cta": null,
+  "nav": [
+    "https://www.buildhabu.com/#comparison",
+    "https://www.buildhabu.com/investors",
+    "https://www.buildhabu.com/about",
+    "https://www.buildhabu.com/careers"
+  ],
+  "sections": [
+    {
+      "type": "hero",
+      "heading": "Invest in housing developments and make money",
+      "body": "HABU is an AI-native real estate developer that builds apartments and townhomes. We use AI and proprietary software to complete projects 20% faster, with 10% lower cost, and 20% higher returns.",
+      "items": []
+    },
+    {
+      "type": "how-it-works",
+      "heading": "Pre-development in days, not months",
+      "body": "Site sourcing and underwriting, followed by feasibility and due diligence.",
+      "items": [
+        "Legacy 1\u20132 months",
+        "HABU 1 day"
+      ]
+    },
+    {
+      "type": "cta",
+      "heading": "For capital partners",
+      "body": "Class A, market-rate multifamily in the Phoenix MSA.",
+      "items": [
+        "Co-GP and JV structures"
+      ]
+    }
+  ],
+  "proof": {
+    "logos": [
+      "Y Combinator",
+      "TipTop VC",
+      "Copper Sky Capital"
+    ],
+    "testimonials": [],
+    "metrics": [
+      "Operating goal of up to 20% faster completion."
+    ]
+  },
+  "brand": {
+    "colors": [
+      "#63b393",
+      "#cdd4e0"
+    ],
+    "fonts_detected": [
+      "Hanken Grotesk Variable"
+    ],
+    "logo": "assets/logo.webp"
+  },
+  "images": [
+    {
+      "path": "assets/construction.webp",
+      "what": "Illustrative construction image from the investor page"
+    },
+    {
+      "path": "assets/plan.webp",
+      "what": "Boulter architectural plan texture on homepage"
+    }
+  ],
+  "footer": {
+    "links": [
+      "https://www.linkedin.com/company/buildhabu",
+      "https://www.buildhabu.com/company-facts",
+      "https://www.buildhabu.com/privacy"
+    ],
+    "legal": "\u00a9 2026 HABU. All rights reserved."
+  }
+}

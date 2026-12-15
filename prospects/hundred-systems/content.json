@@ -1,0 +1,73 @@
+{
+  "company": "Hundred",
+  "tagline": "One golden sample.\n100% of incoming parts inspected.",
+  "one_liner": "Hundred is a benchtop station built for high-mix mechanical parts. It scans every part right in its shipping tray to find sub-100 \u00b5m defects before they reach your line.",
+  "audience": "Contract manufacturers inspecting high-mix mechanical parts at incoming quality check.",
+  "primary_cta": {
+    "label": "Contact us",
+    "href": "https://hundred.systems/#early-access"
+  },
+  "secondary_cta": {
+    "label": "How it works",
+    "href": "https://hundred.systems/how-it-works"
+  },
+  "nav": [
+    "https://hundred.systems/how-it-works",
+    "https://hundred.systems/compare",
+    "https://hundred.systems/about"
+  ],
+  "sections": [
+    {
+      "type": "hero",
+      "heading": "One golden sample.\n100% of incoming parts inspected.",
+      "body": "Hundred is a benchtop station built for high-mix mechanical parts. It scans every part right in its shipping tray to find sub-100 \u00b5m defects before they reach your line.",
+      "items": []
+    },
+    {
+      "type": "features",
+      "heading": "Scan every tray. Keep every part on record.",
+      "body": "Every part is graded against cosmetic specifications and photographed.",
+      "items": []
+    },
+    {
+      "type": "cta",
+      "heading": "BUILD WITH HUNDRED",
+      "body": "Work directly with the founders and help shape which defects Hundred targets first.",
+      "items": []
+    }
+  ],
+  "proof": {
+    "logos": [
+      "Backed by Y Combinator"
+    ],
+    "testimonials": [],
+    "metrics": [
+      "Sub-100 \u00b5m cosmetic defects",
+      "Golden sample scan in under 10 seconds (/how-it-works)"
+    ]
+  },
+  "brand": {
+    "colors": [
+      "#101d26",
+      "#f1f4f6",
+      "#0b3552",
+      "#c9a268"
+    ],
+    "fonts_detected": [
+      "Inter"
+    ],
+    "logo": "assets/logo.svg"
+  },
+  "images": [
+    {
+      "path": "assets/tray.webp",
+      "what": "A shipping tray of parts under an inspection camera."
+    }
+  ],
+  "footer": {
+    "links": [
+      "mailto:info@hundred.systems"
+    ],
+    "legal": "\u00a9 2026 Hundred"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "url": "https://hundred.systems/",
+  "title": "Hundred | AI visual inspection for contract manufacturers",
+  "text": "Skip to content\nHow It Works\nCompare\nOur Team\nOne golden sample.\n100% of incoming parts inspected.\n\nHundred is a benchtop station built for high-mix mechanical parts. It scans every part right in its shipping tray to find sub-100 µm defects before they reach your line.\n\nCONTACT US\nHOW IT WORKS\n\nBuilt by engineers from\n\nMeta\nGoogle\nMagic Leap\nCitadel\nTwitch\nOne bad part can stop the whole line.\nLINE DOWN\n\nA bad part slips past IQC (Incoming Quality Check) sampling, gets built into a device, and the assembly line stops.\n\nWHAT WENT WRONG?\n\nEngineers don’t know if the part was damaged at the supplier or from handling on the assembly line floor. Without a record of each part, engineers spend hours root-causing the issue.\n\nMANUAL SORTING\n\nWhen an incoming part quality issue is discovered, teams drop what they’re doing to pull stock and manually inspect every single part to contain the problem.\n\nHundred makes 100% inspection the default.\n\nToday, operators at IQC (Incoming Quality Check) manually inspect a small sample and release the rest of the batch so 100% inspection usually only happens after something goes wrong.\n\nHundred is a benchtop station that visually checks every part at IQC, so bad parts never reach the line.\n\nSAMPLING\nBad parts escape inspection.\nHUNDRED\nEvery part checked.\nScan every tray. Keep every part on record.\n\nOperators load the whole shipping tray. Hundred finds each part, grades it against your cosmetic specs, and tells you exactly which parts to quarantine.\n\nHundred also keeps a photo of every part. If engineers find a failure down the line, they can compare it against how that part looked at IQC (Incoming Quality Check).\n\nA shipping tray of twelve parts scanned in one pass. Ten pass. Two fail: part 2 has a scratch and part 12 has a pit. Quarantine parts 2 and 12 and release 10 to the line.\n\n01\n02\nPART 02\nSCRATCH 0.11 MM\n03\n04\n05\n06\n07\n08\n09\n10\n11\n12\nPART 12\nPIT 0.07 MM\n10 / 12 PASS\nBUILD WITH HUNDRED\n\nWork directly with the founders and help shape which defects Hundred targets first.\n\nFirst name *\nLast name *\nEmail *\nCompany *\nRole\nWhat defects escape today? (optional)\nSUBMIT\n\n© 2026 HUNDRED\n·\nINFO@HUNDRED.SYSTEMS",
+  "headings": [
+    "One golden sample.\n100% of incoming parts inspected.",
+    "One bad part can stop the whole line.",
+    "LINE DOWN",
+    "WHAT WENT WRONG?",
+    "MANUAL SORTING",
+    "Hundred makes 100% inspection the default.",
+    "Scan every tray. Keep every part on record.",
+    "BUILD WITH HUNDRED"
+  ],
+  "links": [
+    "https://hundred.systems/#main",
+    "https://hundred.systems/",
+    "https://hundred.systems/how-it-works",
+    "https://hundred.systems/compare",
+    "https://hundred.systems/about",
+    "https://hundred.systems/#early-access"
+  ],
+  "images": [
+    {
+      "src": "https://hundred.systems/brand/yc-backed-by-light.svg",
+      "alt": "Backed by Y Combinator"
+    },
+    {
+      "src": "https://hundred.systems/_astro/tray-illustration.Bp3szWLk_Z1ExD6K.webp",
+      "alt": "A shipping tray of parts under an inspection camera."
+    }
+  ],
+  "sitemapRoutes": []
+}

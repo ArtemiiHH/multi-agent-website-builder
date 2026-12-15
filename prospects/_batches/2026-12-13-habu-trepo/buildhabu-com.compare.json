@@ -1,0 +1,28 @@
+{
+  "input": [
+    {
+      "path": "prospects/buildhabu-com/shots/before.png",
+      "hash": "a10dab0490bea24de55f862d3733ca6960f678a3d9b8d54305aa3cd6effdfafa"
+    },
+    {
+      "path": "prospects/buildhabu-com/renders/design.png",
+      "hash": "8f003c476ad0311fe91a1aa2ef05af6f0043730d4d49376462180ac4855379bb"
+    },
+    {
+      "path": "scripts/compare.mjs",
+      "hash": "cf7f645ec527b5de52123d1497ba533257cb2484e4d01a372c5f73c00b132caa"
+    }
+  ],
+  "values": [],
+  "outputs": [
+    {
+      "path": "prospects/buildhabu-com/renders/compare-fold.png",
+      "hash": "74e3d416c90be084be80df80b628b23b2cd2744b9a9a1b2708a28ecf134d4af4"
+    },
+    {
+      "path": "prospects/buildhabu-com/renders/compare.png",
+      "hash": "b629c32cbd9a383985f04393d6d002e8fde27ac9485be411493f81d8adf01e9a"
+    }
+  ],
+  "remote": {}
+}

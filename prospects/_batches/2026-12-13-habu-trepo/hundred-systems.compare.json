@@ -1,0 +1,28 @@
+{
+  "input": [
+    {
+      "path": "prospects/hundred-systems/shots/before.png",
+      "hash": "4696decc4248cbffb2dd999de78ed0f66db533b7158402ec118dd633fb677575"
+    },
+    {
+      "path": "prospects/hundred-systems/renders/design.png",
+      "hash": "220e59863056e30bcdf4a68ffaf93ee83cf8a6cd69ae0f3301ca8fc9558dff36"
+    },
+    {
+      "path": "scripts/compare.mjs",
+      "hash": "cf7f645ec527b5de52123d1497ba533257cb2484e4d01a372c5f73c00b132caa"
+    }
+  ],
+  "values": [],
+  "outputs": [
+    {
+      "path": "prospects/hundred-systems/renders/compare-fold.png",
+      "hash": "ba854c6067eee86e8865a6b620017125ac7a7512abce9b3e1cc2dd785a1ced2c"
+    },
+    {
+      "path": "prospects/hundred-systems/renders/compare.png",
+      "hash": "f9c7c8856b2b5450a4a34080f2457b4d8a53dffa2059f82bded2135c94ead658"
+    }
+  ],
+  "remote": {}
+}

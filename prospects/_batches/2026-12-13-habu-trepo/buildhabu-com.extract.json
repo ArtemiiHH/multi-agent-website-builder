@@ -1,0 +1,18 @@
+{
+  "input": [
+    {
+      "path": "scripts/extract.mjs",
+      "hash": "6340538c11e29ed0fcd59d99d01cb8006566c4fedfb61f857de0b063642ca553"
+    }
+  ],
+  "values": [
+    "https://www.buildhabu.com/"
+  ],
+  "outputs": [
+    {
+      "path": "prospects/buildhabu-com/extraction",
+      "hash": "b241ae8e56d730658b5a0815f8409248cead1b9a18352f20d6419a83e31f0613"
+    }
+  ],
+  "remote": {}
+}

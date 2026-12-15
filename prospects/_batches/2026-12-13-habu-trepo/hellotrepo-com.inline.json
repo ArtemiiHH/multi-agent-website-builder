@@ -1,0 +1,24 @@
+{
+  "input": [
+    {
+      "path": "prospects/hellotrepo-com/design/index.html",
+      "hash": "5a6502e2f82cfca3d83f96320fe492870ff1314edb2fff19bfc45665996bddcd"
+    },
+    {
+      "path": "prospects/hellotrepo-com/assets",
+      "hash": "58231238d042d75594dd2137a06ac7461299381e6a9061031b93991ab4723bbf"
+    },
+    {
+      "path": "scripts/inline.mjs",
+      "hash": "7190db43a0f71f63e22b4f53d25513cee1da4676b38682510651332486c27c95"
+    }
+  ],
+  "values": [],
+  "outputs": [
+    {
+      "path": "prospects/hellotrepo-com/design/figma.html",
+      "hash": "db17f9e89739b87a54061caab71852943f9ac0c9c5871503c1a217d2df56010e"
+    }
+  ],
+  "remote": {}
+}

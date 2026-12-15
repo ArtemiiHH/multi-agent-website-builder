@@ -1,0 +1,176 @@
+{
+  "company": "Trepo",
+  "tagline": "You don’t have to keep\nit all in your head.",
+  "one_liner": "Trepo keeps your food, recipes and lists together.",
+  "audience": "People cooking and shopping for a shared household",
+  "primary_cta": {
+    "label": "Preorder for $99",
+    "href": "https://hellotrepo.com/product/"
+  },
+  "secondary_cta": {
+    "label": "How it works",
+    "href": "https://hellotrepo.com/how-it-works/"
+  },
+  "nav": [
+    "https://hellotrepo.com/how-it-works/",
+    "https://hellotrepo.com/contact/",
+    "https://hellotrepo.com/food-club/",
+    "https://hellotrepo.com/#questions"
+  ],
+  "sections": [
+    {
+      "type": "hero",
+      "heading": "You don’t have to keep\nit all in your head.",
+      "body": "What’s for dinner. What needs to go on the list.\n\nTrepo keeps your food, recipes and lists together. Everyone at home can see what’s there, add what’s missing and help with what’s next.",
+      "items": []
+    },
+    {
+      "type": "features",
+      "heading": "Know what food is in your kitchen.",
+      "body": "Scan your receipt. Check in your fridge or pantry. See what’s in your kitchen, all in one place.",
+      "items": []
+    },
+    {
+      "type": "features",
+      "heading": "Cook with what you have.",
+      "body": "Find recipes that use the food in your kitchen. Each recipe shows which ingredients you already have and what’s missing.",
+      "items": []
+    },
+    {
+      "type": "features",
+      "heading": "Only get what you need.",
+      "body": "Low on fusilli? Add it to your next shop. Keep the list ready for whoever goes.",
+      "items": []
+    },
+    {
+      "type": "features",
+      "heading": "All your recipes.\nRight where you cook.",
+      "body": "One home for every recipe.",
+      "items": []
+    },
+    {
+      "type": "features",
+      "heading": "One home for every recipe.",
+      "body": "Save recipes from TikTok, Instagram, Pinterest, websites and family recipe cards. Everyone at home can add favorites and find something to cook.",
+      "items": []
+    },
+    {
+      "type": "features",
+      "heading": "Just the recipe.",
+      "body": "The steps and what you need. No ads. No long story to scroll past. All clear and ready to cook.",
+      "items": []
+    },
+    {
+      "type": "features",
+      "heading": "Turn the dial. Keep cooking.",
+      "body": "Messy hands? Keep your phone out of the mix. Turn the dial to follow each step, right where you cook.",
+      "items": []
+    },
+    {
+      "type": "features",
+      "heading": "Catch it in the kitchen.",
+      "body": "Small things to remember. A little help right where you need it.",
+      "items": []
+    },
+    {
+      "type": "features",
+      "heading": "Out of yogurt. Onto the list.",
+      "body": "Tap. Scan the empty yogurt. It’s on the list for your next shop, with the brand, size and flavor you use.",
+      "items": []
+    },
+    {
+      "type": "features",
+      "heading": "Think of it. Say it.",
+      "body": "Keep your phone in your pocket. Add a few things at once, sort them by store, and share the list at home.",
+      "items": []
+    },
+    {
+      "type": "features",
+      "heading": "Good food. Still on your radar.",
+      "body": "Turn the dial to see your leftovers and how long they may keep. Give last night’s dinner another turn.",
+      "items": []
+    },
+    {
+      "type": "features",
+      "heading": "Your home is personal.\nPrivacy matters.",
+      "body": "Respect for your home guides how we build Trepo. Privacy is part of the design, from the start.",
+      "items": []
+    },
+    {
+      "type": "features",
+      "heading": "Good questions.\nSimple answers.",
+      "body": "A little more about life with Trepo.",
+      "items": []
+    }
+  ],
+  "proof": {
+    "logos": [],
+    "testimonials": [],
+    "metrics": []
+  },
+  "brand": {
+    "colors": [
+      "#1A433C",
+      "#FCF5CF",
+      "#FFFFFF"
+    ],
+    "fonts_detected": [
+      "Roboto"
+    ],
+    "logo": "assets/trepo-wordmark.png"
+  },
+  "images": [
+    {
+      "path": "assets/cooking.jpg",
+      "what": "cooking"
+    },
+    {
+      "path": "assets/halo-65493-1600.webp",
+      "what": "halo-65493-1600"
+    },
+    {
+      "path": "assets/halo-65501-1600.webp",
+      "what": "halo-65501-1600"
+    },
+    {
+      "path": "assets/halo-65555-1600.webp",
+      "what": "halo-65555-1600"
+    },
+    {
+      "path": "assets/halo-65598-1600.webp",
+      "what": "halo-65598-1600"
+    },
+    {
+      "path": "assets/receipt.jpg",
+      "what": "receipt"
+    },
+    {
+      "path": "assets/recipe-close.jpg",
+      "what": "recipe-close"
+    },
+    {
+      "path": "assets/trepo-wordmark-cream.svg",
+      "what": "trepo-wordmark-cream"
+    },
+    {
+      "path": "assets/trepo-wordmark.png",
+      "what": "trepo-wordmark"
+    },
+    {
+      "path": "assets/yogurt.jpg",
+      "what": "yogurt"
+    }
+  ],
+  "footer": {
+    "links": [
+      "https://hellotrepo.com/",
+      "https://hellotrepo.com/privacy",
+      "https://hellotrepo.com/terms",
+      "https://www.instagram.com/hellotrepo/",
+      "https://www.tiktok.com/@trepozach",
+      "https://x.com/trepoai"
+    ],
+    "legal": "© 2026 Trepo"
+  },
+  "product_source": "https://hellotrepo.com/product/"
+}

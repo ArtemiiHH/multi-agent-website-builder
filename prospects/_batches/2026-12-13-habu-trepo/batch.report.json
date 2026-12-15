@@ -1,0 +1,28 @@
+{
+  "input": [
+    {
+      "path": "prospects/buildhabu-com/summary.md",
+      "hash": "b754539baa5a059545cb390bcbcc8088a9c96dae62a675e55b39de1bffdc578a"
+    },
+    {
+      "path": "prospects/hellotrepo-com/summary.md",
+      "hash": "af7a423901e6b9fd33852968544e0c15a84ee374f2fcc07aa1c5fd6c7454560e"
+    },
+    {
+      "path": "prospects/hundred-systems/summary.md",
+      "hash": "0c6c6b1aabcb4c1df74a1689eae0db77ee5c508408854d19878ecb2a9c540e8d"
+    },
+    {
+      "path": "prospects/kairoshealthai-com/summary.md",
+      "hash": "ec9c05cf3c282ae8aef287ef657f2a2dd624ec0bda4899b3346bdbf127beda0e"
+    }
+  ],
+  "values": [],
+  "outputs": [
+    {
+      "path": "prospects/_batches/2026-12-13-habu-trepo.md",
+      "hash": "31a3488d32e422204678c504d90aa51992c7d672fe83ae79737db8404677167c"
+    }
+  ],
+  "remote": {}
+}

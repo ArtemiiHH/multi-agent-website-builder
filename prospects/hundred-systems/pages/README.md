@@ -1,0 +1,1 @@
+The public navigation links to /how-it-works, /compare and /about. Their saved text documents calibration timing, inspection methods, founders and comparison criteria. The sitemap returned no routes. The homepage contains no linked application bundle with additional routes.

@@ -1,0 +1,1 @@
+Pecan Dental’s linked case study confirms the practice is in McAllen, Texas. It attributes 1,200+ calls per month and $21K+ average monthly dental production specifically to this practice. Its linked source is https://kairoshealthai.com/case-studies/pecan-dental

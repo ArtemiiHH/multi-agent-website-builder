@@ -1,0 +1,19 @@
+{
+  "input": [
+    {
+      "path": "prospects/buildhabu-com/renders/design.png",
+      "hash": "8f003c476ad0311fe91a1aa2ef05af6f0043730d4d49376462180ac4855379bb"
+    },
+    {
+      "path": "prospects/buildhabu-com/design-handoff.md",
+      "hash": "a7c3c89e5cc6e2e042051dfeb93a0fb12c591d3e628dc1d5eb77296230630868"
+    }
+  ],
+  "values": [
+    "14:2"
+  ],
+  "outputs": [],
+  "remote": {
+    "frameId": "14:2"
+  }
+}

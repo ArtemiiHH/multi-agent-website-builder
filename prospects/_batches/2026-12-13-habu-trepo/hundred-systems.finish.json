@@ -1,0 +1,19 @@
+{
+  "input": [
+    {
+      "path": "prospects/hundred-systems/renders/design.png",
+      "hash": "220e59863056e30bcdf4a68ffaf93ee83cf8a6cd69ae0f3301ca8fc9558dff36"
+    },
+    {
+      "path": "prospects/hundred-systems/design-handoff.md",
+      "hash": "3a4d87e0f3e85e7831c1ff8f860eac4139c89a33c9422e65393570370dfd557f"
+    }
+  ],
+  "values": [
+    "12:2"
+  ],
+  "outputs": [],
+  "remote": {
+    "frameId": "12:2"
+  }
+}

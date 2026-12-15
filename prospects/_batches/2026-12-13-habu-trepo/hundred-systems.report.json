@@ -1,0 +1,24 @@
+{
+  "input": [
+    {
+      "path": "prospects/hundred-systems/design-handoff.md",
+      "hash": "3a4d87e0f3e85e7831c1ff8f860eac4139c89a33c9422e65393570370dfd557f"
+    },
+    {
+      "path": "prospects/hundred-systems/direction.md",
+      "hash": "3b299ffceedbc9d12a3b84c47528a286d5264bc1a8b653c812083e3020aa486b"
+    },
+    {
+      "path": "prospects/hundred-systems/renders/compare-fold.png",
+      "hash": "ba854c6067eee86e8865a6b620017125ac7a7512abce9b3e1cc2dd785a1ced2c"
+    }
+  ],
+  "values": [],
+  "outputs": [
+    {
+      "path": "prospects/hundred-systems/summary.md",
+      "hash": "0c6c6b1aabcb4c1df74a1689eae0db77ee5c508408854d19878ecb2a9c540e8d"
+    }
+  ],
+  "remote": {}
+}

@@ -1,0 +1,18 @@
+{
+  "input": [
+    {
+      "path": "scripts/shoot.mjs",
+      "hash": "1a7499cee22e83e45db12b03e798f98396fc52383837b0adafb435092f9acaec"
+    }
+  ],
+  "values": [
+    "https://hundred.systems/"
+  ],
+  "outputs": [
+    {
+      "path": "prospects/hundred-systems/shots/before.png",
+      "hash": "4696decc4248cbffb2dd999de78ed0f66db533b7158402ec118dd633fb677575"
+    }
+  ],
+  "remote": {}
+}

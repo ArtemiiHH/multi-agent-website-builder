@@ -1,0 +1,15 @@
+{
+  "input": [
+    {
+      "path": "prospects/hundred-systems/shots/before.png",
+      "hash": "4696decc4248cbffb2dd999de78ed0f66db533b7158402ec118dd633fb677575"
+    }
+  ],
+  "values": [
+    "1:3"
+  ],
+  "outputs": [],
+  "remote": {
+    "beforeId": "1:8"
+  }
+}

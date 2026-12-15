@@ -1,0 +1,15 @@
+{
+  "input": [
+    {
+      "path": "prospects/kairoshealthai-com/shots/before.png",
+      "hash": "77b2e8025f53b07b5042a275a84bcb2ae6b0df89e9045aca42d9c2212019c5af"
+    }
+  ],
+  "values": [
+    "1:4"
+  ],
+  "outputs": [],
+  "remote": {
+    "beforeId": "1:5"
+  }
+}

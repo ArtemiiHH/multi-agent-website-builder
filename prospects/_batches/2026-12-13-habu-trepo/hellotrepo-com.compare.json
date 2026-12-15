@@ -1,0 +1,28 @@
+{
+  "input": [
+    {
+      "path": "prospects/hellotrepo-com/shots/before.png",
+      "hash": "1d74e9e1bff0e5601c87b1a16ab6cbb877ed00a0ade0bdd73228ae0d16bf4a5f"
+    },
+    {
+      "path": "prospects/hellotrepo-com/renders/design.png",
+      "hash": "c6833d4553489fd95c8916ebf1f1e5a445e5f2a52df1a35acd5d050aa26d6da7"
+    },
+    {
+      "path": "scripts/compare.mjs",
+      "hash": "cf7f645ec527b5de52123d1497ba533257cb2484e4d01a372c5f73c00b132caa"
+    }
+  ],
+  "values": [],
+  "outputs": [
+    {
+      "path": "prospects/hellotrepo-com/renders/compare-fold.png",
+      "hash": "27b0e77927521d34b0d51fc23d4973cd07d94c3d0abb7326141e1af5b552df2a"
+    },
+    {
+      "path": "prospects/hellotrepo-com/renders/compare.png",
+      "hash": "01b13f33dfee6af7d44160667cbc5fcb1cd262a941bdad8c24ca0ed09a480513"
+    }
+  ],
+  "remote": {}
+}

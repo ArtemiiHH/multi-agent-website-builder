@@ -1,0 +1,18 @@
+{
+  "input": [
+    {
+      "path": "scripts/extract.mjs",
+      "hash": "6340538c11e29ed0fcd59d99d01cb8006566c4fedfb61f857de0b063642ca553"
+    }
+  ],
+  "values": [
+    "https://hellotrepo.com/"
+  ],
+  "outputs": [
+    {
+      "path": "prospects/hellotrepo-com/extraction/adf0502f7046.json",
+      "hash": "11375758b90fd82896bdf9a12f5bd01ef437448595ae1a053e477c50bf35e152"
+    }
+  ],
+  "remote": {}
+}

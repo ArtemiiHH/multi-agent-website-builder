@@ -1,0 +1,24 @@
+{
+  "input": [
+    {
+      "path": "prospects/buildhabu-com/design/index.html",
+      "hash": "0a1c9fc6b4104ccca3ed53a6e5f5be315cf9c5a9773d82798418119aaf53401f"
+    },
+    {
+      "path": "prospects/buildhabu-com/assets",
+      "hash": "cc68b2d48ed3a1196fc625a9406c9b71bf75a65fd281c7085fe8191259ff3e4f"
+    },
+    {
+      "path": "scripts/inline.mjs",
+      "hash": "7190db43a0f71f63e22b4f53d25513cee1da4676b38682510651332486c27c95"
+    }
+  ],
+  "values": [],
+  "outputs": [
+    {
+      "path": "prospects/buildhabu-com/design/figma.html",
+      "hash": "c4bcdf8e1d407fa6908e17adba4ad58fa5d3fc11424c063495e05b44bd65d042"
+    }
+  ],
+  "remote": {}
+}

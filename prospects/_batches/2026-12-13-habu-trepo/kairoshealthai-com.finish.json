@@ -1,0 +1,19 @@
+{
+  "input": [
+    {
+      "path": "prospects/kairoshealthai-com/renders/design.png",
+      "hash": "83a2ed81a20c8d4853e076ef403aa0ceabdb3e7f005fee62043a263e03460ce8"
+    },
+    {
+      "path": "prospects/kairoshealthai-com/design-handoff.md",
+      "hash": "d4446de9aa7ca07aa753bf2f5ee1f4d6b4d743550bb167114d6301f74e8a3d47"
+    }
+  ],
+  "values": [
+    "16:2"
+  ],
+  "outputs": [],
+  "remote": {
+    "frameId": "16:2"
+  }
+}

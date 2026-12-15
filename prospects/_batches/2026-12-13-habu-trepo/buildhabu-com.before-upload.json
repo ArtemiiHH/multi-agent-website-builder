@@ -1,0 +1,15 @@
+{
+  "input": [
+    {
+      "path": "prospects/buildhabu-com/shots/before.png",
+      "hash": "a10dab0490bea24de55f862d3733ca6960f678a3d9b8d54305aa3cd6effdfafa"
+    }
+  ],
+  "values": [
+    "0:1"
+  ],
+  "outputs": [],
+  "remote": {
+    "beforeId": "1:6"
+  }
+}

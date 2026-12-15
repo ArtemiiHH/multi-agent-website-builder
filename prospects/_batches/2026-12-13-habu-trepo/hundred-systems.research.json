@@ -1,0 +1,40 @@
+{
+  "input": [
+    {
+      "path": "prospects/hundred-systems/extraction",
+      "hash": "829448214d208c679baa485f91c584edabf1426d9053c365cf8ca7cb0f9b47b2"
+    },
+    {
+      "path": "prospects/hundred-systems/shots/before.png",
+      "hash": "4696decc4248cbffb2dd999de78ed0f66db533b7158402ec118dd633fb677575"
+    },
+    {
+      "path": ".claude/agents/prospect-researcher.md",
+      "hash": "4f70a38308cc8f26a30c91e8dba076d171c084dac829e5befdda64d6684731f0"
+    }
+  ],
+  "values": [],
+  "outputs": [
+    {
+      "path": "prospects/hundred-systems/content.json",
+      "hash": "3e311fa78b70ddced529234285f459416337465608cf7e7f1caef9b04822f525"
+    },
+    {
+      "path": "prospects/hundred-systems/audit.md",
+      "hash": "7455d00dc71839af45d4000fddbde7d64edbe0d450e767d90fd000a9858227ef"
+    },
+    {
+      "path": "prospects/hundred-systems/assets",
+      "hash": "e1f48205e8b18b95380e812a6ff5a077bd96a58a200db7fce4f9908efcac3253"
+    },
+    {
+      "path": "prospects/hundred-systems/pages",
+      "hash": "e2e475381938fde157f5d47eb23aa03ca22818755f618451c71b2d04526541cd"
+    },
+    {
+      "path": "prospects/hundred-systems/research-handoff.md",
+      "hash": "b6b7f25fb52d2a6548ce35e6c94cf5a74a3b95b1b8178db7138b4e791b9bb796"
+    }
+  ],
+  "remote": {}
+}

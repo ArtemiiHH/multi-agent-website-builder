@@ -1,0 +1,18 @@
+{
+  "input": [
+    {
+      "path": "scripts/shoot.mjs",
+      "hash": "1a7499cee22e83e45db12b03e798f98396fc52383837b0adafb435092f9acaec"
+    }
+  ],
+  "values": [
+    "https://hellotrepo.com/"
+  ],
+  "outputs": [
+    {
+      "path": "prospects/hellotrepo-com/shots/before.png",
+      "hash": "1d74e9e1bff0e5601c87b1a16ab6cbb877ed00a0ade0bdd73228ae0d16bf4a5f"
+    }
+  ],
+  "remote": {}
+}

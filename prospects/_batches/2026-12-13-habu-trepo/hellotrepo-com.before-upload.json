@@ -1,0 +1,15 @@
+{
+  "input": [
+    {
+      "path": "prospects/hellotrepo-com/shots/before.png",
+      "hash": "1d74e9e1bff0e5601c87b1a16ab6cbb877ed00a0ade0bdd73228ae0d16bf4a5f"
+    }
+  ],
+  "values": [
+    "1:2"
+  ],
+  "outputs": [],
+  "remote": {
+    "beforeId": "1:7"
+  }
+}

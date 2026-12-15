@@ -1,0 +1,28 @@
+{
+  "input": [
+    {
+      "path": "prospects/kairoshealthai-com/shots/before.png",
+      "hash": "77b2e8025f53b07b5042a275a84bcb2ae6b0df89e9045aca42d9c2212019c5af"
+    },
+    {
+      "path": "prospects/kairoshealthai-com/renders/design.png",
+      "hash": "83a2ed81a20c8d4853e076ef403aa0ceabdb3e7f005fee62043a263e03460ce8"
+    },
+    {
+      "path": "scripts/compare.mjs",
+      "hash": "cf7f645ec527b5de52123d1497ba533257cb2484e4d01a372c5f73c00b132caa"
+    }
+  ],
+  "values": [],
+  "outputs": [
+    {
+      "path": "prospects/kairoshealthai-com/renders/compare-fold.png",
+      "hash": "e4c14103afac32ce0eb313b9cbae38734a198f25eb74eb4ed8880d14c1257f0b"
+    },
+    {
+      "path": "prospects/kairoshealthai-com/renders/compare.png",
+      "hash": "ac2d771a8b7becbc89bef34805ed3a26428c21597dcabac1da66b7928b909003"
+    }
+  ],
+  "remote": {}
+}

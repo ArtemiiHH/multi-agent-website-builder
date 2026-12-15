@@ -1,0 +1,52 @@
+{
+  "input": [
+    {
+      "path": "prospects/kairoshealthai-com/content.json",
+      "hash": "b44cecd6e28c32dde8d2e17949ade4c1509c5064080b445e291be3f15908c301"
+    },
+    {
+      "path": "prospects/kairoshealthai-com/audit.md",
+      "hash": "4c1f6c93613397bb222c1761a2949c16e8e78f871ff37f258b8c8d8e03a2536b"
+    },
+    {
+      "path": "prospects/kairoshealthai-com/research-handoff.md",
+      "hash": "5788b494d447167a08df1a7589bb453288b18fcdaf981bb40256fcfba9a161b2"
+    },
+    {
+      "path": "prospects/kairoshealthai-com/assets",
+      "hash": "a276a99ae990669f7a36fdd240b3203489d5dc28e25a5021972d0d7d7f73b204"
+    },
+    {
+      "path": "references/obviously.ai.md",
+      "hash": "aeb6683f4caa702c1179f768a1468bbdadef5a8785210e3a97b737c87385dc36"
+    },
+    {
+      "path": ".claude/agents/landing-designer.md",
+      "hash": "0e93ab1ae29936ffb6791da23d5609a28b5eef7654c8d7d876ce1bdcf641fed9"
+    },
+    {
+      "path": "CLAUDE.md",
+      "hash": "8b92be5daf8d1de6e709e3f3f099dd419d196296f39e5cca113ec7a22aadf302"
+    }
+  ],
+  "values": [],
+  "outputs": [
+    {
+      "path": "prospects/kairoshealthai-com/design/index.html",
+      "hash": "6dc50e10cc57bf944d6373e5e60a73e22e691e2cc3499365884653a5d6871837"
+    },
+    {
+      "path": "prospects/kairoshealthai-com/direction.md",
+      "hash": "00e9b41fe8c9787dcb3b69fab7c469aad04a6816b8ffe3a63118bc358607d000"
+    },
+    {
+      "path": "prospects/kairoshealthai-com/renders/design.png",
+      "hash": "83a2ed81a20c8d4853e076ef403aa0ceabdb3e7f005fee62043a263e03460ce8"
+    },
+    {
+      "path": "prospects/kairoshealthai-com/design-handoff.md",
+      "hash": "d4446de9aa7ca07aa753bf2f5ee1f4d6b4d743550bb167114d6301f74e8a3d47"
+    }
+  ],
+  "remote": {}
+}

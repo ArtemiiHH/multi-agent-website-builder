@@ -1,0 +1,188 @@
+{
+  "company": "Kairos Health",
+  "tagline": "Dental practices on autopilot",
+  "one_liner": "AI phone coverage, appointment scheduling and patient follow-up for dental practices.",
+  "audience": "Dental practices, orthodontists and group practices",
+  "primary_cta": {
+    "label": "Book a Demo",
+    "href": "https://kairoshealthai.com/book-demo"
+  },
+  "secondary_cta": {
+    "label": "Free Call Review",
+    "href": "https://kairoshealthai.com/free-audit"
+  },
+  "nav": [
+    "https://www.linkedin.com/posts/y-combinator_kairos-health-yc-f26-automates-patient-activity-7518061001112666112-aMm4",
+    "https://kairoshealthai.com/",
+    "https://kairoshealthai.com/platform/ai-receptionist",
+    "https://kairoshealthai.com/platform/recall",
+    "https://kairoshealthai.com/platform/ai-analytics",
+    "https://kairoshealthai.com/#how-it-works",
+    "https://kairoshealthai.com/about",
+    "https://kairoshealthai.com/resources#press",
+    "https://kairoshealthai.com/resources#blogs",
+    "https://kairoshealthai.com/resources#conferences",
+    "https://kairoshealthai.com/resources/roi-calculator",
+    "https://kairoshealthai.com/resources/faqs",
+    "https://kairoshealthai.com/resources/newsletter"
+  ],
+  "sections": [
+    {
+      "type": "other",
+      "heading": "Dental practices\non autopilot",
+      "body": "",
+      "items": []
+    },
+    {
+      "type": "other",
+      "heading": "Trusted by",
+      "body": "",
+      "items": []
+    },
+    {
+      "type": "other",
+      "heading": "Our platform",
+      "body": "",
+      "items": []
+    },
+    {
+      "type": "other",
+      "heading": "MEET KAIROS",
+      "body": "",
+      "items": []
+    },
+    {
+      "type": "other",
+      "heading": "Customer testimonials",
+      "body": "",
+      "items": []
+    },
+    {
+      "type": "other",
+      "heading": "How Cooper Orthodontics made rescheduling available day and night.",
+      "body": "",
+      "items": []
+    },
+    {
+      "type": "other",
+      "heading": "Pecan Dental",
+      "body": "",
+      "items": []
+    },
+    {
+      "type": "other",
+      "heading": "Jose Rodriguez",
+      "body": "",
+      "items": []
+    },
+    {
+      "type": "other",
+      "heading": "Sandy",
+      "body": "",
+      "items": []
+    },
+    {
+      "type": "other",
+      "heading": "Bar & Smith Dental",
+      "body": "",
+      "items": []
+    },
+    {
+      "type": "other",
+      "heading": "See Kairos at work.",
+      "body": "",
+      "items": []
+    },
+    {
+      "type": "other",
+      "heading": "Be there when your team can\u2019t.",
+      "body": "",
+      "items": []
+    },
+    {
+      "type": "other",
+      "heading": "Give callers a place to start.",
+      "body": "",
+      "items": []
+    },
+    {
+      "type": "other",
+      "heading": "Find the right opening.",
+      "body": "",
+      "items": []
+    },
+    {
+      "type": "other",
+      "heading": "Keep your front desk in the loop.",
+      "body": "",
+      "items": []
+    },
+    {
+      "type": "other",
+      "heading": "Building the future of dentistry",
+      "body": "",
+      "items": []
+    },
+    {
+      "type": "other",
+      "heading": "Platform",
+      "body": "",
+      "items": []
+    },
+    {
+      "type": "other",
+      "heading": "Solutions",
+      "body": "",
+      "items": []
+    },
+    {
+      "type": "other",
+      "heading": "Resources",
+      "body": "",
+      "items": []
+    },
+    {
+      "type": "other",
+      "heading": "Company",
+      "body": "",
+      "items": []
+    }
+  ],
+  "proof": {
+    "logos": [
+      "Pecan Dental",
+      "Cooper Orthodontics",
+      "Bar & Smith Dental"
+    ],
+    "metrics": [
+      "Pecan Dental: 1,200+ calls per month",
+      "$21K+ average monthly dental production at Pecan Dental"
+    ],
+    "testimonials": [
+      "Jose Rodriguez, Practice Manager at Pecan Dental"
+    ]
+  },
+  "brand": {
+    "logo": "assets/logo.png",
+    "fonts_detected": [],
+    "colors": []
+  },
+  "images": [
+    {
+      "path": "assets/reception.png",
+      "what": "Bar & Smith Dental team at reception"
+    },
+    {
+      "path": "assets/pecan.webp",
+      "what": "Dr. Chandesh of Pecan Dental"
+    }
+  ],
+  "footer": {
+    "links": [
+      "https://kairoshealthai.com/privacy",
+      "https://kairoshealthai.com/terms",
+      "https://kairoshealthai.com/privacy-choices"
+    ],
+    "legal": "\u00a9 2026 Kairos Health, Inc."
+  }
+}

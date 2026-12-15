@@ -1,0 +1,52 @@
+{
+  "input": [
+    {
+      "path": "prospects/buildhabu-com/content.json",
+      "hash": "ce3f236df24b05ecddc56ba8c92ce85f1fc6955ab4eadaf320c9e7746b3591fc"
+    },
+    {
+      "path": "prospects/buildhabu-com/audit.md",
+      "hash": "d0384208cbde9b4111cd95039f60a8a370bb334448c19b16b1d5be4cdfe08631"
+    },
+    {
+      "path": "prospects/buildhabu-com/research-handoff.md",
+      "hash": "62852eb9137d70fbf46bf047980182e5c0e928c3a006f0f132d5b16fe3197fad"
+    },
+    {
+      "path": "prospects/buildhabu-com/assets",
+      "hash": "cc68b2d48ed3a1196fc625a9406c9b71bf75a65fd281c7085fe8191259ff3e4f"
+    },
+    {
+      "path": "references/mobbin.com.md",
+      "hash": "d9ba2a5e31e026cb543d0c085bd69e855b91d954588cdb582c4bfe6bce2c8730"
+    },
+    {
+      "path": ".claude/agents/landing-designer.md",
+      "hash": "0e93ab1ae29936ffb6791da23d5609a28b5eef7654c8d7d876ce1bdcf641fed9"
+    },
+    {
+      "path": "CLAUDE.md",
+      "hash": "8b92be5daf8d1de6e709e3f3f099dd419d196296f39e5cca113ec7a22aadf302"
+    }
+  ],
+  "values": [],
+  "outputs": [
+    {
+      "path": "prospects/buildhabu-com/design/index.html",
+      "hash": "0a1c9fc6b4104ccca3ed53a6e5f5be315cf9c5a9773d82798418119aaf53401f"
+    },
+    {
+      "path": "prospects/buildhabu-com/direction.md",
+      "hash": "cb5494d89662bbe11a5840d006d9c2a5d1dbfc99ca8d538a241af608fa5ab3c4"
+    },
+    {
+      "path": "prospects/buildhabu-com/renders/design.png",
+      "hash": "8f003c476ad0311fe91a1aa2ef05af6f0043730d4d49376462180ac4855379bb"
+    },
+    {
+      "path": "prospects/buildhabu-com/design-handoff.md",
+      "hash": "a7c3c89e5cc6e2e042051dfeb93a0fb12c591d3e628dc1d5eb77296230630868"
+    }
+  ],
+  "remote": {}
+}

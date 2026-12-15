@@ -1,0 +1,18 @@
+{
+  "input": [
+    {
+      "path": "scripts/shoot.mjs",
+      "hash": "1a7499cee22e83e45db12b03e798f98396fc52383837b0adafb435092f9acaec"
+    }
+  ],
+  "values": [
+    "https://kairoshealthai.com/"
+  ],
+  "outputs": [
+    {
+      "path": "prospects/kairoshealthai-com/shots/before.png",
+      "hash": "77b2e8025f53b07b5042a275a84bcb2ae6b0df89e9045aca42d9c2212019c5af"
+    }
+  ],
+  "remote": {}
+}

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hundred — Incoming part inspection</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* color: Hundred's own CSS palette */
+  --ink:#101d26;--ink-2:#121e28;--paper:#f1f4f6;--steel:#dce4e8;--sand:#f5f2eb;--navy:#0b3552;--gold:#d7b27c;
+  --fail-bg:#f3e7d4;--fail-line:#96703f;--fail-ink:#5e4629;
+  --rule:#bcc8cd;--rule-dark:#97a9b0;--secondary:#455763;--on-dark:#cdd6dc;--white:#fff;
+  /* spacing: 4/8 scale */
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;--s7:28px;--s8:32px;--s10:40px;--s12:48px;--s14:56px;--s18:72px;--s22:88px;--gutter:72px;
+  /* type scale */
+  --t-label:12px;--t-small:14px;--t-body:16px;--t-lead:18px;--t-hero-lead:21px;--t-h4:23px;--t-h3:28px;--t-stat:44px;--t-h2:60px;--t-big:120px;--t-h1:96px;
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:Inter,Arial,sans-serif;font-size:var(--t-lead);font-weight:400;line-height:1.52;background:var(--white)}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{font-weight:500;line-height:1.04}
+h1{font-size:var(--t-h1);letter-spacing:-0.06em;line-height:1}
+h2{font-size:var(--t-h2);letter-spacing:-0.05em}
+h3{font-size:var(--t-h3);letter-spacing:-0.035em}
+p{color:var(--secondary)}
+.wrap{padding-left:var(--gutter);padding-right:var(--gutter)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:var(--s6)}
+.eyebrow,.meta{font-size:var(--t-label);line-height:1.4;letter-spacing:0.13em;font-weight:600}
+.btn{display:flex;align-items:center;justify-content:space-between;gap:var(--s8);padding:var(--s4) var(--s5);background:var(--navy);color:var(--white);font-size:var(--t-body);font-weight:600;line-height:1.2}
+.btn span{font-size:var(--t-h4);line-height:1}
+/* nav */
+nav{display:flex;align-items:center;justify-content:space-between;height:88px;border-bottom:1px solid var(--rule)}
+.logo{width:192px;height:auto;display:block}
+.menu{display:flex;align-items:center;gap:var(--s8);font-size:var(--t-body)}
+nav .btn{padding:var(--s3) var(--s4)}
+/* hero */
+.hero{display:flex;align-items:center;gap:var(--s12);padding-top:var(--s14);padding-bottom:var(--s14);background:var(--ink);color:var(--white)}
+.hero-copy{flex:1 1 0;display:flex;flex-direction:column;align-items:flex-start;gap:var(--s6)}
+.hero-copy .eyebrow{color:var(--gold)}
+.hero-copy p{font-size:var(--t-hero-lead);color:var(--on-dark);max-width:520px}
+.actions{display:flex;align-items:center;gap:var(--s6);padding-top:var(--s2)}
+.actions .btn{background:var(--gold);color:var(--ink)}
+.link{font-size:var(--t-body);font-weight:600;color:var(--white);border-bottom:1px solid var(--rule-dark);padding-bottom:var(--s1)}
+.instrument{flex:1.04 1 0;display:flex;flex-direction:column;gap:var(--s3);padding:var(--s4);background:var(--white);color:var(--ink);border:1px solid var(--rule)}
+.instrument img{width:100%;height:390px;display:block;object-fit:contain}
+.caption{font-size:var(--t-small);color:var(--secondary);border-top:1px solid var(--rule);padding-top:var(--s3)}
+/* spec strip */
+.specs{display:flex;gap:var(--s10);padding-top:var(--s7);padding-bottom:var(--s7);background:var(--steel)}
+.spec{flex:1 1 0;display:flex;flex-direction:column;gap:var(--s1);border-left:1px solid var(--rule-dark);padding-left:var(--s6)}
+.spec strong{font-size:var(--t-stat);font-weight:500;letter-spacing:-0.055em;line-height:1.15}
+.spec span{font-size:var(--t-body);color:var(--secondary)}
+/* sections */
+.block{padding-top:var(--s22);padding-bottom:var(--s22)}
+.block .eyebrow{color:var(--secondary)}
+.head{display:flex;flex-direction:column;gap:var(--s5)}
+.head p{max-width:480px;padding-top:var(--s1)}
+.split{display:flex;align-items:flex-start;gap:120px}
+.split>.head{flex:0.9 1 0}
+.split>.side{flex:1.1 1 0}
+/* tray report */
+.report{display:flex;flex-direction:column;gap:var(--s5);padding:var(--s7);background:var(--paper)}
+.report strong{font-weight:600}
+.tray{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--s2)}
+.part{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s1);min-height:84px;background:var(--white);border:1px solid var(--rule);font-size:var(--t-label);font-weight:600;letter-spacing:0.08em}
+.part b{font-size:var(--t-h4);letter-spacing:0}
+.part.fail{background:var(--fail-bg);border-color:var(--fail-line);color:var(--fail-ink)}
+.record{display:flex;justify-content:space-between;gap:var(--s3);font-size:var(--t-body)}
+/* problem */
+.problem{background:var(--navy);color:var(--white)}
+.problem .eyebrow{color:var(--gold)}
+.problem .line{border-color:var(--rule-dark)}
+.problem .line p,.problem .source{color:var(--on-dark)}
+.figure{display:flex;flex-direction:column;gap:var(--s4)}
+.figure strong{font-size:var(--t-big);font-weight:500;letter-spacing:-0.06em;line-height:1;color:var(--gold)}
+.figure .lede{font-size:var(--t-h3);color:var(--white);letter-spacing:-0.03em;line-height:1.2;max-width:520px}
+.source{font-size:var(--t-small);color:var(--secondary);max-width:520px}
+/* process */
+.process{background:var(--sand)}
+.process h2{max-width:800px}
+.cols{display:flex;gap:var(--s8);padding-top:var(--s12)}
+.item{flex:1 1 0;display:flex;flex-direction:column;gap:var(--s4);border-top:1px solid var(--rule);padding-top:var(--s5)}
+.item .meta{color:var(--secondary);padding-bottom:var(--s2)}
+/* checks */
+.lines{display:flex;flex-direction:column}
+.line{display:flex;gap:var(--s6);border-top:1px solid var(--rule);padding-top:var(--s6);padding-bottom:var(--s6)}
+.line h3{flex:1 1 0;font-size:var(--t-h4)}
+.line p{flex:1.2 1 0;font-size:var(--t-body)}
+.line:last-child{border-bottom:1px solid var(--rule)}
+/* team */
+.team{background:var(--paper)}
+.team .row{align-items:flex-end}
+.backed{display:flex;flex-direction:column;align-items:flex-end;gap:var(--s2)}
+.backed img{width:150px;height:auto;display:block}
+/* cta */
+.cta{display:flex;align-items:center;justify-content:space-between;gap:var(--s12);padding-top:var(--s18);padding-bottom:var(--s18);background:var(--ink);color:var(--white)}
+.cta .head p{color:var(--on-dark);max-width:600px}
+.cta-actions{display:flex;flex-direction:column;align-items:flex-end;gap:var(--s3)}
+.cta .btn{background:var(--gold);color:var(--ink)}
+.cta small{font-size:var(--t-body);color:var(--on-dark)}
+/* footer */
+footer{display:flex;align-items:center;justify-content:space-between;gap:var(--s6);padding-top:var(--s8);padding-bottom:var(--s8);font-size:var(--t-body)}
+footer .logo{width:140px}
+.foot-links{display:flex;gap:var(--s8)}
+footer small{font-size:var(--t-body);color:var(--secondary)}
+</style>
+</head>
+<body>
+<main id="top">
+<nav class="wrap"><a href="#top"><img class="logo" src="../assets/logo.svg" alt="Hundred"></a><div class="menu"><a href="#inspection">Inspection</a><a href="#process">How it works</a><a href="#team">Our team</a><a class="btn" href="https://hundred.systems/#early-access">Talk to the founders <span>↗</span></a></div></nav>
+
+<section class="hero wrap"><div class="hero-copy"><div class="eyebrow">INCOMING QUALITY INSPECTION</div><h1>One sample.<br>Every part<br>inspected.</h1><p>Hundred’s benchtop station checks every mechanical part in its shipping tray against one known-good sample, before it reaches assembly.</p><div class="actions"><a class="btn" href="https://hundred.systems/#early-access">Talk to the founders <span>↗</span></a><a class="link" href="#process">See how it works</a></div></div><figure class="instrument"><div class="row meta"><span>HUNDRED / INSPECTION STATION</span><span>FIG. 01</span></div><img src="../assets/tray.webp" alt="Hundred’s illustration of a camera above a shipping tray of mechanical parts"><figcaption class="caption">Shipping tray under the inspection camera</figcaption></figure></section>
+
+<section class="specs wrap" aria-label="Inspection specifications"><div class="spec"><strong>100%</strong><span>of incoming parts inspected</span></div><div class="spec"><strong>&lt;100 µm</strong><span>cosmetic defects found</span></div><div class="spec"><strong>&lt;10 sec</strong><span>to scan the golden sample</span></div></section>
+
+<section id="inspection" class="block split wrap"><div class="head"><div class="eyebrow">TRAY INSPECTION</div><h2>Which parts can go to the line?</h2><p>Each part gets a pass or fail against your cosmetic spec. Quarantine the flagged parts and keep a photo of each one for engineers to check later.</p></div><div class="side report"><div class="row"><strong>Tray inspection</strong><span class="meta">ILLUSTRATIVE · SAMPLE DATA</span></div><div class="tray"><div class="part"><b>01</b>PASS</div><div class="part fail"><b>02</b>FAIL</div><div class="part"><b>03</b>PASS</div><div class="part"><b>04</b>PASS</div><div class="part"><b>05</b>PASS</div><div class="part"><b>06</b>PASS</div><div class="part"><b>07</b>PASS</div><div class="part"><b>08</b>PASS</div><div class="part"><b>09</b>PASS</div><div class="part"><b>10</b>PASS</div><div class="part"><b>11</b>PASS</div><div class="part fail"><b>12</b>FAIL</div></div><div class="record"><span>02 · Scratch, 0.11 mm</span><span>12 · Pit, 0.07 mm</span></div></div></section>
+
+<section class="block split problem wrap"><div class="head figure"><div class="eyebrow">WHY HUNDRED</div><strong>~15%</strong><p class="lede">of defects are missed by human visual inspection.</p><p class="source">J. E. See, “Visual Inspection Reliability for Precision Manufactured Parts,” Human Factors 57(8), 2015. Sandia National Laboratories.</p></div><div class="side lines"><div class="line"><h3>Bad parts stop the line</h3><p>Damaged buttons, flawed speaker sealing surfaces and contamination can go undetected until they halt assembly or force finished devices to be scrapped.</p></div><div class="line"><h3>Parts keep changing</h3><p>Parts get redesigned several times a year. Vision systems that need weeks of labeled defect data can’t keep up.</p></div><div class="line"><h3>One sample is enough</h3><p>Hundred finds anomalies automatically from one golden sample, instead of weeks of labeled defect data.</p></div></div></section>
+
+<section class="block process wrap" id="process"><div class="head"><div class="eyebrow">HOW IT WORKS</div><h2>From the golden sample to the whole shipping tray.</h2></div><div class="cols"><div class="item"><div class="meta">01 / CALIBRATE</div><h3>Scan a known-good part.</h3><p>An operator selects a single golden sample. The station scans it in under ten seconds.</p></div><div class="item"><div class="meta">02 / INSPECT</div><h3>Load the full tray.</h3><p>Place the whole shipping tray into the station. Every part in it is inspected.</p></div><div class="item"><div class="meta">03 / GRADE</div><h3>Check the heat map.</h3><p>A heat map pinpoints each flaw. Parts get a PASS or FAIL grade based on the requirements your quality engineers already use.</p></div></div></section>
+
+<section class="block split wrap"><div class="head"><div class="eyebrow">DETECTION METHODS</div><h2>Three checks on every part.</h2></div><div class="side lines"><div class="line"><h3>One-shot anomaly detection</h3><p>Compares each part to the known-good reference part and flags any deviations.</p></div><div class="line"><h3>Sibling consensus</h3><p>Compares each part against the rest of its batch, so defects can’t hide in normal part-to-part variation.</p></div><div class="line"><h3>Known process defects</h3><p>Checks every part for known manufacturing defects, such as injection molding flash and short shots.</p></div></div></section>
+
+<section id="team" class="block team wrap"><div class="row"><div class="head"><div class="eyebrow">THE FOUNDERS</div><h2>The people behind Hundred.</h2></div><div class="backed"><img src="../assets/yc.svg" alt="Backed by Y Combinator"></div></div><div class="cols"><div class="item"><div class="meta">CO-FOUNDER / CEO</div><h3>Erica Diaz</h3><p>Designed consumer electronics hardware at Meta, Google and Magic Leap for 5.5+ years, resolving issues on the ground with vendors in China and Mexico.</p></div><div class="item"><div class="meta">CO-FOUNDER / CTO</div><h3>Iris Liao</h3><p>Researched commodities, energy and renewables as a quant at Citadel for over two years. MSc Applied Mathematics, Imperial College London.</p></div><div class="item"><div class="meta">CO-FOUNDER / CPO</div><h3>Imani Gosserand</h3><p>Software engineer at Twitch for over five years, working where notifications, short-form content and machine learning meet.</p></div></div></section>
+
+<section class="cta wrap"><div class="head"><h2>What defects escape today?</h2><p>Work directly with the founders and help shape which defects Hundred targets first.</p></div><div class="cta-actions"><a class="btn" href="https://hundred.systems/#early-access">Talk to the founders <span>↗</span></a><small>or email <a href="mailto:info@hundred.systems">info@hundred.systems</a></small></div></section>
+
+<footer class="wrap"><a href="#top"><img class="logo" src="../assets/logo.svg" alt="Hundred"></a><div class="foot-links"><a href="https://hundred.systems/how-it-works">How it works</a><a href="https://hundred.systems/compare">Compare</a><a href="https://hundred.systems/about">Our team</a><a href="mailto:info@hundred.systems">info@hundred.systems</a></div><small>© 2026 Hundred</small></footer>
+</main>
+</body>
+</html>

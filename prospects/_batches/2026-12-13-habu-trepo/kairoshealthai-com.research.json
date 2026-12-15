@@ -1,0 +1,40 @@
+{
+  "input": [
+    {
+      "path": "prospects/kairoshealthai-com/extraction",
+      "hash": "5416bd67f97c742fcb2b5cf786f1b8e674cfebdcb349741f630aa18fa8b9c64c"
+    },
+    {
+      "path": "prospects/kairoshealthai-com/shots/before.png",
+      "hash": "77b2e8025f53b07b5042a275a84bcb2ae6b0df89e9045aca42d9c2212019c5af"
+    },
+    {
+      "path": ".claude/agents/prospect-researcher.md",
+      "hash": "4f70a38308cc8f26a30c91e8dba076d171c084dac829e5befdda64d6684731f0"
+    }
+  ],
+  "values": [],
+  "outputs": [
+    {
+      "path": "prospects/kairoshealthai-com/content.json",
+      "hash": "b44cecd6e28c32dde8d2e17949ade4c1509c5064080b445e291be3f15908c301"
+    },
+    {
+      "path": "prospects/kairoshealthai-com/research-handoff.md",
+      "hash": "5788b494d447167a08df1a7589bb453288b18fcdaf981bb40256fcfba9a161b2"
+    },
+    {
+      "path": "prospects/kairoshealthai-com/audit.md",
+      "hash": "4c1f6c93613397bb222c1761a2949c16e8e78f871ff37f258b8c8d8e03a2536b"
+    },
+    {
+      "path": "prospects/kairoshealthai-com/assets",
+      "hash": "a276a99ae990669f7a36fdd240b3203489d5dc28e25a5021972d0d7d7f73b204"
+    },
+    {
+      "path": "prospects/kairoshealthai-com/pages",
+      "hash": "c102bd21443606dbe783273030782f703566d5e9d2933f4eeb65e50e59708940"
+    }
+  ],
+  "remote": {}
+}

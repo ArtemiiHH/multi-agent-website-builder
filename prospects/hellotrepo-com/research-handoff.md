@@ -1,0 +1,3 @@
+Trepo is a physical kitchen assistant for households that share cooking and shopping. Its dial guides recipe steps, its camera scans purchases or empty packaging, and the companion app shares food and lists. The product page offers a $99 preorder, free U.S. shipping and a March 2027 shipping window. The device works with the free plan. Source photography, green wordmark and yellow accents suit an editorial appliance spread. Make the physical product, price and delivery date visible at the first CTA. The homepage's “Coming late December!” line is ambiguous beside the March device date. Verify launch wording before outreach.
+
+Evidence is in content.json, audit.md, pages/product.txt and assets/.

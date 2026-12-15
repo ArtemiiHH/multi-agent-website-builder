@@ -1,0 +1,40 @@
+{
+  "input": [
+    {
+      "path": "prospects/buildhabu-com/extraction",
+      "hash": "b241ae8e56d730658b5a0815f8409248cead1b9a18352f20d6419a83e31f0613"
+    },
+    {
+      "path": "prospects/buildhabu-com/shots/before.png",
+      "hash": "a10dab0490bea24de55f862d3733ca6960f678a3d9b8d54305aa3cd6effdfafa"
+    },
+    {
+      "path": ".claude/agents/prospect-researcher.md",
+      "hash": "4f70a38308cc8f26a30c91e8dba076d171c084dac829e5befdda64d6684731f0"
+    }
+  ],
+  "values": [],
+  "outputs": [
+    {
+      "path": "prospects/buildhabu-com/content.json",
+      "hash": "ce3f236df24b05ecddc56ba8c92ce85f1fc6955ab4eadaf320c9e7746b3591fc"
+    },
+    {
+      "path": "prospects/buildhabu-com/audit.md",
+      "hash": "d0384208cbde9b4111cd95039f60a8a370bb334448c19b16b1d5be4cdfe08631"
+    },
+    {
+      "path": "prospects/buildhabu-com/assets",
+      "hash": "1344fddee04d8a05f55bb12f12e28781344b22bf1f82b2e7a260f7563c330fa7"
+    },
+    {
+      "path": "prospects/buildhabu-com/pages",
+      "hash": "7f18117357ecd8787f617f4aa28a7b35e39f41cba8399642ba7112008998beaf"
+    },
+    {
+      "path": "prospects/buildhabu-com/research-handoff.md",
+      "hash": "62852eb9137d70fbf46bf047980182e5c0e928c3a006f0f132d5b16fe3197fad"
+    }
+  ],
+  "remote": {}
+}

@@ -1,0 +1,24 @@
+{
+  "input": [
+    {
+      "path": "prospects/buildhabu-com/design-handoff.md",
+      "hash": "a7c3c89e5cc6e2e042051dfeb93a0fb12c591d3e628dc1d5eb77296230630868"
+    },
+    {
+      "path": "prospects/buildhabu-com/direction.md",
+      "hash": "cb5494d89662bbe11a5840d006d9c2a5d1dbfc99ca8d538a241af608fa5ab3c4"
+    },
+    {
+      "path": "prospects/buildhabu-com/renders/compare-fold.png",
+      "hash": "74e3d416c90be084be80df80b628b23b2cd2744b9a9a1b2708a28ecf134d4af4"
+    }
+  ],
+  "values": [],
+  "outputs": [
+    {
+      "path": "prospects/buildhabu-com/summary.md",
+      "hash": "b754539baa5a059545cb390bcbcc8088a9c96dae62a675e55b39de1bffdc578a"
+    }
+  ],
+  "remote": {}
+}

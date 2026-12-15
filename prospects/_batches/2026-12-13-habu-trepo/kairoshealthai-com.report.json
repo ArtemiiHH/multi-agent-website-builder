@@ -1,0 +1,24 @@
+{
+  "input": [
+    {
+      "path": "prospects/kairoshealthai-com/design-handoff.md",
+      "hash": "d4446de9aa7ca07aa753bf2f5ee1f4d6b4d743550bb167114d6301f74e8a3d47"
+    },
+    {
+      "path": "prospects/kairoshealthai-com/direction.md",
+      "hash": "00e9b41fe8c9787dcb3b69fab7c469aad04a6816b8ffe3a63118bc358607d000"
+    },
+    {
+      "path": "prospects/kairoshealthai-com/renders/compare-fold.png",
+      "hash": "e4c14103afac32ce0eb313b9cbae38734a198f25eb74eb4ed8880d14c1257f0b"
+    }
+  ],
+  "values": [],
+  "outputs": [
+    {
+      "path": "prospects/kairoshealthai-com/summary.md",
+      "hash": "ec9c05cf3c282ae8aef287ef657f2a2dd624ec0bda4899b3346bdbf127beda0e"
+    }
+  ],
+  "remote": {}
+}

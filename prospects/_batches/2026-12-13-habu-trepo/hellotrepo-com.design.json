@@ -1,0 +1,52 @@
+{
+  "input": [
+    {
+      "path": "prospects/hellotrepo-com/content.json",
+      "hash": "f8c4bbb93ec771b015665d4ea4b5b8a8eb9ed2d2a8638841c2c91a54e72e48ef"
+    },
+    {
+      "path": "prospects/hellotrepo-com/audit.md",
+      "hash": "e266f452d9b998dfa758c9c2bd6a13f8b7e1ee6887a4afeb9153a1e08bdb653e"
+    },
+    {
+      "path": "prospects/hellotrepo-com/research-handoff.md",
+      "hash": "2c3cdd3b1f0726b4181819b4a5787b61016fab98dc355cf65af7a3ae37d5bb21"
+    },
+    {
+      "path": "prospects/hellotrepo-com/assets",
+      "hash": "58231238d042d75594dd2137a06ac7461299381e6a9061031b93991ab4723bbf"
+    },
+    {
+      "path": "references/melius.com.md",
+      "hash": "17ebb09c266b132d26adcf49b574da219871b119e42bfb20d686589862b726a6"
+    },
+    {
+      "path": ".claude/agents/landing-designer.md",
+      "hash": "0e93ab1ae29936ffb6791da23d5609a28b5eef7654c8d7d876ce1bdcf641fed9"
+    },
+    {
+      "path": "CLAUDE.md",
+      "hash": "8b92be5daf8d1de6e709e3f3f099dd419d196296f39e5cca113ec7a22aadf302"
+    }
+  ],
+  "values": [],
+  "outputs": [
+    {
+      "path": "prospects/hellotrepo-com/design/index.html",
+      "hash": "5a6502e2f82cfca3d83f96320fe492870ff1314edb2fff19bfc45665996bddcd"
+    },
+    {
+      "path": "prospects/hellotrepo-com/direction.md",
+      "hash": "1640da306a0a30493ee71e1b1a542bf5dc877b710c2f6724a9b9e7eaf65b1c9c"
+    },
+    {
+      "path": "prospects/hellotrepo-com/renders/design.png",
+      "hash": "c6833d4553489fd95c8916ebf1f1e5a445e5f2a52df1a35acd5d050aa26d6da7"
+    },
+    {
+      "path": "prospects/hellotrepo-com/design-handoff.md",
+      "hash": "42f4da0515288ee9b730e8cb9064c33e8c8b7dc0000fd03424b43a839c2178d7"
+    }
+  ],
+  "remote": {}
+}

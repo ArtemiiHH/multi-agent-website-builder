@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HABU | Phoenix multifamily development for capital partners</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* color */
+  --ink:#17251f; --pine:#203d32; --mint:#63b393; --mint-deep:#387456; --mint-soft:#a6dac0;
+  --pale:#dceee4; --paper:#f6f7f2; --tint:#eaede4; --white:#ffffff;
+  --line:#cbd2c8; --line-dark:#4d6a5c; --muted:#4f6157; --on-dark:#d3e6db;
+  /* spacing (4/8) */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:40px; --s8:48px; --s9:64px; --s10:96px; --s11:128px;
+  /* type */
+  --t-label:13px; --t-small:16px; --t-body:18px; --t-lede:22px; --t-h4:24px; --t-h3:32px; --t-h2:60px; --t-h1:88px;
+  /* radii */
+  --r-sm:4px; --r-md:16px; --r-lg:24px; --r-pill:999px;
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font-family:'Hanken Grotesk',Arial,sans-serif;font-size:var(--t-body);font-weight:400;line-height:1.5}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4,p,figure,ul{margin:0;padding:0}
+h1,h2,h3,h4{font-weight:500;letter-spacing:-0.04em}
+
+/* shared */
+.wrap{display:flex;flex-direction:column;width:100%;padding:0 var(--s9)}
+.label{display:flex;align-items:center;gap:var(--s3);font-size:var(--t-label);line-height:1.2;font-weight:700;letter-spacing:0.08em}
+.sq{display:block;width:10px;height:10px;background:var(--mint);flex:none}
+.btn{display:flex;align-items:center;gap:var(--s5);height:52px;padding:0 var(--s5);border-radius:var(--r-pill);background:var(--ink);color:var(--white);font-size:var(--t-small);font-weight:600;white-space:nowrap}
+.btn.ghost{background:var(--tint);color:var(--ink)}
+.btn.light{background:var(--white);color:var(--ink)}
+.arrow{font-size:var(--t-body);line-height:1}
+.row{display:flex;align-items:center;gap:var(--s3)}
+.quiet{color:var(--muted)}
+.cap{display:flex;justify-content:space-between;align-items:center;gap:var(--s4);padding:var(--s4) var(--s5);background:var(--pine);color:var(--white);font-size:var(--t-label);font-weight:700;letter-spacing:0.08em}
+
+/* nav */
+.nav{display:flex;flex-direction:row;align-items:center;justify-content:space-between;height:88px;padding:0 var(--s9);border-bottom:1px solid var(--line)}
+.logo{display:block;width:98px;height:40px;object-fit:contain}
+.links{display:flex;align-items:center;gap:var(--s6);font-size:var(--t-small);font-weight:600}
+
+/* hero */
+.hero{display:grid;grid-template-columns:600px 1fr;gap:var(--s9);padding:var(--s10) var(--s9) var(--s9)}
+.cover{display:flex;flex-direction:column;justify-content:center;gap:var(--s6)}
+h1{font-size:var(--t-h1);line-height:0.98;letter-spacing:-0.055em}
+h1 .two{color:var(--mint-deep)}
+.cover .lede{font-size:var(--t-lede);line-height:1.4;max-width:520px}
+.hero-ctas{display:flex;gap:var(--s3)}
+.audience{font-size:var(--t-small);color:var(--muted);max-width:480px}
+.frame{display:flex;flex-direction:column;padding:var(--s4);background:var(--tint);border-radius:var(--r-lg)}
+.frame-in{display:flex;flex-direction:column;overflow:hidden;border-radius:var(--r-md)}
+.frame img{display:block;width:100%;height:500px;object-fit:cover}
+
+/* backers */
+.backers{display:flex;align-items:center;justify-content:space-between;gap:var(--s5);padding:var(--s6) var(--s9);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.names{display:flex;gap:var(--s9);font-size:var(--t-h4);font-weight:600;letter-spacing:-0.03em}
+
+/* mandate */
+.section{display:flex;flex-direction:column;gap:var(--s9);padding:var(--s11) var(--s9)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s9)}
+.head-l{display:flex;flex-direction:column;gap:var(--s5)}
+h2{font-size:var(--t-h2);line-height:1.02;max-width:760px}
+h2 .two{color:var(--muted)}
+.head .lede{max-width:440px;font-size:var(--t-body);color:var(--muted)}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s5)}
+.card{display:flex;flex-direction:column;gap:var(--s3);padding:var(--s6);background:var(--white);border-radius:var(--r-lg)}
+.card .label{color:var(--mint-deep)}
+.card h3{font-size:var(--t-h3);line-height:1.1;margin-top:var(--s8)}
+.card p{font-size:var(--t-small);color:var(--muted)}
+
+/* method */
+.method{display:grid;grid-template-columns:1fr 1fr;gap:var(--s9);padding:var(--s11) var(--s9);background:var(--pine);color:var(--white)}
+.method-l{display:flex;flex-direction:column;gap:var(--s5)}
+.method-l .label{color:var(--mint-soft)}
+.method h2 .two{color:var(--mint-soft)}
+.method-l p{max-width:460px;color:var(--on-dark)}
+.steps{display:flex;flex-direction:column}
+.step{display:flex;gap:var(--s5);padding:var(--s6) 0;border-top:1px solid var(--line-dark)}
+.step:last-child{border-bottom:1px solid var(--line-dark)}
+.num{width:var(--s8);flex:none;color:var(--mint-soft);font-size:var(--t-small);font-weight:600;line-height:1.9}
+.step-b{display:flex;flex-direction:column;gap:var(--s2)}
+.step h3{font-size:var(--t-h3);line-height:1.1}
+.step p{color:var(--on-dark);max-width:520px}
+
+/* tests */
+.tests{display:grid;grid-template-columns:1fr 1fr;gap:var(--s9);padding:var(--s11) var(--s9);align-items:center}
+.plan img{display:block;width:100%;height:480px;object-fit:cover;background:var(--tint)}
+.tests-r{display:flex;flex-direction:column;gap:var(--s5)}
+.tests-r .label{color:var(--mint-deep)}
+.criteria{display:flex;flex-direction:column;margin-top:var(--s4)}
+.criterion{display:grid;grid-template-columns:200px 1fr;gap:var(--s5);padding:var(--s5) 0;border-top:1px solid var(--line)}
+.criterion:last-child{border-bottom:1px solid var(--line)}
+.criterion strong{font-weight:600}
+.criterion span{color:var(--muted)}
+
+/* team */
+.team{background:var(--tint)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:var(--s5)}
+.person{display:grid;grid-template-columns:160px 1fr;gap:var(--s6);padding:var(--s7);background:var(--white);border-radius:var(--r-lg)}
+.headshot{display:block;width:160px;height:200px;object-fit:cover;object-position:50% 25%;background:var(--tint);border-radius:var(--r-md)}
+.person-b{display:flex;flex-direction:column;gap:var(--s3)}
+.person h3{font-size:var(--t-h3);line-height:1.1}
+.role{font-size:var(--t-small);font-weight:600;color:var(--mint-deep)}
+.person p{font-size:var(--t-small);color:var(--muted)}
+
+/* close */
+.close{display:flex;flex-direction:column;padding:var(--s10) var(--s9)}
+.close-in{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s9);padding:var(--s10) var(--s9);background:var(--pale);border-radius:var(--r-lg)}
+.close-l{display:flex;flex-direction:column;gap:var(--s5)}
+.close-l .label{color:var(--mint-deep)}
+.close-l p{max-width:640px}
+.close-r{display:flex;flex-direction:column;align-items:flex-end;gap:var(--s4)}
+.close-r .note{font-size:var(--t-small);color:var(--muted)}
+
+/* footer */
+.footer{display:flex;flex-direction:column;gap:var(--s8);padding:var(--s9) var(--s9) var(--s7);border-top:1px solid var(--line)}
+.foot-top{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s9)}
+.foot-brand{display:flex;flex-direction:column;gap:var(--s4)}
+.foot-brand p{font-size:var(--t-small);color:var(--muted);max-width:320px}
+.cols{display:flex;gap:var(--s10)}
+.col{display:flex;flex-direction:column;gap:var(--s3);font-size:var(--t-small)}
+.col .label{color:var(--mint-deep);margin-bottom:var(--s1)}
+.foot-bot{display:flex;justify-content:space-between;gap:var(--s5);padding-top:var(--s5);border-top:1px solid var(--line);font-size:var(--t-small);color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+
+<header class="nav" aria-label="Nav">
+  <a href="https://www.buildhabu.com/"><img class="logo" src="../assets/logo.webp" alt="HABU"></a>
+  <nav class="links">
+    <a href="#strategy">Investment focus</a>
+    <a href="#approach">Our approach</a>
+    <a href="#team">Founders</a>
+    <a href="https://www.buildhabu.com/company-facts">Company facts</a>
+    <a class="btn" href="https://www.buildhabu.com/#work-with-us">Discuss investing <span class="arrow">↗</span></a>
+  </nav>
+</header>
+
+<section class="hero" aria-label="Hero">
+  <div class="cover">
+    <div class="label"><span class="sq"></span>FOR CAPITAL PARTNERS</div>
+    <h1>Invest in new<br><span class="two">Phoenix housing.</span></h1>
+    <p class="lede">HABU develops Class A, market-rate apartments and townhomes in Phoenix’s urban core. Our software finds the sites, tests what can be built and keeps projects on track.</p>
+    <div class="hero-ctas">
+      <a class="btn" href="https://www.buildhabu.com/#work-with-us">Discuss investing <span class="arrow">↗</span></a>
+      <a class="btn ghost" href="#strategy">Explore our strategy <span class="arrow">↓</span></a>
+    </div>
+    <p class="audience">For real estate LPs, family offices, institutional investors and high-net-worth individuals.</p>
+  </div>
+  <figure class="frame">
+    <div class="frame-in">
+      <img src="../assets/construction.webp" alt="Illustration of a multifamily building under construction">
+      <figcaption class="cap"><span>MULTIFAMILY CONSTRUCTION</span><span>ILLUSTRATIVE</span></figcaption>
+    </div>
+  </figure>
+</section>
+
+<section class="backers" aria-label="Backers">
+  <span class="label quiet">BACKED BY</span>
+  <div class="names"><span>Y Combinator</span><span>TipTop VC</span><span>Copper Sky Capital</span></div>
+</section>
+
+<section class="section" id="strategy" aria-label="Investment focus">
+  <div class="head">
+    <div class="head-l">
+      <div class="label"><span class="sq"></span>INVESTMENT FOCUS</div>
+      <h2>One market. One product. <span class="two">Clear terms for partners.</span></h2>
+    </div>
+    <p class="lede">Our current development strategy is Class A, market-rate multifamily in dense urban cores within the Phoenix MSA.</p>
+  </div>
+  <div class="grid4">
+    <div class="card"><span class="label">MARKET</span><h3>Phoenix MSA</h3><p>Dense urban cores where people want to live, work and play.</p></div>
+    <div class="card"><span class="label">PRODUCT</span><h3>Class A housing</h3><p>Market-rate multifamily: apartments, townhomes and mid-rises.</p></div>
+    <div class="card"><span class="label">STRUCTURE</span><h3>Co-GP and JV</h3><p>HABU is the developer and sponsor. We welcome qualified partners.</p></div>
+    <div class="card"><span class="label">EQUITY CHECK</span><h3>$5M to $20M</h3><p>Our equity check range. Multiple tax strategies are available.</p></div>
+  </div>
+</section>
+
+<section class="method" id="approach" aria-label="Our approach">
+  <div class="method-l">
+    <div class="label"><span class="sq"></span>OUR APPROACH</div>
+    <h2>Development, <span class="two">run on software.</span></h2>
+    <p>Most development work is still done by hand. HABU is building an AI-native operating system so the number of projects we can run is not tied to headcount.</p>
+  </div>
+  <div class="steps">
+    <div class="step"><span class="num">01</span><div class="step-b"><h3>Find the best sites</h3><p>We analyze thousands of properties and over a million data points to automate first-pass underwriting, so the team focuses only on the strongest opportunities.</p></div></div>
+    <div class="step"><span class="num">02</span><div class="step-b"><h3>Optimize the build and financials</h3><p>Zoning, physical constraints and financial feasibility guide a highest-and-best-use analysis for every site.</p></div></div>
+    <div class="step"><span class="num">03</span><div class="step-b"><h3>Manage the project closely</h3><p>We are connecting workflows across diligence, design, construction and operations, with the goal of reducing delays and cost.</p></div></div>
+  </div>
+</section>
+
+<section class="tests" aria-label="Highest and best use">
+  <figure class="frame plan">
+    <div class="frame-in">
+      <img src="../assets/plan.webp" alt="Detail from an architectural plan drawing">
+      <figcaption class="cap"><span>ARCHITECTURAL PLAN</span><span>DETAIL</span></figcaption>
+    </div>
+  </figure>
+  <div class="tests-r">
+    <div class="label"><span class="sq"></span>WHAT HABU MEANS</div>
+    <h2>Highest and best use.</h2>
+    <p class="quiet">The name is the method. Every parcel is tested against four questions before we decide what to build.</p>
+    <div class="criteria">
+      <div class="criterion"><strong>Legally permissible</strong><span>What do zoning and land-use rules allow?</span></div>
+      <div class="criterion"><strong>Physically possible</strong><span>What can the site’s size, shape and infrastructure support?</span></div>
+      <div class="criterion"><strong>Financially feasible</strong><span>Can the use generate enough value to justify its costs?</span></div>
+      <div class="criterion"><strong>Maximally productive</strong><span>Which use creates the most value within every constraint?</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section team" id="team" aria-label="Founders">
+  <div class="head">
+    <div class="head-l">
+      <div class="label"><span class="sq"></span>FOUNDERS</div>
+      <h2>Real estate development <span class="two">meets AI infrastructure.</span></h2>
+    </div>
+    <p class="lede">HABU is based in Phoenix, Arizona, and led by two co-founders.</p>
+  </div>
+  <div class="grid2">
+    <div class="person">
+      <img class="headshot" src="../assets/founder-bryan-tharalson.webp" alt="Bryan Tharalson">
+      <div class="person-b">
+        <h3>Bryan Tharalson</h3>
+        <span class="role">CEO and Co-founder</span>
+        <p>Technology go-to-market leader turned real estate developer. Ranked first in his class in ASU’s Master of Real Estate Development program. Underwriting, due diligence and pre-development work on 300+ properties in about two years.</p>
+      </div>
+    </div>
+    <div class="person">
+      <img class="headshot" src="../assets/founder-junhao-chen.webp" alt="Junhao Chen">
+      <div class="person-b">
+        <h3>Junhao Chen</h3>
+        <span class="role">CTO and Co-founder</span>
+        <p>Former AI Solutions Team Lead at Meta and Senior Technical Consultant at Accenture. Managed global supply chains for F-18s and F-35s in the U.S. Navy. Owns HABU’s data infrastructure, underwriting automation and AI agents.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="close" aria-label="Final CTA">
+  <div class="close-in">
+    <div class="close-l">
+      <div class="label"><span class="sq"></span>START A CONVERSATION</div>
+      <h2>Let’s talk about your next real estate investment.</h2>
+      <p>Tell us what you want your capital to accomplish. We’ll discuss your goals, timeline and fit with our Phoenix development strategy.</p>
+    </div>
+    <div class="close-r">
+      <a class="btn" href="https://www.buildhabu.com/#work-with-us">Discuss investing <span class="arrow">↗</span></a>
+      <span class="note">Bryan replies within 2 business days.</span>
+    </div>
+  </div>
+</section>
+
+<footer class="footer" aria-label="Footer">
+  <div class="foot-top">
+    <div class="foot-brand">
+      <img class="logo" src="../assets/logo.webp" alt="HABU">
+      <p>An AI-native real estate developer in Phoenix, Arizona. Highest And Best Use.</p>
+    </div>
+    <div class="cols">
+      <div class="col"><span class="label">COMPANY</span><a href="https://www.buildhabu.com/investors">Investors</a><a href="https://www.buildhabu.com/about">About us</a><a href="https://www.buildhabu.com/careers">Careers</a></div>
+      <div class="col"><span class="label">RESOURCES</span><a href="https://www.buildhabu.com/company-facts">Company facts</a><a href="https://www.linkedin.com/company/buildhabu">LinkedIn</a><a href="mailto:founders@buildhabu.com">founders@buildhabu.com</a></div>
+    </div>
+  </div>
+  <div class="foot-bot"><span>© 2026 HABU. All rights reserved.</span><a href="https://www.buildhabu.com/privacy">Privacy</a></div>
+</footer>
+
+</main>
+</body>
+</html>
